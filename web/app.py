@@ -3,6 +3,7 @@ Flask Web 应用（监控版）
 """
 import os
 from flask import Flask
+from waitress import serve
 from loguru import logger
 
 
@@ -29,5 +30,5 @@ def create_app(config_manager, db_manager, data_collector, market_monitor, alert
 
 
 def run_web_server(app, host='0.0.0.0', port=5000):
-    logger.info(f"Starting web server on {host}:{port}")
-    app.run(host=host, port=port, debug=False, use_reloader=False, threaded=True)
+    logger.info(f"Starting Waitress web server on {host}:{port}")
+    serve(app, host=host, port=port)

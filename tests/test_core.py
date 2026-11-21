@@ -885,3 +885,587 @@ class ReferencePriceParserTests(unittest.TestCase):
 
         self.assertIsNone(DataCollector._parse_gold_api_payload({"price": None}, 1))
         self.assertIsNone(DataCollector._parse_gold_api_payload({"price": 0}, 1))
+
+
+class ExchangeMarketMemoryTests(unittest.TestCase):
+    def test_bitget_spot_tickers_use_compact_uta_v3_endpoint(self):
+        """Bitget 现货应走紧凑 v3 全量接口，避免 v2 大响应解析阻塞所有线程。"""
+        from exchanges.bitget_adapter import BitgetAdapter
+
+        class FakeExchange:
+            def __init__(self):
+                self.load_calls = 0
+                self.uta_calls = []
+                self.parse_calls = []
+                self.v2_calls = []
+
+            def load_markets(self):
+                self.load_calls += 1
+                return {}
+
+            def publicUtaGetV3MarketTickers(self, params):
+                self.uta_calls.append(params)
+                return {
+                    "data": [
+                        {
+                            "category": "SPOT",
+                            "symbol": "BTCUSDT",
+                            "ts": "1700000000000",
+                            "bid1Price": "99999",
+                            "ask1Price": "100001",
+                            "lastPrice": "100000",
+                            "volume24h": "12.5",
+                            "turnover24h": "1250000",
+                        },
+                        {
+                            "category": "SPOT",
+                            "symbol": "ETHBTC",
+                            "ts": "1700000000000",
+                            "bid1Price": "0.029",
+                            "ask1Price": "0.031",
+                            "lastPrice": "0.03",
+                            "volume24h": "100",
+                            "turnover24h": "3",
+                        },
+                    ]
+                }
+
+            def parse_tickers(self, data):
+                self.parse_calls.append(data)
+                raise AssertionError("Bitget tickers must not use CCXT parse_tickers")
+
+            def fetch_tickers(self, params=None):
+                self.v2_calls.append(params)
+                raise AssertionError("Bitget spot tickers must not use the v2 endpoint")
+
+        adapter = BitgetAdapter.__new__(BitgetAdapter)
+        adapter.exchange = FakeExchange()
+
+        result = adapter.fetch_tickers(params={"type": "spot"})
+
+        self.assertEqual(result, {"BTC/USDT": {
+            "symbol": "BTC/USDT",
+            "timestamp": 1700000000000,
+            "bid": "99999",
+            "ask": "100001",
+            "last": "100000",
+            "baseVolume": "12.5",
+            "quoteVolume": "1250000",
+        }})
+        self.assertEqual(adapter.exchange.load_calls, 0)
+        self.assertEqual(adapter.exchange.uta_calls, [{"category": "SPOT"}])
+        self.assertEqual(adapter.exchange.parse_calls, [])
+        self.assertEqual(adapter.exchange.v2_calls, [])
+
+    def test_bitget_swap_tickers_use_compact_uta_v3_endpoint(self):
+        """Bitget 永续同样直接映射 v3 字段，不进入 CCXT 逐条解析。"""
+        from exchanges.bitget_adapter import BitgetAdapter
+
+        class FakeExchange:
+            def __init__(self):
+                self.load_calls = 0
+                self.uta_calls = []
+                self.parse_calls = []
+                self.v2_calls = []
+
+            def load_markets(self):
+                self.load_calls += 1
+                return {}
+
+            def publicUtaGetV3MarketTickers(self, params):
+                self.uta_calls.append(params)
+                return {
+                    "data": [
+                        {
+                            "category": "USDT-FUTURES",
+                            "symbol": "BTCUSDT",
+                            "ts": "1700000000000",
+                            "bid1Price": "99999",
+                            "ask1Price": "100001",
+                            "lastPrice": "100000",
+                            "volume24h": "12.5",
+                            "turnover24h": "1250000",
+                        },
+                        {
+                            "category": "USDT-FUTURES",
+                            "symbol": "ETHBTC",
+                            "ts": "1700000000000",
+                            "bid1Price": "0.029",
+                            "ask1Price": "0.031",
+                            "lastPrice": "0.03",
+                            "volume24h": "100",
+                            "turnover24h": "3",
+                        },
+                    ]
+                }
+
+            def parse_tickers(self, data):
+                self.parse_calls.append(data)
+                raise AssertionError("Bitget tickers must not use CCXT parse_tickers")
+
+            def fetch_tickers(self, params=None):
+                self.v2_calls.append(params)
+                raise AssertionError("Bitget swap tickers must not use the v2 endpoint")
+
+        adapter = BitgetAdapter.__new__(BitgetAdapter)
+        adapter.exchange = FakeExchange()
+
+        result = adapter.fetch_tickers(params={"type": "swap"})
+
+        self.assertEqual(result, {"BTC/USDT:USDT": {
+            "symbol": "BTC/USDT:USDT",
+            "timestamp": 1700000000000,
+            "bid": "99999",
+            "ask": "100001",
+            "last": "100000",
+            "baseVolume": "12.5",
+            "quoteVolume": "1250000",
+        }})
+        self.assertEqual(adapter.exchange.load_calls, 0)
+        self.assertEqual(adapter.exchange.uta_calls, [{"category": "USDT-FUTURES"}])
+        self.assertEqual(adapter.exchange.parse_calls, [])
+        self.assertEqual(adapter.exchange.v2_calls, [])
+
+    def test_gate_spot_tickers_use_compact_native_payload(self):
+        """Gate 现货应直接提取 USDT 字段，不进入 CCXT 的逐条 Precise 解析。"""
+        class FakeExchange:
+            def __init__(self):
+                self.native_calls = []
+                self.parse_calls = []
+                self.fetch_calls = []
+
+            def publicSpotGetTickers(self, params):
+                self.native_calls.append(params)
+                return [
+                    {
+                        "currency_pair": "BTC_USDT",
+                        "last": "100000",
+                        "highest_bid": "99999",
+                        "lowest_ask": "100001",
+                        "base_volume": "12.5",
+                        "quote_volume": "1250000",
+                    },
+                    {
+                        "currency_pair": "ETH_BTC",
+                        "last": "0.03",
+                        "highest_bid": "0.029",
+                        "lowest_ask": "0.031",
+                        "base_volume": "100",
+                        "quote_volume": "3",
+                    },
+                ]
+
+            def parse_tickers(self, data):
+                self.parse_calls.append(data)
+                raise AssertionError("Gate tickers must not use CCXT parse_tickers")
+
+            def fetch_tickers(self, params=None):
+                self.fetch_calls.append(params)
+                raise AssertionError("Gate tickers must not use the generic CCXT fetch")
+
+        adapter = GateAdapter.__new__(GateAdapter)
+        adapter.exchange = FakeExchange()
+
+        result = adapter.fetch_tickers(params={"type": "spot"})
+
+        self.assertEqual(set(result), {"BTC/USDT"})
+        self.assertEqual(result["BTC/USDT"], {
+            "symbol": "BTC/USDT",
+            "timestamp": None,
+            "bid": "99999",
+            "ask": "100001",
+            "last": "100000",
+            "baseVolume": "12.5",
+            "quoteVolume": "1250000",
+        })
+        self.assertEqual(adapter.exchange.native_calls, [{"timezone": "utc0"}])
+        self.assertEqual(adapter.exchange.parse_calls, [])
+        self.assertEqual(adapter.exchange.fetch_calls, [])
+
+    def test_gate_swap_tickers_use_compact_native_payload(self):
+        """Gate 永续同样只保留 USDT 结算合约，并映射为统一 CCXT 符号。"""
+        class FakeExchange:
+            def __init__(self):
+                self.native_calls = []
+                self.parse_calls = []
+                self.fetch_calls = []
+
+            def publicFuturesGetSettleTickers(self, params):
+                self.native_calls.append(params)
+                return [{
+                    "contract": "BTC_USDT",
+                    "last": "100000",
+                    "highest_bid": "99999",
+                    "lowest_ask": "100001",
+                    "volume_24h_base": "12.5",
+                    "volume_24h_quote": "1250000",
+                    "volume_24h_settle": "1250000",
+                }, {
+                    "contract": "ETH_BTC",
+                    "last": "0.03",
+                    "highest_bid": "0.029",
+                    "lowest_ask": "0.031",
+                    "volume_24h_base": "100",
+                    "volume_24h_quote": "3",
+                    "volume_24h_settle": "3",
+                }]
+
+            def parse_tickers(self, data):
+                self.parse_calls.append(data)
+                raise AssertionError("Gate tickers must not use CCXT parse_tickers")
+
+            def fetch_tickers(self, params=None):
+                self.fetch_calls.append(params)
+                raise AssertionError("Gate tickers must not use the generic CCXT fetch")
+
+        adapter = GateAdapter.__new__(GateAdapter)
+        adapter.exchange = FakeExchange()
+
+        result = adapter.fetch_tickers(params={"type": "swap"})
+
+        self.assertEqual(set(result), {"BTC/USDT:USDT"})
+        self.assertEqual(result["BTC/USDT:USDT"], {
+            "symbol": "BTC/USDT:USDT",
+            "timestamp": None,
+            "bid": "99999",
+            "ask": "100001",
+            "last": "100000",
+            "baseVolume": "12.5",
+            "quoteVolume": "1250000",
+        })
+        self.assertEqual(
+            adapter.exchange.native_calls,
+            [{"settle": "usdt", "timezone": "utc0"}],
+        )
+        self.assertEqual(adapter.exchange.parse_calls, [])
+        self.assertEqual(adapter.exchange.fetch_calls, [])
+
+    def test_bybit_tickers_use_compact_native_payloads(self):
+        """Bybit 现货币永续都应直接映射 V5 字段，绕过 CCXT Precise 解析。"""
+        from exchanges.bybit_adapter import BybitAdapter
+
+        class FakeExchange:
+            def __init__(self):
+                self.native_calls = []
+
+            def publicGetV5MarketTickers(self, params):
+                self.native_calls.append(params)
+                return {
+                    "retCode": 0,
+                    "result": {
+                        "list": [
+                            {
+                                "symbol": "BTCUSDT",
+                                "bid1Price": "99999",
+                                "ask1Price": "100001",
+                                "lastPrice": "100000",
+                                "volume24h": "12.5",
+                                "turnover24h": "1250000",
+                            },
+                            {
+                                "symbol": "ETHBTC",
+                                "bid1Price": "0.029",
+                                "ask1Price": "0.031",
+                                "lastPrice": "0.03",
+                                "volume24h": "100",
+                                "turnover24h": "3",
+                            },
+                        ],
+                    },
+                }
+
+            def load_markets(self, *args, **kwargs):
+                raise AssertionError("Bybit compact tickers must not load markets")
+
+            def parse_tickers(self, *args, **kwargs):
+                raise AssertionError("Bybit compact tickers must not use CCXT parsing")
+
+            def fetch_tickers(self, *args, **kwargs):
+                raise AssertionError("Bybit compact tickers must not use generic CCXT fetch")
+
+        adapter = BybitAdapter.__new__(BybitAdapter)
+        adapter.exchange = FakeExchange()
+
+        spot = adapter.fetch_tickers(params={"type": "spot"})
+        swap = adapter.fetch_tickers(params={"type": "swap"})
+
+        self.assertEqual(spot, {"BTC/USDT": {
+            "symbol": "BTC/USDT", "timestamp": None,
+            "bid": "99999", "ask": "100001", "last": "100000",
+            "baseVolume": "12.5", "quoteVolume": "1250000",
+        }})
+        self.assertEqual(swap, {"BTC/USDT:USDT": {
+            "symbol": "BTC/USDT:USDT", "timestamp": None,
+            "bid": "99999", "ask": "100001", "last": "100000",
+            "baseVolume": "12.5", "quoteVolume": "1250000",
+        }})
+        self.assertEqual(
+            adapter.exchange.native_calls,
+            [{"category": "spot"}, {"category": "linear"}],
+        )
+
+    def test_binance_tickers_use_compact_native_payloads(self):
+        """Binance 直接读取现货与 U 本位合约 24h ticker，保留所需字段。"""
+        from exchanges.binance_adapter import BinanceAdapter
+
+        class FakeExchange:
+            def __init__(self):
+                self.spot_calls = []
+                self.swap_calls = []
+
+            def publicGetTicker24hr(self, params):
+                self.spot_calls.append(params)
+                return [
+                    {
+                        "symbol": "BTCUSDT",
+                        "lastPrice": "100000",
+                        "bidPrice": "99999",
+                        "askPrice": "100001",
+                        "volume": "12.5",
+                        "quoteVolume": "1250000",
+                        "closeTime": "1700000000000",
+                    },
+                    {"symbol": "ETHBTC", "lastPrice": "0.03", "volume": "100"},
+                ]
+
+            def fapiPublicGetTicker24hr(self, params):
+                self.swap_calls.append(params)
+                return [{
+                    "symbol": "BTCUSDT",
+                    "lastPrice": "100010",
+                    "volume": "13.5",
+                    "quoteVolume": "1350000",
+                    "closeTime": "1700000000000",
+                }]
+
+            def load_markets(self, *args, **kwargs):
+                raise AssertionError("Binance compact tickers must not load markets")
+
+            def parse_tickers(self, *args, **kwargs):
+                raise AssertionError("Binance compact tickers must not use CCXT parsing")
+
+            def fetch_tickers(self, *args, **kwargs):
+                raise AssertionError("Binance compact tickers must not use generic CCXT fetch")
+
+        adapter = BinanceAdapter.__new__(BinanceAdapter)
+        adapter.exchange = FakeExchange()
+
+        spot = adapter.fetch_tickers(params={"type": "spot"})
+        swap = adapter.fetch_tickers(params={"type": "swap"})
+
+        self.assertEqual(spot, {"BTC/USDT": {
+            "symbol": "BTC/USDT", "timestamp": 1700000000000,
+            "bid": "99999", "ask": "100001", "last": "100000",
+            "baseVolume": "12.5", "quoteVolume": "1250000",
+        }})
+        self.assertEqual(swap, {"BTC/USDT:USDT": {
+            "symbol": "BTC/USDT:USDT", "timestamp": 1700000000000,
+            "bid": None, "ask": None, "last": "100010",
+            "baseVolume": "13.5", "quoteVolume": "1350000",
+        }})
+        self.assertEqual(adapter.exchange.spot_calls, [{}])
+        self.assertEqual(adapter.exchange.swap_calls, [{}])
+
+    def test_okx_tickers_use_compact_native_payloads(self):
+        """OKX 直接读取 USDT 现货与永续行情，不进入 CCXT market 解析。"""
+        from exchanges.okx_adapter import OKXAdapter
+
+        class FakeExchange:
+            def __init__(self):
+                self.native_calls = []
+
+            def publicGetMarketTickers(self, params):
+                self.native_calls.append(params)
+                if params["instType"] == "SPOT":
+                    return {"data": [
+                        {
+                            "instType": "SPOT",
+                            "instId": "BTC-USDT",
+                            "last": "100000",
+                            "bidPx": "99999",
+                            "askPx": "100001",
+                            "vol24h": "12.5",
+                            "volCcy24h": "1250000",
+                            "ts": "1700000000000",
+                        },
+                        {"instType": "SPOT", "instId": "ETH-BTC", "last": "0.03"},
+                    ]}
+                return {"data": [
+                    {
+                        "instType": "SWAP",
+                        "instId": "BTC-USDT-SWAP",
+                        "last": "100010",
+                        "bidPx": "100000",
+                        "askPx": "100020",
+                        "vol24h": "13.5",
+                        "volCcy24h": "1350000",
+                        "ts": "1700000000000",
+                    },
+                    {"instType": "SWAP", "instId": "BTC-USD-SWAP", "last": "100000"},
+                ]}
+
+            def load_markets(self, *args, **kwargs):
+                raise AssertionError("OKX compact tickers must not load markets")
+
+            def parse_tickers(self, *args, **kwargs):
+                raise AssertionError("OKX compact tickers must not use CCXT parsing")
+
+            def fetch_tickers(self, *args, **kwargs):
+                raise AssertionError("OKX compact tickers must not use generic CCXT fetch")
+
+        adapter = OKXAdapter.__new__(OKXAdapter)
+        adapter.exchange = FakeExchange()
+
+        spot = adapter.fetch_tickers(params={"type": "spot"})
+        swap = adapter.fetch_tickers(params={"type": "swap"})
+
+        self.assertEqual(spot, {"BTC/USDT": {
+            "symbol": "BTC/USDT", "timestamp": 1700000000000,
+            "bid": "99999", "ask": "100001", "last": "100000",
+            "baseVolume": "12.5", "quoteVolume": "1250000",
+        }})
+        self.assertEqual(swap, {"BTC/USDT:USDT": {
+            "symbol": "BTC/USDT:USDT", "timestamp": 1700000000000,
+            "bid": "100000", "ask": "100020", "last": "100010",
+            "baseVolume": "13.5", "quoteVolume": None,
+        }})
+        self.assertEqual(
+            adapter.exchange.native_calls,
+            [{"instType": "SPOT"}, {"instType": "SWAP"}],
+        )
+
+    def test_loaded_markets_keep_only_usdt_quoted_or_settled_instruments(self):
+        class FakeExchange:
+            has = {}
+
+            def __init__(self):
+                self.markets = {}
+                self.load_count = 0
+
+            def fetch_markets(self, params=None):
+                self.load_count += 1
+                return [
+                    {"id": "BTCUSDT", "symbol": "BTC/USDT", "quote": "USDT", "settle": None},
+                    {"id": "ETHUSDT", "symbol": "ETH/USDT:USDT", "quote": "USDT", "settle": "USDT"},
+                    {"id": "USDCUSDT", "symbol": "USDC/USDT", "quote": "USDT", "settle": None},
+                    {"id": "ETHBTC", "symbol": "ETH/BTC", "quote": "BTC", "settle": None},
+                    {"id": "ETHUSDC", "symbol": "ETH/USDC:USDC", "quote": "USDC", "settle": "USDC"},
+                ]
+
+            def set_markets(self, markets):
+                self.markets = {market["symbol"]: market for market in markets}
+
+            def load_markets(self, reload=False, params=None):
+                if self.markets and not reload:
+                    return self.markets
+                self.set_markets(self.fetch_markets(params))
+                return self.markets
+
+        class Adapter(BaseExchange):
+            def _init_exchange(self):
+                self.exchange = FakeExchange()
+
+        adapter = Adapter()
+        adapter.exchange.load_markets()
+
+        self.assertEqual(
+            set(adapter.exchange.markets),
+            {"BTC/USDT", "ETH/USDT:USDT", "USDC/USDT"},
+        )
+        self.assertEqual(adapter.exchange.load_count, 1)
+
+        adapter.exchange.load_markets()
+        self.assertEqual(adapter.exchange.load_count, 1)
+
+class AdapterTickerBoundaryTests(unittest.TestCase):
+    """交易所差异应封装在适配器内，采集器只调用统一 fetch_tickers 边界。"""
+
+    class FakeAdapter:
+        class ExchangeProbe:
+            def __init__(self, adapter):
+                self.adapter = adapter
+
+            def fetch_tickers(self, params=None):
+                self.adapter.exchange_calls.append(params)
+                raise AssertionError("collector must use Adapter.fetch_tickers")
+
+            def market(self, symbol):
+                raise KeyError(symbol)
+
+        def __init__(self, tickers):
+            self.calls = []
+            self.exchange_calls = []
+            self.tickers = tickers
+            self.exchange = self.ExchangeProbe(self)
+
+        def fetch_tickers(self, params=None):
+            self.calls.append(params)
+            return dict(self.tickers)
+
+        def canonical_symbol(self, symbol):
+            return BaseExchange.canonical_symbol(None, symbol)
+
+    class FakeDB:
+        def __init__(self):
+            self.calls = []
+
+        def execute_many(self, sql, rows):
+            self.calls.append((sql, rows))
+
+    def test_price_collection_uses_adapter_ticker_boundary(self):
+        from core.data_collector import DataCollector
+
+        adapter = self.FakeAdapter({})
+        collector = DataCollector.__new__(DataCollector)
+        collector.exchanges = {"bitget": adapter}
+        collector.market_data = {}
+        collector.futures_volume = {}
+        collector.config = FakeConfig()
+        collector.db = self.FakeDB()
+
+        collector._collect_prices()
+
+        self.assertEqual(adapter.calls, [{"type": "spot"}, {"type": "swap"}])
+        self.assertEqual(adapter.exchange_calls, [])
+
+    def test_stablecoin_collection_uses_adapter_ticker_boundary(self):
+        from core.data_collector import DataCollector
+
+        adapter = self.FakeAdapter({
+            "BTC/USDT": {
+                "last": 100000,
+                "timestamp": int(__import__("time").time() * 1000),
+            }
+        })
+        collector = DataCollector.__new__(DataCollector)
+        collector.exchanges = {"bitget": adapter}
+        collector.stablecoin_data = {}
+        collector.config = FakeConfig()
+        collector.db = self.FakeDB()
+        collector.peg_discovery = SimpleNamespace(
+            registry={"BTC": {}},
+            refresh=lambda exchanges, force=False: {"BTC": {}},
+        )
+
+        collector._collect_stablecoins()
+
+        self.assertEqual(adapter.calls, [{"type": "spot"}])
+        self.assertEqual(adapter.exchange_calls, [])
+
+    def test_peg_discovery_uses_adapter_ticker_boundary(self):
+        from config.peg_assets import PegAssetDiscovery
+
+        adapter = self.FakeAdapter({})
+        discovery = PegAssetDiscovery.__new__(PegAssetDiscovery)
+        discovery.config = FakeConfig({"alerts.peg_min_volume_usd": 0})
+        discovery.registry = {}
+        discovery.by_underlying = {}
+        discovery.last_refresh = 0
+        discovery.refresh_interval = 600
+        discovery._shrink_streak = 0
+        discovery._refresh_lock = __import__("threading").Lock()
+
+        discovery.refresh({"bitget": adapter})
+
+        self.assertEqual(adapter.calls, [{"type": "spot"}])
+        self.assertEqual(adapter.exchange_calls, [])

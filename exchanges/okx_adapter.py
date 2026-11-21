@@ -18,6 +18,55 @@ class OKXAdapter(BaseExchange):
         self._markets_lock = threading.Lock()
         self._install_safe_load_markets()
 
+    @staticmethod
+    def _compact_ticker(raw, symbol, is_swap):
+        """Map only fields consumed by the monitor, avoiding CCXT Precise parsing."""
+        timestamp = raw.get('ts')
+        try:
+            timestamp = int(timestamp) if timestamp is not None else None
+        except (TypeError, ValueError):
+            timestamp = None
+        return {
+            'symbol': symbol,
+            'timestamp': timestamp,
+            'bid': raw.get('bidPx'),
+            'ask': raw.get('askPx'),
+            'last': raw.get('last'),
+            'baseVolume': raw.get('vol24h'),
+            'quoteVolume': None if is_swap else raw.get('volCcy24h'),
+        }
+
+    def _compact_tickers(self, raw_tickers, is_swap):
+        results = {}
+        suffix = '-USDT-SWAP' if is_swap else '-USDT'
+        for raw in raw_tickers or []:
+            market_id = raw.get('instId') or ''
+            if not market_id.endswith(suffix):
+                continue
+            base = market_id[:-len(suffix)]
+            if not base:
+                continue
+            symbol = f'{base}/USDT:USDT' if is_swap else f'{base}/USDT'
+            results[symbol] = self._compact_ticker(raw, symbol, is_swap)
+        return results
+
+    def fetch_tickers(self, params=None):
+        """Use OKX market ticker payloads without CCXT's per-ticker parser."""
+        params = params or {}
+        market_type = params.get('type')
+        inst_type = None
+        if market_type == 'spot':
+            inst_type = 'SPOT'
+        elif market_type == 'swap':
+            inst_type = 'SWAP'
+        if inst_type:
+            response = self.exchange.publicGetMarketTickers({'instType': inst_type})
+            return self._compact_tickers(
+                (response or {}).get('data') or [],
+                is_swap=market_type == 'swap',
+            )
+        return super().fetch_tickers(params)
+
     def _install_safe_load_markets(self):
         """Filter OKX pre-open instruments with an empty instId.
 

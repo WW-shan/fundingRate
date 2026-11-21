@@ -16,3 +16,44 @@ class BinanceAdapter(BaseExchange):
         cfg = self._ccxt_config()
         cfg['options'] = {'defaultType': 'spot'}
         self.exchange = ccxt.binance(cfg)
+
+    @staticmethod
+    def _compact_ticker(raw, symbol, is_swap):
+        """Map only fields consumed by the monitor, avoiding CCXT Precise parsing."""
+        timestamp = raw.get('closeTime')
+        try:
+            timestamp = int(timestamp) if timestamp is not None else None
+        except (TypeError, ValueError):
+            timestamp = None
+        return {
+            'symbol': symbol,
+            'timestamp': timestamp,
+            'bid': None if is_swap else raw.get('bidPrice'),
+            'ask': None if is_swap else raw.get('askPrice'),
+            'last': raw.get('lastPrice'),
+            'baseVolume': raw.get('volume'),
+            'quoteVolume': raw.get('quoteVolume'),
+        }
+
+    def _compact_tickers(self, raw_tickers, is_swap):
+        results = {}
+        for raw in raw_tickers or []:
+            market_id = raw.get('symbol') or ''
+            if not market_id.endswith('USDT') or market_id == 'USDT':
+                continue
+            base = market_id[:-4]
+            symbol = f'{base}/USDT:USDT' if is_swap else f'{base}/USDT'
+            results[symbol] = self._compact_ticker(raw, symbol, is_swap)
+        return results
+
+    def fetch_tickers(self, params=None):
+        """Use Binance 24h ticker payloads without CCXT's per-ticker parser."""
+        params = params or {}
+        market_type = params.get('type')
+        if market_type == 'spot':
+            response = self.exchange.publicGetTicker24hr({})
+            return self._compact_tickers(response, is_swap=False)
+        if market_type == 'swap':
+            response = self.exchange.fapiPublicGetTicker24hr({})
+            return self._compact_tickers(response, is_swap=True)
+        return super().fetch_tickers(params)

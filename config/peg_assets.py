@@ -369,7 +369,7 @@ class PegAssetDiscovery:
             candidates: Dict[str, Dict[str, Any]] = {}
             for name, adapter in exchanges.items():
                 try:
-                    tickers = adapter.exchange.fetch_tickers(params={'type': 'spot'})
+                    tickers = adapter.fetch_tickers(params={'type': 'spot'})
                 except Exception as e:
                     logger.warning(f"{name} ticker fetch failed during discovery: {e}")
                     continue

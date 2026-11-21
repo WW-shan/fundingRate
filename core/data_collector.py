@@ -270,11 +270,11 @@ class DataCollector:
                 spot_tickers = {}
                 futures_tickers = {}
                 try:
-                    spot_tickers = adapter.exchange.fetch_tickers(params={'type': 'spot'})
+                    spot_tickers = adapter.fetch_tickers(params={'type': 'spot'})
                 except Exception as e:
                     logger.debug(f"{name} spot tickers failed: {e}")
                 try:
-                    futures_tickers = adapter.exchange.fetch_tickers(params={'type': 'swap'})
+                    futures_tickers = adapter.fetch_tickers(params={'type': 'swap'})
                 except Exception as e:
                     logger.debug(f"{name} swap tickers failed: {e}")
 
@@ -418,7 +418,7 @@ class DataCollector:
             if self.exchanges.get(name) is not adapter:
                 continue
             try:
-                tickers = adapter.exchange.fetch_tickers(params={'type': 'spot'})
+                tickers = adapter.fetch_tickers(params={'type': 'spot'})
             except Exception as e:
                 logger.debug(f"{name} peg tickers failed: {e}")
                 continue

@@ -3,6 +3,7 @@
 仅使用公开 API 获取行情与资金费率，不需要 API 密钥
 """
 import time
+import threading
 from abc import ABC, abstractmethod
 from typing import Dict, Optional, Any
 from loguru import logger
@@ -18,6 +19,54 @@ class BaseExchange(ABC):
         self.proxy = proxy or None
         self.exchange = None
         self._init_exchange()
+        self._install_usdt_market_filter()
+
+    def _install_usdt_market_filter(self):
+        """Load only USDT-quoted or USDT-settled markets into CCXT.
+
+        The monitor only consumes USDT spot/perpetual instruments. Keeping the
+        exchanges' full spot catalogue wastes hundreds of MiB and forces JSON
+        decoding through swap on small hosts, which can stall every Python
+        thread while the GIL is held.
+        """
+        exchange = self.exchange
+        original_load_markets = exchange.load_markets
+        lock = threading.Lock()
+        filtered = False
+
+        def load_markets(reload=False, params=None):
+            nonlocal filtered
+            if isinstance(reload, dict):
+                params = reload
+                reload = False
+
+            with lock:
+                if exchange.markets and not reload:
+                    if not filtered:
+                        self._filter_usdt_markets()
+                        filtered = True
+                    return exchange.markets
+
+                original_load_markets(reload, params or {})
+                self._filter_usdt_markets()
+                filtered = True
+                return exchange.markets
+
+        exchange.load_markets = load_markets
+
+    def _filter_usdt_markets(self):
+        markets = list(self.exchange.markets.values())
+        kept = [
+            market for market in markets
+            if market.get('quote') == 'USDT' or market.get('settle') == 'USDT'
+        ]
+        if len(kept) == len(markets):
+            return
+        self.exchange.set_markets(kept)
+        logger.info(
+            f"{self.__class__.__name__} market cache filtered "
+            f"{len(markets)} -> {len(kept)} USDT instruments"
+        )
 
     def _ccxt_config(self) -> Dict[str, Any]:
         """公共 ccxt 配置（含代理）
@@ -34,6 +83,10 @@ class BaseExchange(ABC):
     def _init_exchange(self):
         """初始化交易所实例"""
         pass
+
+    def fetch_tickers(self, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        """获取全市场 ticker；适配器可覆盖以使用更轻量的交易所专用接口。"""
+        return self.exchange.fetch_tickers(params=params or {})
 
     def canonical_symbol(self, symbol: str) -> str:
         """规范化交易所符号：去掉 :USDT 等结算后缀，统一为 BASE/QUOTE 格式"""
