@@ -135,6 +135,8 @@ TG_BOT_TOKEN=...
 TG_CHAT_ID=...
 ```
 
+`TG_CHAT_ID` 支持多个推送对象，使用英文逗号分隔，例如 `123456789,987654321`。每个对象独立发送，单个对象失败不会影响其他对象。
+
 命令：`/apr`（极端 APR，正负均列）、`/spread`、`/basis`、`/stable`、`/liquidations`（近 1 小时爆仓排行）、`/alerts`、`/status`、`/help`。
 
 ## 项目结构

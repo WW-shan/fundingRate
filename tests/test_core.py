@@ -703,6 +703,41 @@ class RegressionAuditTests(unittest.TestCase):
         bot._send_async("hello")
         self.assertEqual(bot._pending_messages, ["hello"])
 
+    def test_telegram_parses_multiple_chat_ids(self):
+        from bot.telegram_bot import TelegramBot
+
+        self.assertEqual(
+            TelegramBot._parse_chat_ids(" 1231093599, 5582320122,1231093599 ,, "),
+            ["1231093599", "5582320122"],
+        )
+
+    def test_telegram_sends_to_every_chat_even_if_one_fails(self):
+        import asyncio
+        from bot.telegram_bot import TelegramBot
+
+        class FakeBot:
+            def __init__(self):
+                self.sent = []
+
+            async def send_message(self, chat_id, text, parse_mode):
+                if chat_id == "bad":
+                    raise RuntimeError("chat unavailable")
+                self.sent.append((chat_id, text, parse_mode))
+
+        bot = object.__new__(TelegramBot)
+        bot.app = SimpleNamespace(bot=FakeBot())
+        bot.chat_id = ["1231093599", "bad", "5582320122"]
+
+        asyncio.run(bot._send("hello"))
+
+        self.assertEqual(
+            bot.app.bot.sent,
+            [
+                ("1231093599", "hello", "HTML"),
+                ("5582320122", "hello", "HTML"),
+            ],
+        )
+
     def test_config_get_accepts_capitalized_boolean_strings(self):
         from config.config_manager import ConfigManager
 

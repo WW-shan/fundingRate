@@ -23,7 +23,7 @@ class TelegramBot:
         self.alert_manager = alert_manager
         self.liquidation_monitor = liquidation_monitor
         self.bot_token = os.getenv('TG_BOT_TOKEN')
-        self.chat_id = os.getenv('TG_CHAT_ID')
+        self.chat_id = self._parse_chat_ids(os.getenv('TG_CHAT_ID'))
         self.app = None
         self._loop = None
         self._stop_requested = False
@@ -35,6 +35,16 @@ class TelegramBot:
             return
 
         self._init_bot()
+
+    @staticmethod
+    def _parse_chat_ids(raw_value):
+        """Parse comma-separated Telegram chat IDs, preserving order."""
+        chat_ids = []
+        for value in (raw_value or '').split(','):
+            chat_id = value.strip()
+            if chat_id and chat_id not in chat_ids:
+                chat_ids.append(chat_id)
+        return chat_ids
 
     def _init_bot(self):
         try:
@@ -408,11 +418,12 @@ class TelegramBot:
                 logger.error(f"Failed to flush pending message: {e}")
 
     async def _send(self, message: str):
-        try:
-            await self.app.bot.send_message(chat_id=self.chat_id, text=message, parse_mode='HTML')
-            logger.info("TG message sent")
-        except Exception as e:
-            logger.error(f"Failed to send TG message: {e}")
+        for chat_id in self.chat_id:
+            try:
+                await self.app.bot.send_message(chat_id=chat_id, text=message, parse_mode='HTML')
+                logger.info(f"TG message sent to {chat_id}")
+            except Exception as e:
+                logger.error(f"Failed to send TG message to {chat_id}: {e}")
 
     @staticmethod
     def _fmt_usd(value):
