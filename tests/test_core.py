@@ -869,7 +869,7 @@ class FundingMultiExchangeAlertTests(unittest.TestCase):
 
         bot = TelegramBot.__new__(TelegramBot)
         sent = []
-        bot._send_async = lambda message: sent.append(message)
+        bot._send_async = lambda message: (sent.append(message) or True)
         alerts = [
             {
                 "alert_type": "basis_extreme", "level": "warning",
@@ -888,6 +888,133 @@ class FundingMultiExchangeAlertTests(unittest.TestCase):
         self.assertEqual(len(sent), 2)
         self.assertIn("A/USDT", sent[0])
         self.assertIn("B/USDT", sent[1])
+
+    def test_unconfigured_telegram_bot_reports_delivery_rejected(self):
+        from bot.telegram_bot import TelegramBot
+
+        bot = TelegramBot.__new__(TelegramBot)
+        bot.app = None
+        bot.chat_id = []
+
+        self.assertFalse(bot.push_alert({"alerts": [{"message": "test"}]}))
+
+
+class OKXVolumeMappingTests(unittest.TestCase):
+    def test_swap_contract_volume_uses_base_currency_quantity(self):
+        from core.data_collector import DataCollector
+        from exchanges.okx_adapter import OKXAdapter
+
+        raw = {
+            "instId": "BTC-USDT-SWAP",
+            "last": "43861.4",
+            "vol24h": "18885516.32",      # contracts
+            "volCcy24h": "188855.1632",   # base currency (BTC)
+        }
+        swap = OKXAdapter._compact_ticker(raw, "BTC/USDT:USDT", is_swap=True)
+
+        self.assertEqual(swap["baseVolume"], raw["volCcy24h"])
+        self.assertIsNone(swap["quoteVolume"])
+        self.assertAlmostEqual(
+            DataCollector._ticker_quote_volume(swap),
+            float(raw["volCcy24h"]) * float(raw["last"]),
+            places=4,
+        )
+
+    def test_spot_volume_keeps_native_base_and_quote_fields(self):
+        from core.data_collector import DataCollector
+        from exchanges.okx_adapter import OKXAdapter
+
+        raw = {"instId": "BTC-USDT", "last": "100", "vol24h": "12.5", "volCcy24h": "1250"}
+        spot = OKXAdapter._compact_ticker(raw, "BTC/USDT", is_swap=False)
+
+        self.assertEqual(spot["baseVolume"], "12.5")
+        self.assertEqual(spot["quoteVolume"], "1250")
+        self.assertEqual(DataCollector._ticker_quote_volume(spot), 1250.0)
+
+
+class AlertDeliveryStateTests(unittest.TestCase):
+    def _alert(self, apr=10.5):
+        return {
+            "alert_type": "funding_extreme", "level": "warning",
+            "symbol": "TEST/USDT", "exchange": "binance", "message": "test",
+            "details": {"apr": apr},
+        }
+
+    @staticmethod
+    def _pushed_flags(db):
+        return [
+            params[-2]
+            for sql, params in db.rows
+            if isinstance(sql, str) and "INSERT INTO alerts " in sql
+        ]
+
+    def test_failed_push_is_not_marked_pushed_and_retries(self):
+        db = FakeDB()
+        manager = AlertManager(FakeConfig(), db)
+        attempts = []
+
+        def reject(payload):
+            attempts.append(payload)
+            raise RuntimeError("telegram unavailable")
+
+        manager.register_push_callback(reject)
+        alert = self._alert()
+
+        self.assertEqual(manager.handle_alerts([alert]), 0)
+        self.assertEqual(self._pushed_flags(db), [0])
+
+        # 下一轮仍应重试；失败不能推进推送档位或上次成功时间。
+        self.assertEqual(manager.handle_alerts([alert]), 0)
+        self.assertEqual(len(attempts), 2)
+
+        manager.push_callbacks.clear()
+        manager.register_push_callback(lambda payload: True)
+        self.assertEqual(manager.handle_alerts([alert]), 1)
+        self.assertEqual(self._pushed_flags(db), [0, 1])
+
+    def test_callback_returning_false_is_treated_as_failed_delivery(self):
+        db = FakeDB()
+        manager = AlertManager(FakeConfig(), db)
+        manager.register_push_callback(lambda payload: False)
+
+        self.assertEqual(manager.handle_alerts([self._alert()]), 0)
+        self.assertEqual(self._pushed_flags(db), [0])
+
+    def test_liquidation_severity_level_upgrade_is_always_pushed(self):
+        manager = AlertManager(FakeConfig(), FakeDB())
+
+        def liquidation(level, ratio, current_usd):
+            return {
+                "alert_type": "liquidation_surge", "level": level,
+                "symbol": "DOGE", "exchange": "multi", "message": "test",
+                "details": {
+                    "side": "long", "ratio": ratio, "current_usd": current_usd,
+                },
+            }
+
+        warning = liquidation("warning", 3.75, 1_500_000)
+        critical = liquidation("critical", 3.75, 2_200_000)
+        emergency = liquidation("emergency", 3.75, 6_000_000)
+
+        self.assertEqual(manager.handle_alerts([warning]), 1)
+        self.assertEqual(manager.handle_alerts([critical]), 1)
+        self.assertEqual(manager.handle_alerts([emergency]), 1)
+
+    def test_liquidation_level_rank_dominates_raw_ratio_band(self):
+        manager = AlertManager(FakeConfig(), FakeDB())
+        warning = {
+            "alert_type": "liquidation_surge", "level": "warning",
+            "symbol": "DOGE", "exchange": "multi",
+            "details": {"side": "long", "ratio": 20.0, "current_usd": 3_000_000},
+        }
+        critical = {
+            **warning,
+            "level": "critical",
+            "details": {"side": "long", "ratio": 3.75, "current_usd": 2_200_000},
+        }
+
+        self.assertEqual(manager.handle_alerts([warning]), 1)
+        self.assertEqual(manager.handle_alerts([critical]), 1)
 
 class ReferencePriceParserTests(unittest.TestCase):
     def test_gold_api_payload(self):
@@ -1332,8 +1459,8 @@ class ExchangeMarketMemoryTests(unittest.TestCase):
                         "last": "100010",
                         "bidPx": "100000",
                         "askPx": "100020",
-                        "vol24h": "13.5",
-                        "volCcy24h": "1350000",
+                        "vol24h": "1350000",
+                        "volCcy24h": "13.5",
                         "ts": "1700000000000",
                     },
                     {"instType": "SWAP", "instId": "BTC-USD-SWAP", "last": "100000"},
@@ -1427,9 +1554,13 @@ class AdapterTickerBoundaryTests(unittest.TestCase):
             def market(self, symbol):
                 raise KeyError(symbol)
 
+            def load_markets(self):
+                self.adapter.load_markets_calls.append(True)
+
         def __init__(self, tickers):
             self.calls = []
             self.exchange_calls = []
+            self.load_markets_calls = []
             self.tickers = tickers
             self.exchange = self.ExchangeProbe(self)
 
@@ -1462,6 +1593,31 @@ class AdapterTickerBoundaryTests(unittest.TestCase):
 
         self.assertEqual(adapter.calls, [{"type": "spot"}, {"type": "swap"}])
         self.assertEqual(adapter.exchange_calls, [])
+
+    def test_price_collection_skips_instrument_without_market_metadata(self):
+        from core.data_collector import DataCollector
+
+        timestamp = int(__import__("time").time() * 1000)
+        adapter = self.FakeAdapter({
+            "TEST002/USDT": {
+                "last": 0.3, "baseVolume": 0, "quoteVolume": 0,
+                "timestamp": timestamp,
+            },
+            "TEST002/USDT:USDT": {
+                "last": 6.3702, "baseVolume": 0, "quoteVolume": None,
+                "timestamp": timestamp,
+            },
+        })
+        collector = DataCollector.__new__(DataCollector)
+        collector.exchanges = {"okx": adapter}
+        collector.market_data = {}
+        collector.futures_volume = {}
+        collector.config = FakeConfig()
+        collector.db = self.FakeDB()
+
+        collector._collect_prices()
+
+        self.assertEqual(collector.market_data, {})
 
     def test_stablecoin_collection_uses_adapter_ticker_boundary(self):
         from core.data_collector import DataCollector

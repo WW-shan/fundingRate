@@ -113,8 +113,12 @@ python -m venv venv
 # Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
+# 将 .env 中的 SECRET_KEY 替换为至少 32 字符的随机值，例如：
+# python -c "import secrets; print(secrets.token_hex(32))"
 python main.py
 ```
+
+未配置 `SECRET_KEY`、使用示例占位值或长度不足 32 字符时，Web 服务会拒绝启动。
 
 访问 `http://localhost:5000`。默认用户名 `admin`，未配置 `WEB_PASSWORD_HASH` 时密码为 `admin123`（请在 `.env` 中修改）。
 

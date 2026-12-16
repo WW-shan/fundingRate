@@ -267,6 +267,9 @@ class DataCollector:
             if self.exchanges.get(name) is not adapter:
                 continue
             try:
+                # Active/prelaunch filtering requires the formal market catalogue;
+                # do not treat an unloaded catalogue as permission to include tickers.
+                adapter.exchange.load_markets()
                 spot_tickers = {}
                 futures_tickers = {}
                 try:
@@ -320,12 +323,15 @@ class DataCollector:
                     spot_symbol, st = spot_map[sym]
                     futures_symbol, ft = futures_map[sym]
                     try:
-                        if adapter.exchange.market(spot_symbol).get('active') is False:
-                            continue
-                        if adapter.exchange.market(futures_symbol).get('active') is False:
-                            continue
-                    except Exception:
-                        pass
+                        spot_market = adapter.exchange.market(spot_symbol)
+                        futures_market = adapter.exchange.market(futures_symbol)
+                    except Exception as e:
+                        # ticker API may expose test/prelaunch instruments that
+                        # are absent from the formal market catalogue.
+                        logger.debug(f"{name} {sym} skipped: market metadata unavailable: {e}")
+                        continue
+                    if spot_market.get('active') is False or futures_market.get('active') is False:
+                        continue
 
                     # 过滤陈旧行情（退市/停牌币种的 ticker 会保留最后价格）
                     st_ts = st.get('timestamp')

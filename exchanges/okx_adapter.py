@@ -32,7 +32,9 @@ class OKXAdapter(BaseExchange):
             'bid': raw.get('bidPx'),
             'ask': raw.get('askPx'),
             'last': raw.get('last'),
-            'baseVolume': raw.get('vol24h'),
+            # OKX 永续的 vol24h 是合约张数，volCcy24h 才是基础币数量；
+            # 现货的 vol24h 是基础币数量，volCcy24h 是计价币成交额。
+            'baseVolume': raw.get('volCcy24h') if is_swap else raw.get('vol24h'),
             'quoteVolume': None if is_swap else raw.get('volCcy24h'),
         }
 

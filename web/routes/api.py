@@ -18,6 +18,63 @@ def _int_arg(name: str, default: int, maximum: int) -> int:
     return max(0, min(value, maximum))
 
 
+def _market_data_freshness(data_collector, expected_exchanges, config_manager, now_ms):
+    """检查每个预期交易所是否都有足够新的资金费率和期现价格快照。"""
+    required = {str(name).strip().lower() for name in expected_exchanges if str(name).strip()}
+    try:
+        if hasattr(data_collector, 'get_market_data'):
+            market_data = data_collector.get_market_data()
+        else:
+            market_data = getattr(data_collector, 'market_data', {})
+    except Exception:
+        market_data = {}
+
+    funding_ttl_ms = max(
+        600,
+        config_manager.get_int('global', 'funding_refresh_interval', 300) * 2,
+    ) * 1000
+    price_ttl_ms = max(
+        60,
+        config_manager.get_int('global', 'price_stale_threshold', 600),
+    ) * 1000
+
+    def is_fresh(value, ttl_ms):
+        if value is None:
+            return False
+        try:
+            return now_ms - float(value) <= ttl_ms
+        except (TypeError, ValueError):
+            return False
+
+    funding_fresh = set()
+    price_fresh = set()
+    for exchanges in (market_data or {}).values():
+        if not isinstance(exchanges, dict):
+            continue
+        for exchange, data in exchanges.items():
+            if not isinstance(data, dict):
+                continue
+            name = str(exchange).lower()
+            if data.get('funding_rate') is not None and is_fresh(
+                data.get('funding_timestamp'), funding_ttl_ms
+            ):
+                funding_fresh.add(name)
+            if (
+                data.get('spot_price') and data.get('futures_price')
+                and is_fresh(data.get('timestamp'), price_ttl_ms)
+            ):
+                price_fresh.add(name)
+
+    stale_funding = sorted(required - funding_fresh)
+    stale_prices = sorted(required - price_fresh)
+    return {
+        'funding_fresh': bool(required) and not stale_funding,
+        'price_fresh': bool(required) and not stale_prices,
+        'stale_funding_exchanges': stale_funding,
+        'stale_price_exchanges': stale_prices,
+    }
+
+
 @api_bp.route('/status')
 def status():
     """系统状态"""
@@ -78,13 +135,19 @@ def health():
         )
         if isinstance(expected, str):
             expected = [x.strip().lower() for x in expected.split(',') if x.strip()]
+        expected = [str(name).strip().lower() for name in (expected or []) if str(name).strip()]
         active = set(data_collector.exchanges) if data_collector else set()
         missing = sorted(set(expected) - active)
         scan = (market_monitor.last_scan or {}) if market_monitor else {}
         scan_ts = scan.get('timestamp')
-        scan_age = (time.time() * 1000 - scan_ts) / 1000 if scan_ts else None
+        now = time.time()
+        now_ms = now * 1000
+        scan_age = (now_ms - scan_ts) / 1000 if scan_ts else None
         scan_interval = config_manager.get_int('global', 'monitor_scan_interval', 60)
         scan_fresh = scan_age is not None and scan_age <= max(300, scan_interval * 3)
+        data_freshness = _market_data_freshness(
+            data_collector, expected, config_manager, now_ms
+        )
         liquidation_status = (
             liquidation_monitor.get_status() if liquidation_monitor else {}
         )
@@ -101,6 +164,9 @@ def health():
             'database': True,
             'data_collector': data_collector is not None and bool(active),
             'all_enabled_exchanges': not missing,
+            'market_data_fresh': (
+                data_freshness['funding_fresh'] and data_freshness['price_fresh']
+            ),
             'market_monitor': market_monitor is not None and scan_fresh,
             'liquidation_monitor': (
                 not liquidation_enabled
@@ -117,7 +183,9 @@ def health():
             'exchanges': sorted(active),
             'missing_exchanges': missing,
             'last_scan_age_seconds': round(scan_age, 1) if scan_age is not None else None,
-            'timestamp': time.time(),
+            'stale_funding_exchanges': data_freshness['stale_funding_exchanges'],
+            'stale_price_exchanges': data_freshness['stale_price_exchanges'],
+            'timestamp': now,
         }), 200 if all_healthy else 503
     except Exception as e:
         logger.error(f"Health check failed: {e}")

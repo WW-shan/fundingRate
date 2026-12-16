@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """实战端点测试：覆盖 Web 全部页面 + REST API（含认证、过滤参数、写操作）"""
 import json
+import os
 import sys
 import time
 
@@ -9,6 +10,9 @@ import requests
 BASE = "http://127.0.0.1:5000"
 USERNAME = "admin"
 PASSWORD = "admin123"
+BASE = os.getenv("BASE_URL", BASE)
+USERNAME = os.getenv("WEB_USERNAME", USERNAME)
+PASSWORD = os.getenv("WEB_PASSWORD", PASSWORD)
 
 results = []
 

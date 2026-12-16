@@ -1063,7 +1063,8 @@ class LiquidationWebTests(unittest.TestCase):
                 ][:limit]
 
         monitor = Monitor()
-        app = create_app(FakeConfig(), FakeDB(), None, None, None, monitor)
+        with patch.dict(os.environ, {"SECRET_KEY": "s" * 64}, clear=False):
+            app = create_app(FakeConfig(), FakeDB(), None, None, None, monitor)
         client = app.test_client()
         with client.session_transaction() as session:
             session["logged_in"] = True

@@ -50,15 +50,27 @@ class AlertManager:
           1. 按严重度排序（critical 优先）
           2. 应用推送过滤（_should_push）与每轮推送上限
           3. 逐条判定是否推送（新事件 / 档位升级 / 提醒到期）
-          4. 所有待推送合并为一条 digest 消息
-        返回实际推送条数
+          4. 推送回调确认接受后，才提交推送状态与 pushed 标记
+        返回实际确认推送的条数
         """
+        max_push = max(0, self.config.get_int("alerts", "max_pushes_per_scan", 20))
+        return self._process_alerts(alerts, max_push=max_push)
+
+    def handle_alert(self, alert: Dict[str, Any], allow_push: bool = True) -> bool:
+        """处理单条告警（兼容接口）；推送时同样走 digest 通道"""
+        if not alert:
+            return False
+        max_push = 1 if allow_push else 0
+        return self._process_alerts([alert], max_push=max_push) > 0
+
+    def _process_alerts(self, alerts: List[Dict[str, Any]], max_push: int) -> int:
+        """两阶段处理：先筛选，再在分发成功后提交状态并落库。"""
         if not alerts:
             return 0
 
-        max_push = self.config.get_int("alerts", "max_pushes_per_scan", 20)
+        now = time.time()
         # 清理 24h 前的缓存，避免长期运行后无限增长
-        cutoff = time.time() - 86400
+        cutoff = now - 86400
         self._push_state = {
             k: v for k, v in self._push_state.items()
             if max(v.get("ts", 0), v.get("last_seen", 0)) >= cutoff
@@ -68,73 +80,101 @@ class AlertManager:
         severity_order = {"critical": 0, "emergency": 0, "warning": 1}
         sorted_alerts = sorted(alerts, key=lambda a: severity_order.get(a.get("level"), 9))
 
-        to_push: List[Dict[str, Any]] = []
+        # 用工作副本模拟本轮的状态变化，防止同一批中同一告警重复推送；
+        # 只有分发成功后才把成功状态写回正式状态。
+        working_states = {k: dict(v) for k, v in self._push_state.items()}
+        working_persist_cache = dict(self._persist_cache)
+        candidates: List[Dict[str, Any]] = []
+        pending_persist: List[Dict[str, Any]] = []
+
         for alert in sorted_alerts:
-            allow_push = self._should_push(alert) and len(to_push) < max_push
-            if self._handle_alert(alert, allow_push=allow_push):
-                to_push.append(alert)
+            key = self._dedup_key(alert)
+            level = alert.get("level", "warning")
+            state = working_states.get(key) or {}
+            is_liquidation = alert.get("alert_type") == "liquidation_surge"
 
-        if to_push:
-            self._dispatch_digest(to_push)
-        return len(to_push)
+            persist_cooldown = self.config.get_int("alerts", "persist_cooldown", 1800)
+            if is_liquidation:
+                persist_cooldown = self.config.get_int(
+                    "alerts", "liquidation_persist_cooldown", 300
+                )
+            persist_ok = (now - working_persist_cache.get(key, 0)) >= persist_cooldown
 
-    def handle_alert(self, alert: Dict[str, Any], allow_push: bool = True) -> bool:
-        """处理单条告警（兼容接口）；推送时同样走 digest 通道"""
-        pushed = self._handle_alert(alert, allow_push=allow_push and self._should_push(alert))
-        if pushed:
-            self._dispatch_digest([alert])
-        return pushed
+            band = self._alert_band(alert)
+            reset_gap = self.config.get_int("alerts", "push_reset_gap", 3600)
+            reminder = self.config.get_int("alerts", "push_reminder_cooldown", 86400)
+            if is_liquidation:
+                reset_gap = self.config.get_int("alerts", "liquidation_reset_gap", 180)
+                reminder = self.config.get_int(
+                    "alerts", "liquidation_reminder_cooldown", 600
+                )
+            is_new = (not state) or (now - state.get("last_seen", 0)) > reset_gap
 
-    def _handle_alert(self, alert: Dict[str, Any], allow_push: bool) -> bool:
-        """Persist one alert and apply per-type cooldown / reminder rules."""
-        key = self._dedup_key(alert)
-        level = alert.get("level", "warning")
-        now = time.time()
-        is_liquidation = alert.get("alert_type") == "liquidation_surge"
-
-        persist_cooldown = self.config.get_int("alerts", "persist_cooldown", 1800)
-        if is_liquidation:
-            persist_cooldown = self.config.get_int(
-                "alerts", "liquidation_persist_cooldown", 300
+            allow_push = (
+                max_push > 0
+                and len(candidates) < max_push
+                and self._should_push(alert)
             )
-        persist_ok = (now - self._persist_cache.get(key, 0)) >= persist_cooldown
-
-        state = self._push_state.get(key) or {}
-        band = self._alert_band(alert)
-        reset_gap = self.config.get_int("alerts", "push_reset_gap", 3600)
-        reminder = self.config.get_int("alerts", "push_reminder_cooldown", 86400)
-        if is_liquidation:
-            reset_gap = self.config.get_int("alerts", "liquidation_reset_gap", 180)
-            reminder = self.config.get_int(
-                "alerts", "liquidation_reminder_cooldown", 600
+            push_ok = bool(
+                allow_push
+                and (
+                    is_new
+                    or band > int(state.get("band", -1))
+                    or now - state.get("ts", 0) >= reminder
+                )
             )
-        is_new = (not state) or (now - state.get("last_seen", 0)) > reset_gap
 
-        push_ok = False
-        if allow_push:
-            if is_new:
-                push_ok = True
-            elif band > int(state.get("band", -1)):
-                push_ok = True
-            elif now - state.get("ts", 0) >= reminder:
-                push_ok = True
+            next_state = dict(state)
+            next_state["last_seen"] = now
+            if push_ok:
+                next_state["ts"] = now
+                next_state["band"] = band
+                next_state["level"] = level
+                candidates.append({
+                    "alert": alert,
+                    "key": key,
+                    "level": level,
+                    "persist_ok": persist_ok,
+                })
+                if persist_ok:
+                    working_persist_cache[key] = now
+            elif persist_ok:
+                pending_persist.append({"alert": alert, "key": key})
+                working_persist_cache[key] = now
+            working_states[key] = next_state
 
-        state["last_seen"] = now
-        if push_ok:
-            state["ts"] = now
-            state["band"] = band
-            state["level"] = level
-        self._push_state[key] = state
-        if push_ok or (now - float(state.get("saved") or 0)) >= 300:
-            self._save_push_state(key, state, now)
+        to_push = [item["alert"] for item in candidates]
+        dispatch_ok = self._dispatch_digest(to_push) if to_push else True
+        selected_keys = {item["key"] for item in candidates}
 
-        if persist_ok or push_ok:
-            self._persist(alert, pushed=push_ok)
-            self._persist_cache[key] = now
+        for key, state in working_states.items():
+            if key in selected_keys and not dispatch_ok:
+                # 推送失败：保留上次成功推送的档位和时间，只更新 last_seen，
+                # 使下一轮扫描仍满足重试条件。
+                final_state = dict(self._push_state.get(key) or {})
+                final_state["last_seen"] = now
+            else:
+                final_state = state
+            self._push_state[key] = final_state
+            force_save = key in selected_keys and dispatch_ok
+            if force_save or now - float(final_state.get("saved") or 0) >= 300:
+                self._save_push_state(key, final_state, now)
 
-        if push_ok:
-            logger.info(f"[ALERT][{level}] {alert.get('message')}")
-        return push_ok
+        for item in pending_persist:
+            self._persist(item["alert"], pushed=False)
+            self._persist_cache[item["key"]] = now
+
+        for item in candidates:
+            if dispatch_ok:
+                self._persist(item["alert"], pushed=True)
+                self._persist_cache[item["key"]] = now
+                logger.info(f"[ALERT][{item['level']}] {item['alert'].get('message')}")
+            elif item["persist_ok"]:
+                # 首次失败也要在面板留下真实状态；成功后下一轮会再记一条 pushed=1。
+                self._persist(item["alert"], pushed=False)
+                self._persist_cache[item["key"]] = now
+
+        return len(candidates) if dispatch_ok else 0
 
     def _should_push(self, alert: Dict[str, Any]) -> bool:
         """推送过滤：各类型独立阈值（低于阈值仅落库上面板）"""
@@ -213,11 +253,19 @@ class AlertManager:
         else:
             return 0
 
-        band = 0
+        metric_band = 0
         for step in steps:
             if metric >= step:
-                band += 1
-        return band
+                metric_band += 1
+        # 等级优先于同一等级内的指标细分档位：critical 必须高于任意
+        # warning，emergency 必须高于任意 critical，避免因金额触发升级时
+        # 指标倍数仍停留在原档而漏推。
+        level_rank = {
+            "warning": 0,
+            "critical": 1,
+            "emergency": 2,
+        }.get(str(alert.get("level") or "warning").lower(), 0)
+        return level_rank * 10 + metric_band
 
     def _load_push_state(self):
         """从数据库加载推送状态（跨重启去重）"""
@@ -233,7 +281,7 @@ class AlertManager:
                 last_seen = float(r.get("last_seen") or 0)
                 self._push_state[r["key"]] = {
                     "ts": float(r.get("ts") or 0),
-                    "band": int(r.get("band") or -1),
+                    "band": int(r.get("band")) if r.get("band") is not None else -1,
                     "level": r.get("level") or "",
                     "last_seen": last_seen,
                     "saved": last_seen,
@@ -260,7 +308,8 @@ class AlertManager:
                     timestamp = excluded.timestamp
                 """,
                 (
-                    key, float(state.get("ts") or 0), int(state.get("band") or 0),
+                    key, float(state.get("ts") or 0),
+                    int(state.get("band")) if state.get("band") is not None else -1,
                     state.get("level") or "", float(state.get("last_seen") or now),
                     int(now * 1000),
                 )
@@ -281,18 +330,25 @@ class AlertManager:
             exchange = f"{exchange}:{details.get('side', '')}"
         return f"{alert_type}|{alert.get('symbol')}|{exchange}"
 
-    def _dispatch_digest(self, alerts: List[Dict[str, Any]]):
-        """把一批待推送告警合并为一条 digest 分发"""
+    def _dispatch_digest(self, alerts: List[Dict[str, Any]]) -> bool:
+        """分发 digest；所有回调均接受（未抛异常且未返回 False）才视为成功。"""
         digest = {
             "alerts": alerts,
             "count": len(alerts),
             "timestamp": int(time.time() * 1000),
         }
+        if not self.push_callbacks:
+            return True
+        accepted = True
         for cb in self.push_callbacks:
             try:
-                cb(digest)
+                if cb(digest) is False:
+                    logger.error("Push callback rejected alert digest")
+                    accepted = False
             except Exception as e:
                 logger.error(f"Push callback error: {e}")
+                accepted = False
+        return accepted
 
     def _persist(self, alert: Dict[str, Any], pushed: bool):
         """落库"""

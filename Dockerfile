@@ -20,7 +20,7 @@ EXPOSE 5000
 
 # 健康检查
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
-    CMD python -c "import requests; requests.get('http://localhost:5000/api/health', timeout=5)"
+    CMD python -c "import requests; response = requests.get('http://localhost:5000/api/health', timeout=5); response.raise_for_status()"
 
 # 启动命令
 CMD ["python", "main.py"]

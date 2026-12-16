@@ -125,7 +125,7 @@ class TelegramBot:
         except Exception as e:
             logger.error(f"Error stopping bot: {e}")
 
-    def push_alert(self, payload: Dict[str, Any]):
+    def push_alert(self, payload: Dict[str, Any]) -> bool:
         """告警推送（由 AlertManager 回调）
 
         兼容两种入参：
@@ -138,13 +138,16 @@ class TelegramBot:
             alerts = [payload] if payload else []
 
         if not alerts:
-            return
+            return True
 
         # One Telegram message per alert event. Funding alerts already merge all
         # anomalous exchanges for the same symbol; unrelated events such as
         # different depeg assets must not be mixed into one digest message.
+        accepted = True
         for alert in alerts:
-            self._send_async(self._format_single_alert(alert))
+            if not self._send_async(self._format_single_alert(alert)):
+                accepted = False
+        return accepted
 
     def _format_digest(self, alerts: List[Dict[str, Any]]) -> str:
         """多条告警合并为一条汇总消息"""
@@ -389,22 +392,23 @@ class TelegramBot:
         lines.append(f"\n24h 告警: {stats.get('total', 0)} 条")
         self._send_async("\n".join(lines))
 
-    def _send_async(self, message: str):
+    def _send_async(self, message: str) -> bool:
         """异步发送；loop 未就绪时先入队，启动后统一补发，避免启动窗口丢消息"""
         if not self.app or not self.chat_id:
-            return
+            return False
         loop = self._loop
         if loop and loop.is_running():
             try:
                 asyncio.run_coroutine_threadsafe(self._send(message), loop)
-                return
+                return True
             except Exception as e:
                 logger.error(f"Failed to queue message: {e}")
-                return
+                return False
         with self._pending_lock:
             self._pending_messages.append(message)
             pending = len(self._pending_messages)
         logger.warning(f"TG loop not ready, message queued (pending={pending})")
+        return True
 
     def _flush_pending_messages(self):
         """在 bot loop 启动后补发启动窗口内积压的消息"""
