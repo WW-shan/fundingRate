@@ -1,0 +1,65 @@
+{
+  "candidate_rows": 16145,
+  "symbols": 221,
+  "exchange_legs": 817,
+  "generated_at_utc": "2026-12-17T22:22:01.128005+00:00",
+  "closed_candles_only": true,
+  "verification_method": "reopen source caches and check each required hourly timestamp",
+  "fetch_attempted": false,
+  "expected_hours": 387678,
+  "actual_hours": 387615,
+  "missing_hours": 63,
+  "duplicate_hours": 0,
+  "unaligned_hours": 0,
+  "invalid_ohlcv_hours": 0,
+  "earliest_utc": "2026-09-17T23:00:00+00:00",
+  "latest_utc": "2026-12-17T20:00:00+00:00",
+  "per_exchange": {
+    "binance": {
+      "legs": 208,
+      "hours": 105962
+    },
+    "bitget": {
+      "legs": 174,
+      "hours": 87715
+    },
+    "bybit": {
+      "legs": 172,
+      "hours": 82628
+    },
+    "gate": {
+      "legs": 142,
+      "hours": 58499
+    },
+    "okx": {
+      "legs": 121,
+      "hours": 52811
+    }
+  },
+  "threshold_apr_ratio": 5.0,
+  "max_hold_hours": 168,
+  "execution_delay_hours": 4,
+  "lookback_hours": 25,
+  "missing_cache_legs": 0,
+  "incomplete_legs": 6,
+  "initial_history_unknown_hours": 63,
+  "signal_to_exit_missing_hours": 0,
+  "not_yet_closed_hours": 0,
+  "estimated_fetch_requests": 6,
+  "cache_errors": 0,
+  "fetch_errors": 0,
+  "candidate_source": "all eligible exchange-pair/hour spreads from funding_replay_data.load_market",
+  "funding_semantics": "last settled rate, not historical predicted funding",
+  "windows_utc": [
+    {
+      "start": "2026-09-19T00:00:00Z",
+      "end": "2026-11-30T23:00:00Z",
+      "pair_hours": 14130
+    },
+    {
+      "start": "2026-12-01T00:00:00Z",
+      "end": "2026-12-10T16:00:00Z",
+      "pair_hours": 2015
+    }
+  ]
+}

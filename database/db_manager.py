@@ -298,6 +298,7 @@ class DatabaseManager:
 
         ``rows`` 来自 MarketMonitor.build_cross_exchange_spreads，已经按
         |APR 差| 降序排列。保存的是当时可见的预测费率和下一次结算时间，
+        APR 差按空腿减多腿保存；价格仅保存源快照已有值，缺失时保留 NULL。
         不保存成交结果，也不使用任何未来数据。
         """
         if not rows or max_rows <= 0:
@@ -307,7 +308,6 @@ class DatabaseManager:
         saved = []
         for rank, row in enumerate(rows[:max_rows], start=1):
             a_is_long = float(row['apr_a']) <= float(row['apr_b'])
-            long_row, short_row = (row, row) if a_is_long else (row, row)
             a_suffix, b_suffix = ('a', 'b') if a_is_long else ('b', 'a')
             saved.append((
                 bucket,
@@ -324,7 +324,7 @@ class DatabaseManager:
                 row.get(f'next_funding_time_{b_suffix}'),
                 row.get(f'apr_{a_suffix}'),
                 row.get(f'apr_{b_suffix}'),
-                row.get('apr_spread'),
+                float(row[f'apr_{b_suffix}']) - float(row[f'apr_{a_suffix}']),
                 (
                     (float(row.get(f'rate_{b_suffix}')) - float(row.get(f'rate_{a_suffix}')))
                     if row.get(f'rate_{a_suffix}') is not None
