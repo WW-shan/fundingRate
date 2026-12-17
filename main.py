@@ -55,7 +55,10 @@ class FundingRateMonitorSystem:
         # 告警链路：monitor -> alert_manager -> telegram
         self.market_monitor.register_alert_callback(self.alert_manager.handle_alerts)
         self.liquidation_monitor.register_alert_callback(self.alert_manager.handle_alerts)
-        self.alert_manager.register_push_callback(self.tg_bot.push_alert)
+        if self.tg_bot.app and self.tg_bot.chat_id:
+            self.alert_manager.register_push_callback(self.tg_bot.push_alert)
+        else:
+            logger.info("Telegram push disabled; alerts remain available in the web panel")
 
         logger.info("System initialization completed")
         logger.info("=" * 60)
