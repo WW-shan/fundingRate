@@ -42,6 +42,8 @@
 - `all_symbol_top_rank_summary.csv`：固定持有、动态退出、三档成本下的第一排名结果。
 - `all_symbol_top_rank_dynamic_capacity.csv`：候选动态规则的逐笔成交时间、资金费、价格和单腿风险。
 - `all_symbol_top_rank_coverage.csv`：五家交易所的数据文件和记录覆盖。
+- `all_symbol_threshold_exit_summary.csv`：退出阈值、持有上下限、单/双资金槽的完整参数网格。
+- `all_symbol_threshold_exit_candidate_events.csv`：当前单槽候选的逐笔收益、风险与成交时间。
 
 从整张网格样本内挑出的动态最好组，36bps 成本、独立信号均值 +29.95bps；同币去重、一次一仓后均值 -0.08bps、p10 -123.81bps，去掉最大赢家后均值 -26.66bps。没有配置同时满足跨月、足够样本和尾部要求。
 
