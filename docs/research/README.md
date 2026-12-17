@@ -7,7 +7,9 @@
 - [`high-apr-funding-arbitrage-playbook.md`](./high-apr-funding-arbitrage-playbook.md)
   - 主手册：APR/结算 bps 换算、四种策略模式、候选硬闸门、执行、退出、ADL、数据和当前默认决定。
 - [`high-apr-180d-cashflow-backtest.md`](./high-apr-180d-cashflow-backtest.md)
-  - 当前权威复测：逐腿结算现金流、不同结算间隔、动态退出、组合去重、成本压力和分批容量。结论是当前不启用实盘资金。
+  - 逐腿结算现金流、不同结算间隔、动态退出、组合去重、成本压力和分批容量的排查记录；因不符合“只做第一名”的规则，已被下方报告取代。
+- [`all-symbol-top-rank-backtest.md`](./all-symbol-top-rank-backtest.md)
+  - 当前权威复测：五家、所有可配对币种、按当时可见榜单只做第一名或不重复交易所的第二名，再按真实资金费和价格算结果。
 - [`experience-posts.md`](./experience-posts.md)
   - 真实经验帖/复盘摘录：爆仓、单腿、滑点、API 限频、结算偏差、maker/taker、深度陷阱、负费率。
 - [`source-matrix.csv`](./source-matrix.csv)
@@ -33,5 +35,5 @@
 ## 当前状态
 
 - 项目现有监控：125 项测试通过；本地启动后五家交易所健康检查 `healthy`；测试后已关闭。
-- 研究阶段：没有使用私有 API Key，没有下真实订单。180 天逐腿现金流复测后没有配置通过实盘门槛；实盘默认额度为零，影子工程上限为每腿 100 USDT、1x、单币单仓。
+- 研究阶段：没有使用私有 API Key，没有下真实订单。全币种第一排名候选有正均值但尾部重，实盘默认额度为零；影子工程上限为每腿 100 USDT、1x、单币单仓。
 - 当前最重要的缺口：历史“下一期预测费率”和盘口、ADL、保证金时间序列不足；需要先持续记录，再做样本外复测。

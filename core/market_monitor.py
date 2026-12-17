@@ -66,15 +66,20 @@ class MarketMonitor:
         """执行一次完整扫描，返回快照并触发告警（批量回调）"""
         market_data = self.data_collector.get_market_data()
         stablecoin_data = self.data_collector.get_stablecoin_data()
+        scanned_at = int(time.time() * 1000)
 
         apr_ranking = self.build_apr_ranking(market_data)
         cross_spreads = self.build_cross_exchange_spreads(market_data)
+        try:
+            self.db.archive_funding_opportunities(scanned_at, cross_spreads)
+        except Exception as e:
+            logger.error(f"Failed to archive funding opportunity snapshot: {e}")
         basis_list = self.build_basis_list(market_data)
         depeg_list = self.build_depeg_list(stablecoin_data)
         issuer_spreads = self.build_cross_issuer_spreads(stablecoin_data)
 
         self.last_scan = {
-            'timestamp': int(time.time() * 1000),
+            'timestamp': scanned_at,
             'apr_ranking': apr_ranking,
             'cross_spreads': cross_spreads,
             'basis': basis_list,
@@ -202,6 +207,10 @@ class MarketMonitor:
                         'exchange_b': ex_b,
                         'rate_a': a.get('funding_rate'),
                         'rate_b': b.get('funding_rate'),
+                        'interval_a': a.get('funding_interval'),
+                        'interval_b': b.get('funding_interval'),
+                        'next_funding_time_a': a.get('next_funding_time'),
+                        'next_funding_time_b': b.get('next_funding_time'),
                         'apr_a': apr_a,
                         'apr_b': apr_b,
                         'apr_spread': apr_b - apr_a,

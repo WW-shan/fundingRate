@@ -213,6 +213,41 @@ class DatabaseManager:
                 ON liquidation_minutes(symbol, bucket)
             """)
 
+            # 保留扫描器当时实际看到的头部机会。资金费快照本身只留一天，
+            # 这里按 5 分钟去重保存全市场排名，供以后做无未来数据的回测。
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS funding_opportunity_snapshots (
+                    bucket BIGINT NOT NULL,
+                    rank INTEGER NOT NULL,
+                    scanned_at BIGINT NOT NULL,
+                    symbol VARCHAR(30) NOT NULL,
+                    long_exchange VARCHAR(20) NOT NULL,
+                    short_exchange VARCHAR(20) NOT NULL,
+                    long_funding_rate DECIMAL(18,10),
+                    short_funding_rate DECIMAL(18,10),
+                    long_interval BIGINT,
+                    short_interval BIGINT,
+                    long_next_funding_time BIGINT,
+                    short_next_funding_time BIGINT,
+                    long_apr DECIMAL(18,8),
+                    short_apr DECIMAL(18,8),
+                    apr_spread DECIMAL(18,8),
+                    funding_rate_spread DECIMAL(18,10),
+                    interval_mismatch BOOLEAN,
+                    long_futures_price DECIMAL(24,10),
+                    short_futures_price DECIMAL(24,10),
+                    long_spot_price DECIMAL(24,10),
+                    short_spot_price DECIMAL(24,10),
+                    long_volume DECIMAL(24,8),
+                    short_volume DECIMAL(24,8),
+                    PRIMARY KEY (bucket, rank)
+                )
+            """)
+            cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_funding_opportunity_snapshots_time
+                ON funding_opportunity_snapshots(scanned_at)
+            """)
+
             logger.info("Database initialized successfully")
 
     # 数据保留策略（天）：只保留面板需要的时间窗口，防止数据库无限膨胀
@@ -224,6 +259,7 @@ class DatabaseManager:
         'liquidation_minutes': 8,   # 爆仓分钟聚合保留 7 天面板窗口
         'alerts': 30,               # 告警历史面板最长 7 天
         'alert_push_state': 2,      # 推送状态（跨重启去重）
+        'funding_opportunity_snapshots': 180,  # 扫描器当时看到的头部机会
     }
 
     def cleanup_old_data(self) -> int:
@@ -233,7 +269,11 @@ class DatabaseManager:
         for table, days in self.RETENTION_DAYS.items():
             cutoff = now_ms - days * 86400 * 1000
             try:
-                timestamp_column = 'bucket' if table == 'liquidation_minutes' else 'timestamp'
+                timestamp_column = (
+                    'bucket'
+                    if table in {'liquidation_minutes', 'funding_opportunity_snapshots'}
+                    else 'timestamp'
+                )
                 with self.get_connection() as conn:
                     cur = conn.execute(
                         f"DELETE FROM {table} WHERE {timestamp_column} < ?", (cutoff,)
@@ -245,6 +285,77 @@ class DatabaseManager:
             except Exception as e:
                 logger.error(f"Retention cleanup failed for {table}: {e}")
         return total
+
+    def archive_funding_opportunities(
+        self,
+        timestamp_ms: int,
+        rows: List[Dict[str, Any]],
+        *,
+        max_rows: int = 20,
+        bucket_ms: int = 300_000,
+    ) -> int:
+        """保存一次扫描中全市场排名靠前的机会，同一时间桶只留最后一次扫描。
+
+        ``rows`` 来自 MarketMonitor.build_cross_exchange_spreads，已经按
+        |APR 差| 降序排列。保存的是当时可见的预测费率和下一次结算时间，
+        不保存成交结果，也不使用任何未来数据。
+        """
+        if not rows or max_rows <= 0:
+            return 0
+
+        bucket = (int(timestamp_ms) // bucket_ms) * bucket_ms
+        saved = []
+        for rank, row in enumerate(rows[:max_rows], start=1):
+            a_is_long = float(row['apr_a']) <= float(row['apr_b'])
+            long_row, short_row = (row, row) if a_is_long else (row, row)
+            a_suffix, b_suffix = ('a', 'b') if a_is_long else ('b', 'a')
+            saved.append((
+                bucket,
+                rank,
+                int(timestamp_ms),
+                row['symbol'],
+                row[f'exchange_{a_suffix}'],
+                row[f'exchange_{b_suffix}'],
+                row.get(f'rate_{a_suffix}'),
+                row.get(f'rate_{b_suffix}'),
+                row.get(f'interval_{a_suffix}'),
+                row.get(f'interval_{b_suffix}'),
+                row.get(f'next_funding_time_{a_suffix}'),
+                row.get(f'next_funding_time_{b_suffix}'),
+                row.get(f'apr_{a_suffix}'),
+                row.get(f'apr_{b_suffix}'),
+                row.get('apr_spread'),
+                (
+                    (float(row.get(f'rate_{b_suffix}')) - float(row.get(f'rate_{a_suffix}')))
+                    if row.get(f'rate_{a_suffix}') is not None
+                    and row.get(f'rate_{b_suffix}') is not None
+                    else None
+                ),
+                bool(row.get('interval_mismatch')),
+                row.get(f'futures_price_{a_suffix}'),
+                row.get(f'futures_price_{b_suffix}'),
+                row.get(f'spot_price_{a_suffix}'),
+                row.get(f'spot_price_{b_suffix}'),
+                row.get(f'volume_{a_suffix}'),
+                row.get(f'volume_{b_suffix}'),
+            ))
+
+        with self.get_connection() as conn:
+            conn.execute(
+                'DELETE FROM funding_opportunity_snapshots WHERE bucket = ?',
+                (bucket,),
+            )
+            conn.executemany("""
+                INSERT INTO funding_opportunity_snapshots (
+                    bucket, rank, scanned_at, symbol, long_exchange, short_exchange,
+                    long_funding_rate, short_funding_rate, long_interval, short_interval,
+                    long_next_funding_time, short_next_funding_time, long_apr, short_apr,
+                    apr_spread, funding_rate_spread, interval_mismatch,
+                    long_futures_price, short_futures_price, long_spot_price,
+                    short_spot_price, long_volume, short_volume
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, saved)
+        return len(saved)
 
     def execute_query(self, query: str, params: tuple = ()) -> List[Dict[str, Any]]:
         """执行查询并返回结果"""
