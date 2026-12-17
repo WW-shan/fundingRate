@@ -1,0 +1,57 @@
+﻿evidence_grade,type,name,url,useful_mechanism,fit_for_high_yield_small_capacity,verdict,notes
+A,代码/项目,flatdelta/funding-arb,https://github.com/flatdelta/funding-arb,硬闸门、复合评分、退出阶梯、保证金预清算、独立 Guardian、backtest/dry-run/shadow/live 分层,很高：完整的工程蓝图,重点借鉴架构和规则，不直接复制 AGPL 代码,结构最完整；参数是特定样本调出来的，不能照搬数值
+A,代码/项目,a3165458/arb-bot,https://github.com/a3165458/arb-bot,逐仓强平公式、逐腿保证金、盘口深度定单、双腿预检、单腿异常、对账、全仓/逐仓区别,很高：风险与执行核心,借鉴 leverage.rs、preflight.rs、sizing.rs、reconcile.rs,12 家场所；很多实盘事故后的硬规则
+A,代码/项目,counterfactual5/funding-arb,https://github.com/counterfactual5/funding-arb,Pure Futures、跨结算周期、real_edge=net_edge-mark_spread、盘口深度、回测,高：跨所期期套利核心,借鉴跨间隔现金流、真实边际、深度检查,明确承认执行层不处理跨所保证金迁移和清算监控
+B,代码/项目,DaniilMusin/funding_arbitrage_bot_multiple,https://github.com/DaniilMusin/funding_arbitrage_bot_multiple,Hummingbot 分支：ADL 风险等级、保证金健康度、edge 拆解、结算调度、对冲缺口、重启对账,高：ADL/保证金与工程化,借鉴 ADL 映射、settlement scheduler、reconciliation,ADL 仍不是概率预测，只是风险等级
+A,代码/项目,pranay123-stack/perp-funding-basis-arb,https://github.com/pranay123-stack/perp-funding-basis-arb,484 测试、约束优化仓位、多腿状态机、风险引擎、重启恢复、拒绝原因,高：工程测试与状态机,借鉴 state machine、risk metric、rejection reasons,合成数据、paper only、未覆盖 ADL/保险基金
+B,代码/复盘,geerazaa-debug/funding-rate-arbitrage,https://github.com/geerazaa-debug/funding-rate-arbitrage,177 测试后因手续费/深度 NO-GO；记录 22 个执行缺陷和测量陷阱,很高：失败模式清单,借鉴 signed mean、4h/8h 归一化、depth probe、单腿回滚,结论是 NO-GO，不能当收益来源
+B,代码/项目,vooi-app/vooi-funding-bot-example,https://github.com/vooi-app/vooi-funding-bot-example,24h/7d 同向、尖峰比率、最低净 APR、safe floor、最短/最长持有、cooldown、limit-then-market,高：筛选和退出规则,借鉴 12 个过滤器、safe floor、bracket SL/TP、冷却,代码为示例/生产实验，默认参数不可盲目实盘
+B,代码/回测,Jesseliverse01/perpetual-arbitrage-skill,https://github.com/Jesseliverse01/perpetual-arbitrage-skill,0-10 评分、81 币 208 天回测、437 笔、资金费/价格/手续费拆解,高：评分与实证,借鉴评分维度、70%净APR门槛、事件拆解,未建模滑点/逐腿强平；成交额门槛不足
+B,代码/工具,MilaArtyNew/carrypilot,https://github.com/MilaArtyNew/carrypilot,Telegram 审批、暂停/恢复、双腿存在性、止损、时间退出、paper/live ledger,高：人机审批流程,借鉴 Approve/Skip、pause、leg health、closeall,风控相对简单，不能直接当执行引擎
+B,研究/回测,cengizmandros/crypto-funding-carry-research,https://github.com/cengizmandros/crypto-funding-carry-research,5 分钟标记价强平、1x-20x 杠杆扫描、延迟保证金规则、walk-forward,高：杠杆与强平压力测试,借鉴 liquidation simulator、leverage sweep、holdout,spot-perp，不是跨所期期；结论偏负
+B,研究/回测,button32323/quant-lab,https://github.com/button32323/quant-lab,carry/leverage/capacity/regime 多组回测,高：收益与容量基准,借鉴 funding regime、容量分层、压力测试,不同市场和参数，不可直接复用
+B,代码/项目,liurenchang62/cross-exchange-perpetual-swap-spread-arbitrage-system,https://github.com/liurenchang62/cross-exchange-perpetual-swap-spread-arbitrage-system,滚动中位价差、leader move、双腿异步成交、反转腿、资金再平衡,高：跨所执行与状态,借鉴 asymmetric fill recovery、cooldown、capital rebalancing,偏价差套利，不是资金费差
+B,代码/项目,wepoets1107/backpack-arbitrage,https://github.com/wepoets1107/backpack-arbitrage,maker-first、单腿成交后 taker 兜底、3 分钟超时、3 次重挂、真实 API 持仓,高：分笔/配对执行,借鉴 maker→taker fallback、真实持仓恢复,只做正费率 spot-perp，不覆盖负费率
+B,代码/项目,mmletgo/funding-rate-arb,https://github.com/mmletgo/funding-rate-arb,布林带基差、结算窗口 STRICT/NORMAL/MARKET、L1-L4 不平衡追赶、ADL 阈值,高：结算窗口和双腿追赶,借鉴 settlement phases、imbalance levels、ADL warning,单所 spot-perp，跨所部分需重写
+B,代码/项目,gajesh2007/funding-arb-bot,https://github.com/gajesh2007/funding-arb-bot,20bps 最小边际、24h 历史、12 样本 2σ 尖峰、atomic legs、stop/TP、max hold,中高：尖峰过滤,借鉴 2σ 过滤和原子双腿,Lighter/Hyperliquid 特定，深度模型简单
+B,代码/项目,alexanderlmoran/funding-arb-bot,https://github.com/alexanderlmoran/funding-arb-bot,完整手续费/盈亏平衡、强平距离 30% 告警/15% 平仓、逐仓、depeg,中高：成本与保证金,借鉴 cost model、liq buffer、stablecoin depeg,偏 spot-perp；执行细节不如 flatdelta/arb-rust
+C,代码/项目,Nickseen/Funding-Bot,https://github.com/Nickseen/Funding-Bot,结算前高频检查、-3bps 智能平仓、-20bps 紧急平仓、腿存在性、回滚,中：结算与单腿应对,借鉴 smart/emergency close、restart recovery,参数激进，平台/执行差异需重验
+B,代码/回测,ChiaMinjun/funding-carry,https://github.com/ChiaMinjun/funding-carry,无前视回测、实际结算、手续费/滑点、10%入场/0%退出滞回,中：回测纪律,借鉴 hysteresis、实际 funding stamp,spot-perp；容量和跨所不适用
+C,研究,zxcvbas12/crypto-funding-carry,https://github.com/zxcvbas12/crypto-funding-carry,杠杆与对冲比例测试、2x/3x 强平风险,中：杠杆风险示例,借鉴 hedge ratio/liq stress,研究性强，执行数据不足
+C,代码/项目,0xMaxMa/aster-funding-arbitrage-bot,https://github.com/0xMaxMa/aster-funding-arbitrage-bot,等待低基差、分批开平、单腿消失紧急平仓,中：低基差+批次执行,借鉴 scale-in/out、单腿 emergency,Aster 特定，规模小
+C,代码/项目,50shadesofgwei/funding-rate-arbitrage,https://github.com/50shadesofgwei/funding-rate-arbitrage,DEX/CEX 匹配、盈利检查、历史资金费,中低：早期多场所匹配,借鉴 symbol matching/fee model,较旧，执行不成熟
+C,代码/工具,aoki-h-jp/funding-rate-arbitrage,https://github.com/aoki-h-jp/funding-rate-arbitrage,多 CEX 扫描、手续费计算,中：数据/费用对照,借鉴多所扫描和 fee 计算,不含自动执行
+C,基础设施,godzilla-foundation/godzilla-community,https://github.com/godzilla-foundation/godzilla-community,C++/Python 低延迟执行、journal、process isolation,低（当前 Python/SQLite 阶段）；以后规模化再看,学习低延迟/隔离架构,不是现成策略；社区版策略模板有限
+C,代码/项目,pendle-finance/arbitrage-with-crossex,https://github.com/pendle-finance/arbitrage-with-crossex,四腿 Boros+CrossEx、跨场所保证金、清债/减仓、操作向导,中：跨场所保证金/多腿执行参考,借鉴四腿顺序、debt/delever、账户状态,产品复杂、依赖 CrossEx/Boros，不直接适用五所期期
+C,代码/项目,stephenpeters/delta_neutral_strategies,https://github.com/stephenpeters/delta_neutral_strategies,Hyperliquid spot-perp、30% liq buffer、max slippage 10bps、backtest,中：基础风控,借鉴 liq buffer、slippage gate,单所 spot-perp，funding regime 依赖强
+C,代码/项目,bmwtx3/sol-basis-bot,https://github.com/bmwtx3/sol-basis-bot,Solana Drift basis、risk manager、leverage optimizer、adaptive sizing,中：仓位自适应,借鉴 leverage 逐步提升、equity tracking,链上执行/协议风险不同
+C,代码/项目,MRowhani/basis-funding-arbitrage-bot,https://github.com/MRowhani/basis-funding-arbitrage-bot,Rust basis engine、state machine、partial fill/repair、staged exits,中：状态机,借鉴状态/事件日志/退出阶梯,spot-perp、KuCoin/MEXC 示例
+A/B,研究/项目,Crane-lupert/crypto_basis_arb,https://github.com/Crane-lupert/crypto_basis_arb,理论公允基差、预注册规则、成本/延迟诊断、paper/testnet,中高：理论与回测严谨性,借鉴 fair value、pre-registration、latency sensitivity,单一 Binance、spot/quarterly，不可直接搬参数
+C,研究/项目,aayanvatsa04/btc-perpetual-funding-arbitrage,https://github.com/aayanvatsa04/btc-perpetual-funding-arbitrage,OU 均值回归、2 年 Bybit 回测、paper trading,中低：均值回归信号,借鉴 OU/z-score/半衰期,交易少、收益小、regime 依赖
+D,营销/闭源,PsychologistLeap/Funding-Rate-Arbitrage-Bot,https://github.com/PsychologistLeap/Funding-Rate-Arbitrage-Bot,宣传 spot-perp、自动对冲、保证金/强平缓冲,低：无可用源码,只作为功能清单，不采用,README 主要是推广/下载
+C/D,代码/项目,IrakliXYZ/ARBOT,https://github.com/IrakliXYZ/ARBOT,spot-futures funding bot、15-30% 年化宣传,低：太简化,仅看基础结构,无完整风控/回测证据
+C,代码/项目,tubexchat/binance_tradingbot_rocky,https://github.com/tubexchat/binance_tradingbot_rocky,负费率自动化、单所 Binance,中低：负费率示例,借鉴负费率开平逻辑,单所、执行/风控有限
+C/D,闭源/安装器,sniper327/sniper,https://github.com/sniper327/sniper,MMR 实时、单腿异常、禁止开/平、策略锁定、盘口拆单,中：功能清单,只借鉴检查项，不使用闭源安装器,README 无核心源码/许可
+C,代码/工具,rickymao-apple/bnb-arbitrage-bot,https://github.com/rickymao-apple/bnb-arbitrage-bot,Binance 只读监控、现货/永续匹配、余额/持仓查询,低：监控参考,借鉴只读凭证和状态区分,明确不执行交易
+C,代码/工具,supervik/funding-rate-arbitrage-scanner,https://github.com/supervik/funding-rate-arbitrage-scanner,CCXT 多所费率/历史/波动率扫描,低中：数据采集,借鉴历史/波动率字段,仅扫描，无执行
+B,经验帖,w3player 实盘复盘,https://github.com/w3player/arbitrage-playbook/issues/2,606 币 30 天、45 小时实测、资金费/基差/深度/窗口、单腿事故,很高：高 APR 陷阱,作为高 APR 设计的反例和验证清单,原文明确：机制成立、经济不成立；COTI 是尾部
+C,经验帖,AutoHedge 实盘踩坑,https://blog.csdn.net/weixin_29009081/article/details/164951395,结算前 10 分钟吃穿三档、重复开仓、结算偏差、动态滑点、API 限频、保证金分离,很高：执行细节,借鉴实际结算时刻、动态滑点、串行信号、双通道,博客口吻，部分数字需自行复验
+C,经验帖,AutoHedge 风控复盘,https://blog.csdn.net/weixin_34079177/article/details/164940958,200ms 数据不同步、0.35% 摩擦、混合 maker/taker、5min 未成交撤单、深度陷阱、保险栓,很高：工程风控,借鉴同时间戳快照、5min 取消、conditional insurance,博客/可能有 AI 生成成分，作为经验假设
+B,经验帖,OptiNod 资金费套利风险,https://optinod.com/zh/learn/funding-carry-delta-neutral/,资金费最高时风险最大、基差风险、单腿爆仓、30% 保证金缓冲,高：风险哲学,借鉴“资金费是拥挤度，不是收益率”,教育文章，具体参数仍需实测
+C,厂商/指南,TraderMap Carry/Squeeze Guide,https://tradermap.io/en/blog/perpetual-funding-rate-carry-arbitrage-and-squeeze-guide,3d/7d 平均>25%、maker、1-2x、ADL、结算间隔变化、薄现货滑点,高：筛选清单,借鉴滚动收益、maker、ADL、interval change,厂商内容，收益数字不可直接信
+C,厂商/指南,Wundertrading Funding Arbitrage,https://wundertrading.com/journal/en/funding-arbitrage,预测费率会变、四笔成本、不要缩一条腿、被动腿先挂/深腿对冲、25-30%额外保证金,高：执行规则,借鉴 predicted-rate risk、leg sizing、passive-then-hedge,厂商文章，工具推广
+B/C,行业指南,PerpScreen Funding Rate Arbitrage Guide,https://perpscreen.com/learn/funding-rate-arbitrage-guide/,五大所间隔差异、APR误区、0.20-0.35%成本、流动性/基差/OI/爆仓清单,高：筛选流程,借鉴五步筛选、日化口径、保证金占用,商业站点，数据需交叉核对
+C,教程,Marketmaker.cc 跨所资金费套利,https://www.marketmaker.cc/zh/blog/funding-rate-arbitrage-cross-exchange/,价格差 0.01-0.05%/高波动 0.5-1%、四笔手续费、同时执行、监控保证金,中：基础执行,借鉴价格差/手续费/保证金监控,示例代码没有失败恢复
+C,经验帖,TRB 负费率与爆仓复盘,https://blog.csdn.net/Xccccccccccccccc/article/details/133414477,TRB 负费率一个月、3285% APR、0.3/1.2 美元价差、不能市价操作,高：负费率/基差风险案例,借鉴“负费率不等于无脑做多”、限价/分批,原文营销口吻强，只取风险结构
+C,机构视角,知乎：机构躺赚、散户看得见吃不到,https://zhuanlan.zhihu.com/p/1888948877815702775,机构优势是技术/成本/风控；套利容量与流动性；高费率最高风险,中：定位和风险认知,用来说明散户不能和机构拼大容量,机构宣传/科普，不是交易手册
+C,个人博客,Jinance 资金费率套利,https://jinance.com/2023/202308008/,纪律、规则不熟导致亏损、理想条件：深度/正负差/长期稳定,中：经验提醒,作为风险提示,时间较早，参数不可复用
+A,论文,Exploring risk and return profiles of funding rate arbitrage on CEX and DEX,https://www.sciencedirect.com/science/article/pii/S2096720925000818,CEX/DEX 资金费套利的风险收益画像,高：研究背景,用于研究设计和风险假设,需读全文/摘要核实
+A,论文,Fundamentals of Perpetual Futures,https://arxiv.org/abs/2212.06888,资金费、基差、无套利价格、交易成本边界,高：理论基础,用于 fair value 和成本模型,理论假设与真实执行有差距
+A,论文,Risk-Based Auto-Deleveraging,https://arxiv.org/abs/2603.15963,ADL 规则、路径独立性、公平性/风险,高：ADL 设计,用于定义 ADL 风险而不是概率,偏交易所机制设计
+A,论文,Slippage-at-Risk,https://arxiv.org/abs/2603.09164,盘口流动性、尾部滑点、ADL/保险基金压力,高：流动性风控,用于 depth/SaR 指标,Hyperliquid 数据，其他场所需重验
+A,论文,Point-in-Time Audit Before Alpha,https://arxiv.org/abs/2608.25348,回测必须使用当时可见数据、审计执行时点,很高：回测纪律,用于禁止未来函数和数据泄漏,BTC 单标的负结果，方法可复用
+A,官方文档,Binance Position ADL Quantile Estimation,https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Position-ADL-Quantile-Estimation,0-4 分位、每30秒更新、LONG/SHORT/BOTH/HEDGE,高：ADL 映射,实现时映射为 0-100 风险分,另有 ADL Risk LOW/MEDIUM/HIGH
+A,官方文档,Bybit Position ADL Rank,https://bybit-exchange.github.io/docs/v5/position,adlRankIndicator 1-5、保险基金触发、杠杆收益排名,高：ADL 映射,实现时保留原始 rank + 归一化,不同产品/保证金模式需分别处理
+A,官方文档,OKX Positions ADL,https://www.okx.com/docs-v5/en/#rest-api-account-get-positions,adl 0-5、5 最高、盈利/杠杆越高优先级越高；adl-warning 频道,高：ADL 映射,实现时映射 0-5 + warning channel,官方说明优先级随未实现盈利和杠杆上升
+B,官方/API,Gate ADL Ranking / ADL Risk States,https://www.gate.io/docs/developers/apiv4/en/,adl_ranking 1-6、adl_risk_states normal/warning/adl_risk,高：ADL 映射,实现时按官方方向固定映射,文档页面可能变动，需用 SDK/线上验证
+B,官方/API,Bitget ADL Rank,https://www.bitget.com/api-doc/contract/position/Get-Position-Info,v3/position/adlRank 接口,高：ADL 映射,实现时用官方 SDK/线上验证方向和范围,接口版本变化较快

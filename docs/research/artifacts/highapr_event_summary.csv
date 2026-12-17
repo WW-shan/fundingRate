@@ -1,0 +1,13 @@
+﻿family,entry_threshold_bps,hold_periods,n,win_rate_pct,median_net_bps,mean_net_bps,sum_net_bps,note
+settlement,0,1,2994,12.9,-34.1,-34.0,-101701,1 period; entry>=0; cost 36bps
+settlement,10,1,162,34.6,-16.7,-22.6,-3666,1 period; entry>=10bps
+settlement,20,1,74,39.2,-12.1,-12.2,-904,1 period; entry>=20bps
+settlement,30,1,34,35.3,-21.9,-17.4,-592,1 period; entry>=30bps
+settlement,50,1,14,35.7,-44.5,-19.8,-277,1 period; entry>=50bps
+settlement,100,1,2,0.0,-135.8,-135.8,-272,1 period; entry>=100bps; small n
+persistence,20,3,41,73.2,37.1,12.7,520,K=2 consecutive >=20bps; hold 3 periods; 4h group
+persistence,20,4,40,75.0,64.6,13.0,520,K=2; hold 4 periods; 4h group
+persistence,20,5,40,70.0,78.4,14.2,567,K=2; hold 5 periods; 4h group
+persistence,20,6,40,62.5,97.1,16.0,641,K=2; hold 6 periods; p10 -361.8bps
+persistence,30,3,10,60.0,12.0,2.5,25,K=2; entry>=30bps; hold 3 periods; small n
+persistence,50,2,9,22.2,-49.3,-61.3,-552,K=1; entry>=50bps; hold 2 periods; unstable/negative
