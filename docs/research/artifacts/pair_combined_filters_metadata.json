@@ -1,0 +1,67 @@
+{
+  "entry_rules": [
+    "baseline",
+    "gap_le_0",
+    "funding_covers_36_plus_gap"
+  ],
+  "exit_rules": [
+    {
+      "max_hold_h": 2,
+      "stop_bps": "",
+      "take_bps": "25"
+    },
+    {
+      "max_hold_h": 4,
+      "stop_bps": "",
+      "take_bps": "25"
+    },
+    {
+      "max_hold_h": 4,
+      "stop_bps": "50",
+      "take_bps": "25"
+    },
+    {
+      "max_hold_h": 8,
+      "stop_bps": "",
+      "take_bps": ""
+    },
+    {
+      "max_hold_h": 4,
+      "stop_bps": "",
+      "take_bps": ""
+    }
+  ],
+  "configuration_n": 15,
+  "event_rows": 10545,
+  "summary_rows": 90,
+  "episode_n": 703,
+  "costs_bps": [
+    21,
+    36,
+    50
+  ],
+  "small_n_threshold": 30,
+  "purpose": "Frozen interaction check; no threshold retuning or best-configuration selection",
+  "entry": "matching max-hold decision-time basis and forecast; baseline accepts all; gap_le_0 requires known gap<=0; funding gate requires known gap and predicted_funding_bps>=36+max(0,gap)",
+  "forecast": "unit-price funding forecast from visible last-settled rates and causal historical schedule, not exchange historical predicted rates or precisely equal-base settlement-price-weighted funding",
+  "common_cohort": "fixed input common_complete_all_holds AND both rule outcome and corresponding no-stop/no-take max-hold baseline strict-valid; every raw episode retained per configuration",
+  "comparison": "baseline_unfiltered_common uses all common episodes; baseline_same_accepted uses the identical accepted episodes. entry_composition difference changes the trade subset; same_accepted_exit delta changes exit only on identical accepted episodes. Do not interpret composition difference as a paired trade improvement.",
+  "pnl": "equal base quantity; bps per mean single-leg entry notional; return on two unlevered legs is half; fixed 21/36/50bps cost sensitivity, not measured fills",
+  "concentration": "largest positive net / total positive net; mean_without_best removes one largest realized outcome; CVaR10 mean worst ceil(0.1*n)",
+  "limitations": [
+    "Exploratory already-seen windows, correlated and possibly overlapping episodes; not independent holdout or account profit",
+    "Common-complete data observability is determined ex post, never an entry signal",
+    "Hourly synchronized-close trigger then next-open proxy assumes zero real boundary latency; no intrahour stop guarantee",
+    "No executable bid/ask, L2, capacity, partial fills, wallet occupation, margin, liquidation or ADL replay",
+    "Rejecting top1 does not select a replacement opportunity; fixed hold forecast can overstate carry if an earlier exit triggers"
+  ],
+  "sha256": {
+    "pair_entry_basis_events.csv": "4d2bdd464598d7eae602757f27be9528aa52d275ba21066d02d6835f507ff0a8",
+    "pair_basis_stop_events.csv.gz": "cba6fbda7a4236b2913c04ec10da0b84bc143f045d942c20edd942973324b389",
+    "pair_entry_basis_metadata.json": "b43062e06a8ee196014a3c514271b4123fd56a248ed4c29eb869a9de9fa3ca00",
+    "pair_basis_stop_metadata.json": "fc5a86dadcd647ef2794c29ed4cb43034d3d0c5b1c345aab7a2181ac9de57bd4",
+    "analyze_pair_combined_filters.py": "55e85fa3cd55afdd382e22dfb09a167e5e46cae12e8accf44829af4cff938766",
+    "pair_combined_filters_events.csv.gz": "9623b7dbf422c64494f1cd8db2ac862e5221b1849aee4e7642710293bf23c28c",
+    "pair_combined_filters_summary.csv": "2e70306821e2a55c18073e9b6db08c95d362ea0c1987d95d7a8fcc08baf769d8"
+  }
+}

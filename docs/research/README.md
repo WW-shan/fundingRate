@@ -12,6 +12,8 @@
   - 历史榜单实验，旧成交额、时序和容量结果已降级。
 - [`rotation-scenario-grid.md`](./rotation-scenario-grid.md)
   - 当前权威复测：校正五所成交额/资金费后，枚举 6,912 个离散场景，对照训练与独立测试、退出门槛、短 carry、双槽、过滤、容量及保证金压力。
+- [`strategy-backtest-design.md`](./strategy-backtest-design.md)
+  - 面向小资金高 APR 的近期实测：头部机会持续性、固定 carry、基差止盈止损、入场价差筛选和预先固定的交互组合，含逐笔工件与局限。
 - [`experience-posts.md`](./experience-posts.md)
   - 真实经验帖/复盘摘录：爆仓、单腿、滑点、API 限频、结算偏差、maker/taker、深度陷阱、负费率。
 - [`source-matrix.csv`](./source-matrix.csv)

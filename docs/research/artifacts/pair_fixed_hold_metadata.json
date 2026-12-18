@@ -1,0 +1,90 @@
+{
+  "input_manifest_sha256": "0835eb01b831ac1f18aa97fb2453ca0946f2a326f1e323a8111e21600d1c2bb8",
+  "windows": {
+    "train": [
+      "2026-09-19T00:00:00Z",
+      "2026-11-23T19:00:00Z"
+    ],
+    "test_seen": [
+      "2026-12-01T00:00:00Z",
+      "2026-12-10T16:00:00Z"
+    ]
+  },
+  "horizons_h": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "entry_apr_ratio": 10.0,
+  "signal": "top1 eligible APR spread; last settled as-of hourly decision; contiguous identical top pair folded to episode",
+  "forecast": "only timestamp/rate rows <= decision; online backwards interval; project schedule forward and repeat last rate",
+  "execution": "entry next-hour open; exit predetermined entry+hold hours open; exact entry/exit settlements excluded",
+  "pnl": "equal base q; normalize by mean entry leg price; funding settlement mark proxy latest FULLY ended hourly candle close, same ReplayEngine._outcome",
+  "cohort": "common_complete_all_holds requires all 4 horizons valid, no funding gap/ambiguity audits; invalid top1 never replaced",
+  "optimization": "predicted funding >=36bps filter per holding horizon, computed at decision before future outcomes; 36bps explicit cost assumption",
+  "limitations": [
+    "settled-rate signal is not historical predicted funding",
+    "no actual bid/ask, fills or L2; hourly opens/closes are price proxies",
+    "fixed bps costs are sensitivities, not measured account fees/slippage",
+    "common-complete subset may select observable contracts ex post; coverage is reported",
+    "episodes may overlap/are correlated; sums are not account profit",
+    "windows already explored; no independent holdout",
+    "no margin, liquidation, ADL or exchange-specific wallet/capacity replay"
+  ],
+  "market_metadata": {
+    "data_dir": "/tmp/fundingrate-replay-corrected",
+    "start_ms": 1789776000000,
+    "end_ms": 1796954400000,
+    "hours": 1995,
+    "symbols": 1288,
+    "files": {
+      "funding": {
+        "binance": 750,
+        "okx": 545,
+        "bybit": 789,
+        "gate": 889,
+        "bitget": 815
+      },
+      "volume": {
+        "binance": 750,
+        "okx": 545,
+        "bybit": 789,
+        "gate": 889,
+        "bitget": 815
+      },
+      "ohlcv": {
+        "binance": 225,
+        "okx": 126,
+        "bybit": 190,
+        "gate": 187,
+        "bitget": 188
+      }
+    },
+    "skipped_files": [],
+    "funding_records_raw": 1458766,
+    "funding_records_clean": 1458766,
+    "funding_duplicates_removed": 0,
+    "funding_exact_timestamp_conflicts": 0,
+    "nearby_distinct_rate_funding_clusters": 120,
+    "funding_first_ms": 1789689600000,
+    "funding_last_ms": 1797537600000,
+    "apr_valid_observations": 7148888,
+    "eligible_observations": 3553844,
+    "apr_units": "ratio; 10 = 1000% APR",
+    "funding_semantics": "last settled rate, not upcoming predicted rate",
+    "interval_rule": "latest visible raw event versus last event of preceding distinct cluster; nearest whole hour, half up; 0.5\u201324h rounded interval",
+    "staleness_rule": "age <= max(1.5 * interval, interval + 10min)",
+    "duplicate_window_ms": 300000,
+    "apr_duplicate_rule": "nearby events are grouped only for schedule inference; each rate becomes visible at its own timestamp",
+    "cashflow_duplicate_rule": "only exact timestamp duplicates removed; close distinct timestamps retained as separate settlements",
+    "volume_rule": "immediately previous complete UTC day; exact timestamp; no forward fill",
+    "daily_quote_volume_min_usd": 500000,
+    "candles_units": "unaltered source values; no contract/unit inference"
+  },
+  "outputs_sha256": {
+    "pair_fixed_hold_events.csv": "0904d7549334716dab4bce92b3324dde1a4370fa69975678d04af6e8588c772a",
+    "pair_fixed_hold_summary.csv": "986f230dc01b3b5b02d853a43c076ddaa716170af91e5a6b25ea212422893eb0",
+    "pair_fixed_hold_deltas.csv": "72862279b3b5746434d0061f506625743f0973f7a1103f73b5571399e34cc33e"
+  }
+}

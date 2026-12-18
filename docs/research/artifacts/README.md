@@ -46,12 +46,18 @@
 - `replay_rotation_capacity_grid.csv`、`replay_rotation_capacity_events.csv`：基于前一日 quote turnover 的容量代理。
 - `replay_rotation_margin_stress.csv`：独立钱包、杠杆、额外缓冲和维持保证金敏感性。它不模拟真实强平或 ADL。
 - `replay_rotation_analysis_metadata.json`：窗口、训练/测试输入 SHA-256、数据归档 manifest/audit 哈希与代理模型限制。
+
 - `replay_settlement_count_summary.csv` 与 `replay_settlement_count_events.csv.gz`：新增 32 个训练/测试规则，按两条腿分别收取 1、2、3、5 次结算后退出；比较 1/2 槽、1,000%–10,000% APR 和 21/36/50bps 成本。
 - `replay_settlement_count_metadata.json`：数据归档与输出哈希、窗口和模型定义。
 - `replay_settlement_hold_summary.csv` 与 `replay_settlement_hold_events.csv.gz`：配对退出对照，忽略已结算费率差翻负，持有到两腿结算目标或最长持仓；另有 `replay_settlement_hold_metadata.json`。
 - `replay_settlement_risk_summary.csv` 与 `replay_settlement_risk_events.csv.gz`：在上述持有策略上叠加25/50/100bps配对价格止损的96个规则；`replay_settlement_risk_metadata.json` 说明使用的小时收盘/下小时开盘代理及哈希。
 - `funding_persistence_next_settlement.csv`：五所全市场单腿已结算费率诊断，按当前 APR、交易所、结算间隔与训练/已看过的测试窗口统计下一结算方向和幅度持续情况；它不是配对交易利润回测。
 - `funding_persistence_metadata.json`：排程聚簇、as-of 预测定义、输入和结果哈希及序列相关/窗口限制。
+- `top_pair_persistence.csv`、`top_pair_persistence_events.csv`、`top_pair_persistence.metadata.json`：头部跨所高 APR 差在 1/2/4/8 小时后的原方向持续性、逐簇记录和哈希。翻向或归零不能算正向保留；费率可计算但成交资格后来下降仍保留在结果中。这是已结算费率机制诊断，不是利润回测。
+- `pair_fixed_hold_summary.csv`、`pair_fixed_hold_deltas.csv`、`pair_fixed_hold_events.csv`、`pair_fixed_hold_metadata.json`：同一批 top1 机会固定持有 1/2/4/8 小时的费率/价格拆分、36bps 成本后收益及各持有期相对 1 小时的增量。只有共同完整机会进入主对比，不补低排名候选；预计资金费只按过去费率和间隔前推，完整口径和价格代理见 metadata。该对照不模拟账户轮换和实际成交。脚本为 `scripts/research/analyze_pair_next_funding.py`。
+- `pair_basis_stop_summary.csv`、`pair_basis_stop_events.csv.gz`、`pair_basis_stop_metadata.json`：703 个 top1 机会比较64组1/2/4/8h最大持仓与25/50/100bps配对基差退出。旧异步high/low拼接结果作废；当前仅用两所同一完整小时close触发，下一小时open执行的零延迟代理。7组在两个已见窗口改善均值及下尾，但仍亏损，不能代表实盘止损。
+- `pair_entry_basis_summary.csv`、`pair_entry_basis_events.csv`、`pair_entry_basis_metadata.json`：只用决策前一小时已收盘close的五种冻结入场规则，比较同top1机会的保留率、资金费/价格拆分、21/36/50bps成本敏感性和赢家集中度；被拒绝时不找次优组。已见样本中价差筛选改善均值但36bps后均未稳定盈利，详见[实验记录](../strategy-backtest-design.md)。脚本为 `scripts/research/analyze_pair_entry_basis.py`。
+- `pair_combined_filters_summary.csv`、`pair_combined_filters_events.csv.gz`、`pair_combined_filters_metadata.json`：预设的3×5入场/退出交互。唯一两个窗口均值为正的组合是资金费门槛+2h止盈25bps，但去除最佳交易后均值转负；与同接受机会基线相比，止盈反而降低均值。不是已验证盈利规则。
 - [`replay_ohlcv_coverage.md`](replay_ohlcv_coverage.md)：校正后全市场高 APR 候选腿的价格覆盖；[`replay_corrected_source_manifest.csv`](replay_corrected_source_manifest.csv)：8,492 个文件的哈希清单。
 
 目前没有一条训练规则同时通过三个月收益稳健性筛选；两条冻结规则在独立测试期的 36bps 成本后均为负。成交额容量和逐所保证金压力只是公开数据代理，不能作为开仓金额建议。

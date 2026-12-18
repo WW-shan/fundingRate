@@ -1,0 +1,55 @@
+{
+  "windows": {
+    "train": [
+      "2026-09-19T00:00:00Z",
+      "2026-11-23T19:00:00Z"
+    ],
+    "test_seen": [
+      "2026-12-01T00:00:00Z",
+      "2026-12-10T16:00:00Z"
+    ]
+  },
+  "top1_entry_apr_ratio": 10.0,
+  "max_hold_hours": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "stop_thresholds_bps": [
+    null,
+    25,
+    50,
+    100
+  ],
+  "take_profit_thresholds_bps": [
+    null,
+    25,
+    50,
+    100
+  ],
+  "entry": "next-hour open after as-of top1 settled-APR decision",
+  "signed_basis_component": "equal-base quantity pair price PnL normalized by average entry prices: (entryShort-currentShort+currentLong-entryLong)/mean(entry prices)*10000",
+  "close_trigger": "signed paired-price component uses only both venues closes from the same completed hourly candle; stop at component <= -stop; take at component >= take; no open or intrabar extrema trigger",
+  "fill_proxy": "candle timestamp t is available at t+1h; a close trigger fills at open t+1h. Signal observation time equals execution boundary, assuming zero real processing/execution latency. Open gaps affect realized PnL; threshold fill price is never assumed. Fixed horizon exits at its hourly open boundary.",
+  "funding": "same ReplayEngine._outcome exact-boundary exclusion and latest completed prior hourly close settlement mark proxy",
+  "comparison": "all top1 episodes retained per rule, including missing/censored/invalid; paired increment compares same opportunity when both rule and fixed max-hold control are strict-valid",
+  "supersedes": "all earlier asynchronous high/low basis-stop results are invalidated and replaced by this synchronized-close experiment",
+  "limitations": [
+    "synchronized hourly close prices still are exchange candle aggregates, not proven simultaneous executable quotes",
+    "close-to-next-open execution assumes zero real latency and cannot establish intrahour stop protection",
+    "common data validity may differ by rule; report counts",
+    "all windows already seen and repeated episodes correlate",
+    "no account rotation, order cost is fixed sensitivity, no margin/liquidation/ADL"
+  ],
+  "input_manifest": {
+    "path": "/tmp/fundingrate-replay-corrected/assembly_manifest.csv",
+    "sha256": "0835eb01b831ac1f18aa97fb2453ca0946f2a326f1e323a8111e21600d1c2bb8"
+  },
+  "script_sha256": "4fd8ab43eb0aaa6415a32d089947d06e4b4ce19b85e6262392fa9b23a867481e",
+  "event_rows": 44992,
+  "outputs_sha256": {
+    "pair_basis_stop_events.csv.gz": "cba6fbda7a4236b2913c04ec10da0b84bc143f045d942c20edd942973324b389",
+    "pair_basis_stop_summary.csv": "1c7d89e1fa56cd073633857378fa882c96450c9907bcb70d4f0bd7b8d6f13c78"
+  }
+}

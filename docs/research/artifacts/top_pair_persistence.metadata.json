@@ -1,0 +1,30 @@
+{
+  "windows": {
+    "train": [
+      "2026-09-19T00:00:00Z",
+      "2026-11-23T19:00:00Z"
+    ],
+    "test_seen": [
+      "2026-12-01T00:00:00Z",
+      "2026-12-10T16:00:00Z"
+    ]
+  },
+  "entry_apr_ratio": 10.0,
+  "horizons_h": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "input_manifest_sha256": "0835eb01b831ac1f18aa97fb2453ca0946f2a326f1e323a8111e21600d1c2bb8",
+  "summary_sha256": "35cec3a63ba897d8c6e398107d7832fdb28e5ca7e69085c617f3ed7b55fd2f3b",
+  "events_sha256": "1ad6f9f00de761793e5490dec8b58a6ceb9a22756f9d6bd107578e85e3ab74a7",
+  "valid": "finite future signed APR; future liquidity eligibility does not censor an outcome",
+  "retention": "original direction signed spread >= half entry spread; reversed direction cannot count as retained or top-ranked",
+  "limitations": [
+    "last-settled APR, not historical prediction",
+    "APR loader masks stale rates; future_eligible additionally includes liquidity eligibility",
+    "serially correlated episodes; both windows previously inspected",
+    "no funding cashflow, execution, price PnL or profit conclusion"
+  ]
+}

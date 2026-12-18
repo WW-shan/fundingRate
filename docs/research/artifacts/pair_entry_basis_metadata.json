@@ -1,0 +1,3726 @@
+{
+  "windows": {
+    "train": [
+      "2026-09-19T00:00:00Z",
+      "2026-11-23T19:00:00Z"
+    ],
+    "test_seen": [
+      "2026-12-01T00:00:00Z",
+      "2026-12-10T16:00:00Z"
+    ]
+  },
+  "input_rows": 2812,
+  "input_episodes": 703,
+  "horizons_h": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "frozen_rules": [
+    "baseline",
+    "gap_le_0",
+    "gap_le_25",
+    "gap_le_50",
+    "funding_covers_36_plus_gap"
+  ],
+  "costs_bps": [
+    21,
+    36,
+    50
+  ],
+  "small_n_threshold": 30,
+  "gate_funding_cost_bps": 36,
+  "signal": "Existing top1 ranking unchanged; rejected top1 never replaced",
+  "price_visibility": "exact candles[decision_ms-HOUR_MS][3], fully closed at decision; no stale fallback",
+  "gap_definition": "(long_close-short_close)/mean(close)*10000; positive means long expensive and short cheap",
+  "gate_forecast": "input predicted_funding_bps is last settled rate projected on causal historical schedule; not historical exchange predicted funding",
+  "cohort": "common_complete_all_holds unchanged; all input rows and original flags retained",
+  "unknown_basis": "baseline accepts; all four basis screens reject; known coverage reported",
+  "pnl": "equal base q; per mean single-leg entry notional; fixed 21/36/50 bps costs; cash return on two unlevered legs is half",
+  "cvar10": "mean worst ceil(n*0.1) net outcomes",
+  "concentration": "largest positive net / sum positive net; also largest positive net / net sum if positive",
+  "sum_net_warning": "sum_net_bps is an event statistic, not account profit; events can overlap and use different notionals",
+  "limitations": [
+    "Exploratory already-seen test window, not an independent holdout; thresholds are not tuned after this run",
+    "Hourly paired closes are proxies, not tradable bid/ask; basis may change before next-hour entry",
+    "No live book fills, capacity, margin, liquidation, ADL, wallet occupation or transfers",
+    "Common-complete cohort selects source observability ex post; raw and common coverage retained",
+    "Episodes are correlated; small-n and concentration require caution"
+  ],
+  "sha256": {
+    "input_events": "0904d7549334716dab4bce92b3324dde1a4370fa69975678d04af6e8588c772a",
+    "input_metadata": "8177274201ddff34bee07b8ae49a398c1ece93df537ba11527610b0c543a80aa",
+    "script": "1fd306059f7886fe879280c40df42612b9955bd6b52a6b2a533e203322fffe11",
+    "loader": "a7ebdf4db4ab313e2a0de4b1cf45e14a9d3fc5fed7e45593a4f7c7c7b03125ef",
+    "output_events": "4d2bdd464598d7eae602757f27be9528aa52d275ba21066d02d6835f507ff0a8",
+    "output_summary": "c93b5072ea3fea216de8241782c78e766a4d8ab9120233837207a9c72a8db57d",
+    "price_manifest": "684ce50f094cb0f6918ff5437ce88831b4e429d9a1a75b97cf5708d917d8e7f6"
+  },
+  "price_source_manifest": [
+    {
+      "path": "ohlcv/binance/1000CAT_USDT_USDT.json.gz",
+      "sha256": "ad5e4a723f555323a03207d40753e4555cd617548a664a6ef41fbedf89b3e3ab"
+    },
+    {
+      "path": "ohlcv/binance/1000XEC_USDT_USDT.json.gz",
+      "sha256": "638f65b0de0c6bac26e0106ba44c6036dc6d66502bd6f952d69aded198c95a81"
+    },
+    {
+      "path": "ohlcv/binance/AAPL_USDT_USDT.json.gz",
+      "sha256": "29e6f09fda5f6ea6b1821705b81494c2af1e022b3a70c8ead852cebd32bc072a"
+    },
+    {
+      "path": "ohlcv/binance/ACE_USDT_USDT.json.gz",
+      "sha256": "a245752fa6c98ebef93c6364498ea526b3be9a2aff8e72623be7423ecc208328"
+    },
+    {
+      "path": "ohlcv/binance/ACN_USDT_USDT.json.gz",
+      "sha256": "b8a12476417ceb975b8f97fedae915dc8c48fff57c4833b3f3bf3cce73ea721d"
+    },
+    {
+      "path": "ohlcv/binance/AGPU_USDT_USDT.json.gz",
+      "sha256": "0d4486576f66aec78f3187ecf97761ebde0787a519e5a5080cc3d432c32aa829"
+    },
+    {
+      "path": "ohlcv/binance/AIGENSYN_USDT_USDT.json.gz",
+      "sha256": "68948924f8c012656e3760730acdd41e5b3ae7210468f42eed7f82c40691d3a6"
+    },
+    {
+      "path": "ohlcv/binance/AIN_USDT_USDT.json.gz",
+      "sha256": "a68f95255f9e0d7c83c4452ceea575c1bc3bb1a8ad4a85da4e58954229a06f34"
+    },
+    {
+      "path": "ohlcv/binance/AKE_USDT_USDT.json.gz",
+      "sha256": "386d9a4c80aff8ac8d96520ec7f5c46ddc32bb16784c7cc1f2ad37579c1492d9"
+    },
+    {
+      "path": "ohlcv/binance/ALT_USDT_USDT.json.gz",
+      "sha256": "995de4c55a9749f92b301138ecc2699e921a442861ac6134ae458d6fee8e5c45"
+    },
+    {
+      "path": "ohlcv/binance/AMAT_USDT_USDT.json.gz",
+      "sha256": "9c8c1015ace49191750121f29fc730a079b9cde34cb7373e4b73327017803735"
+    },
+    {
+      "path": "ohlcv/binance/ANIME_USDT_USDT.json.gz",
+      "sha256": "5e5c9001e1c0fef4b77bd5749682a21d966a0a0fde3c499d358eac01b689899a"
+    },
+    {
+      "path": "ohlcv/binance/APE_USDT_USDT.json.gz",
+      "sha256": "67cd9f31bcd17aae32f796343dfe6b0a8e4780049b82d05d917798b23705b882"
+    },
+    {
+      "path": "ohlcv/binance/API3_USDT_USDT.json.gz",
+      "sha256": "e103c13d09d1fcd49e713b6011d9856ec59a1fb880ae2965af90df20022568e8"
+    },
+    {
+      "path": "ohlcv/binance/ARC_USDT_USDT.json.gz",
+      "sha256": "c92aa55490fba70b375830e93458cc55deabed1dcaa161c64b89c57a2d9d5bed"
+    },
+    {
+      "path": "ohlcv/binance/ARIA_USDT_USDT.json.gz",
+      "sha256": "eeed24e2bca95f20d603ca124161b533beb3d64e789479c2f2852c44d735992e"
+    },
+    {
+      "path": "ohlcv/binance/ARK_USDT_USDT.json.gz",
+      "sha256": "4d3a59d3aaee663f10e38cc694d838fc8aa744fa9dca83fe60e4198fe34f11ac"
+    },
+    {
+      "path": "ohlcv/binance/ARTY_USDT_USDT.json.gz",
+      "sha256": "0f2c28564d77af2ff8f92a5793589d908a0211a98774d8dda24cdc9dff9cf9bc"
+    },
+    {
+      "path": "ohlcv/binance/ASML_USDT_USDT.json.gz",
+      "sha256": "05681f9dfc38c05acf3127c5c4b989bc1b156309edeffd9f52404387083557eb"
+    },
+    {
+      "path": "ohlcv/binance/AVGO_USDT_USDT.json.gz",
+      "sha256": "6fc356f94ba07f1fcb8c392516a4cb715fec1cd614377aa90c18e06ed39d0076"
+    },
+    {
+      "path": "ohlcv/binance/AXL_USDT_USDT.json.gz",
+      "sha256": "414dbd4b4cfb6deabaf75fdd2c5a6d05a500038e45e61308ac7a67f350803c5b"
+    },
+    {
+      "path": "ohlcv/binance/AZTEC_USDT_USDT.json.gz",
+      "sha256": "7c2f7d829713b379b270c9df8bf1d9e1ce05091df403ed4c44934088da3ceca4"
+    },
+    {
+      "path": "ohlcv/binance/BABY_USDT_USDT.json.gz",
+      "sha256": "7b120678374bed830a7f0b54f60fc6ec7c8ee5ca3c8de6d5a44e9731eaafcda3"
+    },
+    {
+      "path": "ohlcv/binance/BAC_USDT_USDT.json.gz",
+      "sha256": "5d64f6b4665a597efe2615c44bde9fcc0b9e307565332e2a470cbff4e92c8bb3"
+    },
+    {
+      "path": "ohlcv/binance/BANK_USDT_USDT.json.gz",
+      "sha256": "d63cbb29a29c092aee34e3b32354ed99ddfd313e79845a3530517bcaa21d0e70"
+    },
+    {
+      "path": "ohlcv/binance/BARD_USDT_USDT.json.gz",
+      "sha256": "4f181415557b3b4a7e5cadda936bd354f5e2a1ada42d038040209d5d4e6889ec"
+    },
+    {
+      "path": "ohlcv/binance/BERA_USDT_USDT.json.gz",
+      "sha256": "bc63ad957110e7853421af960744d65d57c547211694e58317c0ea76471c8929"
+    },
+    {
+      "path": "ohlcv/binance/BIGTIME_USDT_USDT.json.gz",
+      "sha256": "140c0fcdbd9d4ff58311bba4e73f4146de0e26cb056f46cd38aaf78886c78915"
+    },
+    {
+      "path": "ohlcv/binance/BIRB_USDT_USDT.json.gz",
+      "sha256": "1a33cd95d8c234123f63e3d9498cd4d034ea0f7044776b2912ad04d1e0cf6c9a"
+    },
+    {
+      "path": "ohlcv/binance/BITO_USDT_USDT.json.gz",
+      "sha256": "74cfb76a26cd00bb9f498b68bb33a5a5cb0d417956bba4d9135adcd1c4409847"
+    },
+    {
+      "path": "ohlcv/binance/BLUR_USDT_USDT.json.gz",
+      "sha256": "81ea7585349d80d1b00014cb1b327c56a872a35a6cb9d350989f95537f224fd3"
+    },
+    {
+      "path": "ohlcv/binance/BMNR_USDT_USDT.json.gz",
+      "sha256": "9cd4d335492e00f23d1d2ac64369133587c4cd8d28ed6169da89cf7a2c4bab30"
+    },
+    {
+      "path": "ohlcv/binance/BMT_USDT_USDT.json.gz",
+      "sha256": "5e25b615a620f09400301e38e2bc36ddedc9e0501f7b3299021ac8dbf4677073"
+    },
+    {
+      "path": "ohlcv/binance/BNC_USDT_USDT.json.gz",
+      "sha256": "3db8003dd23f44dc9f51c48ffa372b9919cf48182215e458ba2f8afbe0e53eb8"
+    },
+    {
+      "path": "ohlcv/binance/BOT_USDT_USDT.json.gz",
+      "sha256": "31ba43c83e07bb3b0d49b73afe8351bfcfc310d783c1fd3694648fd162efd96d"
+    },
+    {
+      "path": "ohlcv/binance/BREV_USDT_USDT.json.gz",
+      "sha256": "f460d0ae2ff72d44318495755e5375d6e90a1231509590188c4562be494abe92"
+    },
+    {
+      "path": "ohlcv/binance/BR_USDT_USDT.json.gz",
+      "sha256": "4a0b8f75ca15f62ce007b3d3ef82fffce6252f07c256cb0649ce44c5d8211315"
+    },
+    {
+      "path": "ohlcv/binance/BSP_USDT_USDT.json.gz",
+      "sha256": "3004da6b56089a1e1aad2410998cec21c2d4bc60dd20b5168261b8d6ff8e30b9"
+    },
+    {
+      "path": "ohlcv/binance/BTW_USDT_USDT.json.gz",
+      "sha256": "7491fa27588b620aea96d89d406df93e0e2c80621145b673e5f8312b359ff6ad"
+    },
+    {
+      "path": "ohlcv/binance/BULLA_USDT_USDT.json.gz",
+      "sha256": "2c9798fdcab713dabc8e05dffbdc027271611573dd1524d49880b52a7361e655"
+    },
+    {
+      "path": "ohlcv/binance/BWET_USDT_USDT.json.gz",
+      "sha256": "18aa2f0332bd9354a38f129edcfb33a98c81dc55b703a61c04df253437db7244"
+    },
+    {
+      "path": "ohlcv/binance/BX_USDT_USDT.json.gz",
+      "sha256": "7f5e9df697669696540b743fd0653dd1d24161f3b0cafb1c9dba736cdc1aac24"
+    },
+    {
+      "path": "ohlcv/binance/CAP_USDT_USDT.json.gz",
+      "sha256": "475b0f3d2ef901a21a170d5d49f36b3adf2dfbf04a4c9a3527961f3c8228e946"
+    },
+    {
+      "path": "ohlcv/binance/CARV_USDT_USDT.json.gz",
+      "sha256": "cb6dee3083eee55132935e0be7db80db0de234544e319f2741e1cae549aa6d94"
+    },
+    {
+      "path": "ohlcv/binance/CCJ_USDT_USDT.json.gz",
+      "sha256": "94e9fb6d3d14966a4cf4def238841fc92f26e8996ff8beccb74bec55434dbc08"
+    },
+    {
+      "path": "ohlcv/binance/CEG_USDT_USDT.json.gz",
+      "sha256": "ab747d7c2124f023d08c3aa207d8534ae5ba0627e99555a7184ac9f7be46e3f8"
+    },
+    {
+      "path": "ohlcv/binance/CELR_USDT_USDT.json.gz",
+      "sha256": "cf9fcbd431955aaff525ecf70ba61d6230685ceb25fe1d7cb487f436c583dd2d"
+    },
+    {
+      "path": "ohlcv/binance/CFG_USDT_USDT.json.gz",
+      "sha256": "e2e9cb3af9804802d80e0f2eba13b8d65554e5538f4dd5982ce9fcee60d34c31"
+    },
+    {
+      "path": "ohlcv/binance/CKB_USDT_USDT.json.gz",
+      "sha256": "cd5d4136db36d5a35dad94a58034dd6c44a8e1e8418b3c6fdd3113d08f47b8fe"
+    },
+    {
+      "path": "ohlcv/binance/COST_USDT_USDT.json.gz",
+      "sha256": "c2421b75d3ac5ac05e86c9b8323816b3e6a3bd5948c700b74bb687e0fd0457fe"
+    },
+    {
+      "path": "ohlcv/binance/COTI_USDT_USDT.json.gz",
+      "sha256": "d249025b298931fa009cdc59cf63449af7495b1123400b73941d7d4222c96b59"
+    },
+    {
+      "path": "ohlcv/binance/COW_USDT_USDT.json.gz",
+      "sha256": "674eda8f0cdfb1b0c8087bb460b33f6599e4ee13b9386f108936d1d32d56fce6"
+    },
+    {
+      "path": "ohlcv/binance/CRM_USDT_USDT.json.gz",
+      "sha256": "f629e912648ad65c334f5191936a73d5c80088dd21e6a67b3e7faf875ed78781"
+    },
+    {
+      "path": "ohlcv/binance/CSCO_USDT_USDT.json.gz",
+      "sha256": "35daf8d09850a2eb2860307cf73199f062eae9366acae1b7796a7445f7a80a87"
+    },
+    {
+      "path": "ohlcv/binance/CSOPSAMSUNG2L_USDT_USDT.json.gz",
+      "sha256": "080911eaa91a46a92e6f1395d5841feeede22aba3e9e1cfdeebc89e0c55752d8"
+    },
+    {
+      "path": "ohlcv/binance/CSOPSKHYNIX2L_USDT_USDT.json.gz",
+      "sha256": "8d85c32cd6267a35a34fd70950533236451aa081a057b37bef13ff0e1ecdebcc"
+    },
+    {
+      "path": "ohlcv/binance/CTK_USDT_USDT.json.gz",
+      "sha256": "e8842736fba54f33f10750e66cf2b9d5f46f06653c72a5bf51742322145d78d0"
+    },
+    {
+      "path": "ohlcv/binance/CT_USDT_USDT.json.gz",
+      "sha256": "d6cc1d045244a150542a0b6037955358962ede0e7e278dc903c0b660334b2e23"
+    },
+    {
+      "path": "ohlcv/binance/CVC_USDT_USDT.json.gz",
+      "sha256": "ba2611ae7fdf528cc2dbb1d41baa2f3d671e06dbf3479c36ad086a4fce0da6e9"
+    },
+    {
+      "path": "ohlcv/binance/CXMT_USDT_USDT.json.gz",
+      "sha256": "439b126bacffdf8e21180b0883d2e4e2e5445885f9ed0e9e48d1765797aadffc"
+    },
+    {
+      "path": "ohlcv/binance/CYBER_USDT_USDT.json.gz",
+      "sha256": "57eef4302740f7ce5c7cce2891bbd4f1a84523d569db97b9b083ab11a690962f"
+    },
+    {
+      "path": "ohlcv/binance/CYPH_USDT_USDT.json.gz",
+      "sha256": "35b4fb6e694e583ebb663cac2f7bd6ad5d31fc7d012f6ced81ecb3ab253ca4b7"
+    },
+    {
+      "path": "ohlcv/binance/DELL_USDT_USDT.json.gz",
+      "sha256": "0b462df635386ff648e85ab554692fff83260c599cc748d2cf688b8d9ddb8dc7"
+    },
+    {
+      "path": "ohlcv/binance/DOOD_USDT_USDT.json.gz",
+      "sha256": "8c636e8e4ab6e1234273b17c2207a6269ab40684fa03437bf25c959c88228837"
+    },
+    {
+      "path": "ohlcv/binance/DOS_USDT_USDT.json.gz",
+      "sha256": "76bb0867822c85b25b9abedad0b6fd73a428f50f96590e6690d64cee43730b05"
+    },
+    {
+      "path": "ohlcv/binance/EIDO_USDT_USDT.json.gz",
+      "sha256": "7e8fae82d6726614b1f56b17d85e2810d9d5375239999cda8474c6e03ba7dc6c"
+    },
+    {
+      "path": "ohlcv/binance/ENJ_USDT_USDT.json.gz",
+      "sha256": "9f8b71c617ebbf5747e1ece29b40aabe5ff2adf05c25f148d6ec6238e29e95b9"
+    },
+    {
+      "path": "ohlcv/binance/ENSO_USDT_USDT.json.gz",
+      "sha256": "9b909273f2990eb63af283765c0c16f8f031391d1b6934311421ba0184caf364"
+    },
+    {
+      "path": "ohlcv/binance/EQT_USDT_USDT.json.gz",
+      "sha256": "243d9113170ecdc9bb0d64e35c5eddd8f304e949934d682bf35dd061168507aa"
+    },
+    {
+      "path": "ohlcv/binance/ERA_USDT_USDT.json.gz",
+      "sha256": "9f386c0d8c01c9eed0251302fc21dbe728588d1414771c12790c8ab431e21da2"
+    },
+    {
+      "path": "ohlcv/binance/ESP_USDT_USDT.json.gz",
+      "sha256": "1f319f053f0cb72cc64876fe83144fc7473ee8d6b9a1ecc79e04d0b94c56a41b"
+    },
+    {
+      "path": "ohlcv/binance/EUL_USDT_USDT.json.gz",
+      "sha256": "ec9799950499b7bf8882b4937db2197e9d234c5bc6a61a398b7e48980f993108"
+    },
+    {
+      "path": "ohlcv/binance/EVAA_USDT_USDT.json.gz",
+      "sha256": "346056fb1fc2c0bd7d198f2a0dffa70097c2e4ca61cc6d3e72320f60a94d349a"
+    },
+    {
+      "path": "ohlcv/binance/EWZS_USDT_USDT.json.gz",
+      "sha256": "2a652f11a5c84c670955992b0efcb143d7b883f741c27099888f08968ff16dc2"
+    },
+    {
+      "path": "ohlcv/binance/EWZ_USDT_USDT.json.gz",
+      "sha256": "ec28ec0fb9f29767fb6deb4e91c52a2121c1c51da960a60299c08bbc56c1c349"
+    },
+    {
+      "path": "ohlcv/binance/FET_USDT_USDT.json.gz",
+      "sha256": "acc739ba186a73ecf083e8f1b57249650fc46cbe1d1d6eb6a3c8bc4f2aaf2dbd"
+    },
+    {
+      "path": "ohlcv/binance/FIGHT_USDT_USDT.json.gz",
+      "sha256": "b4fedc394d7486087caf71ec655c17f77719fbd51b798e088122d0f13ebefdd7"
+    },
+    {
+      "path": "ohlcv/binance/FLOCK_USDT_USDT.json.gz",
+      "sha256": "3fdeb8cf82846128e8e90d2837e9b1c5977e78a49e1e02e4ac2fdd2077a67794"
+    },
+    {
+      "path": "ohlcv/binance/FRHC_USDT_USDT.json.gz",
+      "sha256": "dc4b125cee2930dfdce6f7e142fbe48b089ac306a8d9bb0427c73aef9d65c8a9"
+    },
+    {
+      "path": "ohlcv/binance/FWDI_USDT_USDT.json.gz",
+      "sha256": "2e7c572be78c250b92ae352c705512e95e0e29662db7305323e19154210fba2e"
+    },
+    {
+      "path": "ohlcv/binance/F_USDT_USDT.json.gz",
+      "sha256": "e0ac2117b239868ac134b69e8fc729380fe775868ae36874af97caff3c970f5e"
+    },
+    {
+      "path": "ohlcv/binance/GEV_USDT_USDT.json.gz",
+      "sha256": "7a72e81a3709e8882a2b477285406573e89ae3f5615adf9310b74becc167a11a"
+    },
+    {
+      "path": "ohlcv/binance/GIGADEV_USDT_USDT.json.gz",
+      "sha256": "491310f6439d27ae38932ed5a234da06b27409bf4ee2590cddd1c4ba7b8255ee"
+    },
+    {
+      "path": "ohlcv/binance/GLW_USDT_USDT.json.gz",
+      "sha256": "f7071a0427a002e98f6b967ffbc3c566586c6ce0ed75810fb03cbc5a4e1d77d2"
+    },
+    {
+      "path": "ohlcv/binance/GOOGL_USDT_USDT.json.gz",
+      "sha256": "57ece7ffdacc64ac0df33a85bd8cb051454d30dbc0b79c1e411bf6ab065a0476"
+    },
+    {
+      "path": "ohlcv/binance/GS_USDT_USDT.json.gz",
+      "sha256": "ceb2fcfebf09ae191d2c8bb36afb048c8f8a9f109e9da293fc0e1eb9dfeff67c"
+    },
+    {
+      "path": "ohlcv/binance/G_USDT_USDT.json.gz",
+      "sha256": "8e874b244ec4a83b0819a395a2433bc244cd34d3077007ee1feaa916ea726770"
+    },
+    {
+      "path": "ohlcv/binance/HANMI_USDT_USDT.json.gz",
+      "sha256": "c217b141c447c7da5b2794f677054ae6b93bcf398156f4a8c8673fa80ca80f7f"
+    },
+    {
+      "path": "ohlcv/binance/HOT_USDT_USDT.json.gz",
+      "sha256": "0e5f47e8e5d7f118fc0b8032ea530407498365049b9d935f4c0e1f2abb9ce159"
+    },
+    {
+      "path": "ohlcv/binance/HUMA_USDT_USDT.json.gz",
+      "sha256": "df3f84d82cfad8e5ad8aad42e3fd53f8b6f4d0e36cff91856bbccd306433e888"
+    },
+    {
+      "path": "ohlcv/binance/IBM_USDT_USDT.json.gz",
+      "sha256": "78a4bcd4e3627c2ba59f3292298144cd7c5dbbd897253be0ce28e9ed76194a5b"
+    },
+    {
+      "path": "ohlcv/binance/INIT_USDT_USDT.json.gz",
+      "sha256": "bcd5a2f158e7d48a2fd90b5317bd2636f6e5bb74589fa15775601acaa104f42b"
+    },
+    {
+      "path": "ohlcv/binance/INTW_USDT_USDT.json.gz",
+      "sha256": "366fc45b894884461024edd0a6af4a84b15d7b8fbda417d4f411651a827aa943"
+    },
+    {
+      "path": "ohlcv/binance/IN_USDT_USDT.json.gz",
+      "sha256": "576c2f1e987a9e51f02900960844ff92a8869cf1a669c9938ba48566a8b2e563"
+    },
+    {
+      "path": "ohlcv/binance/IOST_USDT_USDT.json.gz",
+      "sha256": "3f8caa38822e6d78234d823d942de205ebb0b9fd7d9e448764f43f7ac6e11d3d"
+    },
+    {
+      "path": "ohlcv/binance/IOTX_USDT_USDT.json.gz",
+      "sha256": "76922575120031d5d765b6d3d2f838f6b387f93dcd45ccdc9408d394dc7275a4"
+    },
+    {
+      "path": "ohlcv/binance/IRYS_USDT_USDT.json.gz",
+      "sha256": "3fb3da954b9c75863679f6b28057cbe952e04c9bb3dc7dbde62f0ddb261e1527"
+    },
+    {
+      "path": "ohlcv/binance/JCT_USDT_USDT.json.gz",
+      "sha256": "c03f5e4ee46a159629adb563873330aef6f533894be5e0c5e9c54d2bd706f84b"
+    },
+    {
+      "path": "ohlcv/binance/JNJ_USDT_USDT.json.gz",
+      "sha256": "6e038584cedb59c182a3da49a80926a76ac2c3f807c413f0688be641ba432fb7"
+    },
+    {
+      "path": "ohlcv/binance/JPM_USDT_USDT.json.gz",
+      "sha256": "3520f06b31c66e8f4788b050aedba83e51ee55d6720b4833ecabb4149f2a6324"
+    },
+    {
+      "path": "ohlcv/binance/KAIA_USDT_USDT.json.gz",
+      "sha256": "5138ddd8641eb04b29f1c3937d04d8bdbcadf33288de238bfb4f4101af784ad2"
+    },
+    {
+      "path": "ohlcv/binance/KAT_USDT_USDT.json.gz",
+      "sha256": "838f7db779d29a7d98364865164638fc0f7baa3cffa270c9034e027378771a0d"
+    },
+    {
+      "path": "ohlcv/binance/KAVA_USDT_USDT.json.gz",
+      "sha256": "c06f834f487d4ca6a6180bb27ea807d8453364291174d855c8c128392a18b6dc"
+    },
+    {
+      "path": "ohlcv/binance/KERNEL_USDT_USDT.json.gz",
+      "sha256": "d7b4c47533b6ecd35159ca815e21a702dbc3ce327c3b51c1e628337ce905f15e"
+    },
+    {
+      "path": "ohlcv/binance/KORU_USDT_USDT.json.gz",
+      "sha256": "41900e9fbf173d4bea07125f6042e93bdc67946ed6bf0e232ee13f16a5c478e3"
+    },
+    {
+      "path": "ohlcv/binance/KO_USDT_USDT.json.gz",
+      "sha256": "7115c342d3037af7b0816b625cdb85b406bf98dd2df05bbcb61202ddbe352f68"
+    },
+    {
+      "path": "ohlcv/binance/KSTR_USDT_USDT.json.gz",
+      "sha256": "192fa3f60cb306395c96a5f9e49539984b04ba0d808754d8d49c1ac4976d0c9c"
+    },
+    {
+      "path": "ohlcv/binance/LAYER_USDT_USDT.json.gz",
+      "sha256": "750285895ceae6f82c6abdf2875ecd8a6ce2320d6ec685a222eff983a9ad2a7b"
+    },
+    {
+      "path": "ohlcv/binance/LA_USDT_USDT.json.gz",
+      "sha256": "49b2373a149793ab0f10fb5860406bf7d3385dcc7cfdf7a32977a95748cbf75e"
+    },
+    {
+      "path": "ohlcv/binance/LGELECTRONICS_USDT_USDT.json.gz",
+      "sha256": "26b8626eead5bda82836343a8fb8abd9d753d138ed8f1796ef64ed9e20e647fb"
+    },
+    {
+      "path": "ohlcv/binance/LLY_USDT_USDT.json.gz",
+      "sha256": "f4d15a30cbacde543ad7e85bd318fb9c03c2e908057353668cce522210a2f6b6"
+    },
+    {
+      "path": "ohlcv/binance/LRCX_USDT_USDT.json.gz",
+      "sha256": "b3e8c25753d399b5c291caa1019e0b93bcb7480a97fbb70e099e4ad7c13050db"
+    },
+    {
+      "path": "ohlcv/binance/LSK_USDT_USDT.json.gz",
+      "sha256": "13e2297b90e3cc74b4818e3c893070ae72bf463bf47645a7064ead545b3d7ee0"
+    },
+    {
+      "path": "ohlcv/binance/MAGIC_USDT_USDT.json.gz",
+      "sha256": "0a9e85ae83452ee4c179259ceeb540b54701d3f331a2983443b20395433fe924"
+    },
+    {
+      "path": "ohlcv/binance/MAGMA_USDT_USDT.json.gz",
+      "sha256": "a3c79e5b8fb4bebd05d7c9b8d7a490e21b95d272ba86b00802df7428e5eddfcb"
+    },
+    {
+      "path": "ohlcv/binance/MANA_USDT_USDT.json.gz",
+      "sha256": "1393b6282309f44cfd767c6224d63b7b57bc350155d5fa50a3bce9202311f680"
+    },
+    {
+      "path": "ohlcv/binance/MANTRA_USDT_USDT.json.gz",
+      "sha256": "9f083bedaf378d2c4aecb8d6481cca001a53adf4d710ad1304001efe8e5b78b9"
+    },
+    {
+      "path": "ohlcv/binance/MCD_USDT_USDT.json.gz",
+      "sha256": "d95f83bb5ec470d7c096788fe7a5467986bccf5a7dd164b6ea133f73116f077e"
+    },
+    {
+      "path": "ohlcv/binance/MEME_USDT_USDT.json.gz",
+      "sha256": "15f81014278808b81d49a05c9c7edf837ec14aa13b1ed87f10f44630371ec55a"
+    },
+    {
+      "path": "ohlcv/binance/META_USDT_USDT.json.gz",
+      "sha256": "cd733f09fa9cb89b54ddb0246e576a027e7ed23219b2a63374cf6525e6dc784d"
+    },
+    {
+      "path": "ohlcv/binance/MET_USDT_USDT.json.gz",
+      "sha256": "a3160e0f03c7fcce36501b16333053df543f8b32d08cef852b48cb5ffc5f0ad2"
+    },
+    {
+      "path": "ohlcv/binance/MEW_USDT_USDT.json.gz",
+      "sha256": "d378a286747b7745f5707e183c9bc97dd0fcf93357a6a6dcfd71754dc59cfa62"
+    },
+    {
+      "path": "ohlcv/binance/ME_USDT_USDT.json.gz",
+      "sha256": "6e1108586488a3e9277bc1e21fad2f8443f0e129f704cd31a14bc696a945dc69"
+    },
+    {
+      "path": "ohlcv/binance/MINA_USDT_USDT.json.gz",
+      "sha256": "12697f8617b0013fdd2d8aa617ac812353419b2fc90a4ee6318fd6c3dd219de4"
+    },
+    {
+      "path": "ohlcv/binance/MINIMAX_USDT_USDT.json.gz",
+      "sha256": "68c7dfcfc8a19e69bd185710099aa718f1f0c9dc0d7663352baac1e9040f5036"
+    },
+    {
+      "path": "ohlcv/binance/MMT_USDT_USDT.json.gz",
+      "sha256": "b49b14d1ed06cdb6908f8cdf54d2d95359b3a0ce6de46ed6ead8de58489d9343"
+    },
+    {
+      "path": "ohlcv/binance/MOODENG_USDT_USDT.json.gz",
+      "sha256": "54bd60eb2e98a38ee499bbc1ee120ab78981c1c554ffae25207552aa35a90d28"
+    },
+    {
+      "path": "ohlcv/binance/MOVE_USDT_USDT.json.gz",
+      "sha256": "69973c35b8970dfeaa50ca9481de9b80fcfab35d10f716f99cd0f2169b4120cd"
+    },
+    {
+      "path": "ohlcv/binance/MSFT_USDT_USDT.json.gz",
+      "sha256": "fc72536390f5b017592682a1a533278e6fb163455b4f0d360203f6901d1f7578"
+    },
+    {
+      "path": "ohlcv/binance/MSTU_USDT_USDT.json.gz",
+      "sha256": "ef193caa45390e86f8bb44ba5b0fa763b19c53f4512493161d796ad0b64703dc"
+    },
+    {
+      "path": "ohlcv/binance/MUU_USDT_USDT.json.gz",
+      "sha256": "78ec129e734b96642039628c42596dfc6ca7c7ba482bf01349038245f0e001a0"
+    },
+    {
+      "path": "ohlcv/binance/MVLL_USDT_USDT.json.gz",
+      "sha256": "01124bb4e5c91a540d23a27e401a8d12047ec02ffe407f8624ae93eb0bfacd5a"
+    },
+    {
+      "path": "ohlcv/binance/NATGAS_USDT_USDT.json.gz",
+      "sha256": "4727a1d400e1750e1231a78b8c6b32ef639789df9949148c992b4ef4b7f1a329"
+    },
+    {
+      "path": "ohlcv/binance/NAVER_USDT_USDT.json.gz",
+      "sha256": "6fc9f594b828ebbb8fc594080315573ed4d30e2f435870aa2c91ea179e4b86fe"
+    },
+    {
+      "path": "ohlcv/binance/NIL_USDT_USDT.json.gz",
+      "sha256": "6076ed7c5eb2af0041e88b7b04a853b86898470f9f315764ef012fc7d2d9c151"
+    },
+    {
+      "path": "ohlcv/binance/NKE_USDT_USDT.json.gz",
+      "sha256": "bd42bbe82c73fe9981b078ba27642afb81a57bb8669c2dc1e1ad5aec05d209a9"
+    },
+    {
+      "path": "ohlcv/binance/NMR_USDT_USDT.json.gz",
+      "sha256": "51b73f08a6f33d7b92101e93f70f32b52984731fa8bf1e48351c4310451817a1"
+    },
+    {
+      "path": "ohlcv/binance/NOK_USDT_USDT.json.gz",
+      "sha256": "e0184bde54ef3f751d39aa4ff7b5bffc1534bacf07102bd7a152a2fc3c876463"
+    },
+    {
+      "path": "ohlcv/binance/NVDA_USDT_USDT.json.gz",
+      "sha256": "da92bbbc4e7443fd042d632e229b2e5c363fa7494b272e8d44207ee0f6d140ed"
+    },
+    {
+      "path": "ohlcv/binance/OGN_USDT_USDT.json.gz",
+      "sha256": "d3c2a3cbf570576ff2f2c9008e6203a07349f93a07eb17cb2a8b6503d0a68337"
+    },
+    {
+      "path": "ohlcv/binance/ONE_USDT_USDT.json.gz",
+      "sha256": "dc4af8aafc7ec575afc88006a5f0cff09016387f5c008042fc26df6075bc995d"
+    },
+    {
+      "path": "ohlcv/binance/ONG_USDT_USDT.json.gz",
+      "sha256": "9c779559b0a0d221b51c1cab3df7e6877a99475ef4903bb62ff667f235bb8fe1"
+    },
+    {
+      "path": "ohlcv/binance/ON_USDT_USDT.json.gz",
+      "sha256": "e058f905b2642f6662fe400c22a06910bb43c077802f4ba420edde05a378258d"
+    },
+    {
+      "path": "ohlcv/binance/ORCA_USDT_USDT.json.gz",
+      "sha256": "3ab23608de1b03f1cece92dbbb424009d39cb1732a0d1536532e7a3828a8a37c"
+    },
+    {
+      "path": "ohlcv/binance/ORCL_USDT_USDT.json.gz",
+      "sha256": "09a3ff1917ea16b40a061b81bae6362a256ff7af46abed800c817d7eb68d9d77"
+    },
+    {
+      "path": "ohlcv/binance/ORDER_USDT_USDT.json.gz",
+      "sha256": "579500585c0d2bdbd74e81ef78992284b610d1a9d5b3a5155ca81dfa52b2073a"
+    },
+    {
+      "path": "ohlcv/binance/PARTI_USDT_USDT.json.gz",
+      "sha256": "c115e2c22bdf8a849bb69df2cbe1b1d75423beafeb4e5366643a3df0050dcce8"
+    },
+    {
+      "path": "ohlcv/binance/PFE_USDT_USDT.json.gz",
+      "sha256": "01b5ea4310a514355b2343938257d8613ed54fcc5a59848a0c60739145b1424a"
+    },
+    {
+      "path": "ohlcv/binance/PHAROS_USDT_USDT.json.gz",
+      "sha256": "808820e803febc683a14172b71f88a6b8073011a2a5fec9832747a5a683c14c7"
+    },
+    {
+      "path": "ohlcv/binance/PIPPIN_USDT_USDT.json.gz",
+      "sha256": "5a675612510b137a31bd0e501c232e9e62b79c52019e78af4e1b9cc1fd1586c9"
+    },
+    {
+      "path": "ohlcv/binance/PORTAL_USDT_USDT.json.gz",
+      "sha256": "73913cb4aed6cc1350b86cc27f825c11286e02ef8a3341ad42aea8cad3b0220d"
+    },
+    {
+      "path": "ohlcv/binance/POWER_USDT_USDT.json.gz",
+      "sha256": "3f64141e523c82381ef758e78a434fac4c4161316a78c157398e3233fba47273"
+    },
+    {
+      "path": "ohlcv/binance/POWR_USDT_USDT.json.gz",
+      "sha256": "b35957c3d5cf238825538559525070f835dbf08632058ba4cc3718d13038d102"
+    },
+    {
+      "path": "ohlcv/binance/PROVE_USDT_USDT.json.gz",
+      "sha256": "19cf2ea7e3be961f985b6eaebd5e62774f77398bcdf39cc080b7706ad454d907"
+    },
+    {
+      "path": "ohlcv/binance/PUNDIX_USDT_USDT.json.gz",
+      "sha256": "bcd572c31c7d5b0317dd1ad73211c93ccb60f9a1a0aa4948501b9ff203df55b1"
+    },
+    {
+      "path": "ohlcv/binance/QCOM_USDT_USDT.json.gz",
+      "sha256": "a87dbba12baf60e1b496b82dc8f894b995cff73e49743cd5834a79cdc362d366"
+    },
+    {
+      "path": "ohlcv/binance/QQQ_USDT_USDT.json.gz",
+      "sha256": "3170c9d57fff7cb375f7179bacf736bfb885779a807c4391227babd79531851e"
+    },
+    {
+      "path": "ohlcv/binance/QTUM_USDT_USDT.json.gz",
+      "sha256": "e6cb7fdc65424492e8bb37f496928e3714bfb0bc382e255a4202ed98f11ea84d"
+    },
+    {
+      "path": "ohlcv/binance/Q_USDT_USDT.json.gz",
+      "sha256": "8926198aa898fcffcca5fa3ca6eb897c8c75d411ebb84dbc28f2f2db430d3b65"
+    },
+    {
+      "path": "ohlcv/binance/RARE_USDT_USDT.json.gz",
+      "sha256": "480af230c83d85adba93fe17f1825808ee05265e11ea19857948d9de542f0dae"
+    },
+    {
+      "path": "ohlcv/binance/RAVE_USDT_USDT.json.gz",
+      "sha256": "ee93d8db4080a30171a3f27bdc87399ffc92fd7fd31f335c9a2a85daf7bfd5b7"
+    },
+    {
+      "path": "ohlcv/binance/REZ_USDT_USDT.json.gz",
+      "sha256": "d50cf403bc86593fc963a00a1fa3325ac13fde21938cda08183ac60ead8adcbd"
+    },
+    {
+      "path": "ohlcv/binance/RE_USDT_USDT.json.gz",
+      "sha256": "257a96e8735ec41d0c1613cbcbacfd609f84105ded132a4a9efdbd66b05a6d28"
+    },
+    {
+      "path": "ohlcv/binance/RIVER_USDT_USDT.json.gz",
+      "sha256": "5487b7cd78d356864f4828933797a51c012f466ac79785d7cfe403bf9049fbc4"
+    },
+    {
+      "path": "ohlcv/binance/RLC_USDT_USDT.json.gz",
+      "sha256": "b5f92820e15f91206bb93b54ab3f7d6f31fb658ad435be40e4bb23d57e98ff0f"
+    },
+    {
+      "path": "ohlcv/binance/RSR_USDT_USDT.json.gz",
+      "sha256": "cdc57f3ff0be8c50858809e0d4416b4ed679a304965a6a52d202e2ac657f675f"
+    },
+    {
+      "path": "ohlcv/binance/SAGA_USDT_USDT.json.gz",
+      "sha256": "43637290fa4dc232dfc343b99e1df274926a9dc0e985333d59ae34a8f19f11b3"
+    },
+    {
+      "path": "ohlcv/binance/SAHARA_USDT_USDT.json.gz",
+      "sha256": "4e5120d4011125437954b70165877ac802ce9063013ff58fed5eefb87781f830"
+    },
+    {
+      "path": "ohlcv/binance/SAMSUNGEM_USDT_USDT.json.gz",
+      "sha256": "89de5b3a232e403368d427b5c9a7339d25b0f944365b0cff82d4bbad2fcca427"
+    },
+    {
+      "path": "ohlcv/binance/SAMSUNG_USDT_USDT.json.gz",
+      "sha256": "0ea615a1355e0dd08c276023b2945f182e8e9fde003ab9865da7db27ecdc3bde"
+    },
+    {
+      "path": "ohlcv/binance/SAND_USDT_USDT.json.gz",
+      "sha256": "30d91ac78c4b34086bbf24c8c6692bebb03089a1c1e2f4c7ba41837abb4fefa2"
+    },
+    {
+      "path": "ohlcv/binance/SAPIEN_USDT_USDT.json.gz",
+      "sha256": "b133d2bddc0563bc2e54f96fac5af21942dff75ba345d8ab855123dbad96a471"
+    },
+    {
+      "path": "ohlcv/binance/SECZ_USDT_USDT.json.gz",
+      "sha256": "1533404391c401334317ac7ae6ba032294536ea2e22b3e964e82db83293f8682"
+    },
+    {
+      "path": "ohlcv/binance/SHAZ_USDT_USDT.json.gz",
+      "sha256": "a74a1c81e3763cad76911d2b27ed4bba8d5d207a97e4a27c6e38622ac31ccc94"
+    },
+    {
+      "path": "ohlcv/binance/SIREN_USDT_USDT.json.gz",
+      "sha256": "cd588b8a9dc4d7e5918540a0cba79e065475ac591769f9966b4d93d93c073ee7"
+    },
+    {
+      "path": "ohlcv/binance/SKDD_USDT_USDT.json.gz",
+      "sha256": "22d7b6804237d4d72e1af7dfc84c96c8c6dee505d0ec53ba84e16cfee55602c2"
+    },
+    {
+      "path": "ohlcv/binance/SKHYNIX_USDT_USDT.json.gz",
+      "sha256": "5069a2fb8e4e76ab5bfe57637f880085b18f64bc2891934db4fd1082f670c7b8"
+    },
+    {
+      "path": "ohlcv/binance/SKHY_USDT_USDT.json.gz",
+      "sha256": "c173c3e4052bf049aefe5a3e0970c8deeaa4905b276e6eff96e48f5ff7b60274"
+    },
+    {
+      "path": "ohlcv/binance/SKL_USDT_USDT.json.gz",
+      "sha256": "b65e30d84f338e1a49c6befd4e13347a03fa89867d9dcf5041856ac88dc7f335"
+    },
+    {
+      "path": "ohlcv/binance/SKR_USDT_USDT.json.gz",
+      "sha256": "dcce1dac30ae2c15527d9ef4648fcf71295378ec7de21fffb7e53aefdefbbcfa"
+    },
+    {
+      "path": "ohlcv/binance/SKUU_USDT_USDT.json.gz",
+      "sha256": "53df7341389252cc333581976c7f64e380cf71c0bd20c1f3dda24ec94e21275c"
+    },
+    {
+      "path": "ohlcv/binance/SLX_USDT_USDT.json.gz",
+      "sha256": "104f0b23c13ac4152852a58949c7ffc67845c3885328714c0d909560ae635631"
+    },
+    {
+      "path": "ohlcv/binance/SNXX_USDT_USDT.json.gz",
+      "sha256": "4e2d76fa5b3a7c41dc1b0284d8b3edfd0de84aa7f1d5010c2186d75724ec63fa"
+    },
+    {
+      "path": "ohlcv/binance/SOON_USDT_USDT.json.gz",
+      "sha256": "4ac95dcab37117081430c6296731bbba05077cd30a7958ad5d7b1eb443c29448"
+    },
+    {
+      "path": "ohlcv/binance/SOPH_USDT_USDT.json.gz",
+      "sha256": "57a7e962abfc5f3a5382a75d4a6cf4122425a876678377ab6c06056f56cbf7d4"
+    },
+    {
+      "path": "ohlcv/binance/SOXL_USDT_USDT.json.gz",
+      "sha256": "49f996a886c5f98b676485c1b8cdaf86082ca828cd9d887b791922e5bf7ae819"
+    },
+    {
+      "path": "ohlcv/binance/SOXS_USDT_USDT.json.gz",
+      "sha256": "7270c6218403d205d860ea8bd3d6a09435a0c9e896d2643a4cfc2866cb50180f"
+    },
+    {
+      "path": "ohlcv/binance/STABLE_USDT_USDT.json.gz",
+      "sha256": "8e5f78dac79143b7a62e787c90718812d9b29b9126276ddb3bfa59a145e3d7f9"
+    },
+    {
+      "path": "ohlcv/binance/STEEM_USDT_USDT.json.gz",
+      "sha256": "a4a592b171b6de85360a341fcd20eaf9e5c1d51cfa651cddbbddb4df6284900a"
+    },
+    {
+      "path": "ohlcv/binance/STRC_USDT_USDT.json.gz",
+      "sha256": "64a26ff75ee3d5e689232c75905e53349b13f07b24a5ad4db7d71087ddde1609"
+    },
+    {
+      "path": "ohlcv/binance/STXX_USDT_USDT.json.gz",
+      "sha256": "f37ec7faa098a9e657c145ba7953cf4afdce062896d5368c10280cda1ea97305"
+    },
+    {
+      "path": "ohlcv/binance/SXT_USDT_USDT.json.gz",
+      "sha256": "7d47a6fb6c684edaed6dc5e318f8a6f2ad35356f89242389ed5098bad4f1efb0"
+    },
+    {
+      "path": "ohlcv/binance/THE_USDT_USDT.json.gz",
+      "sha256": "978b93d7b79c1cabc4ebe24eb10cb2a3e4c896252374b4bb076bed05cf5e616b"
+    },
+    {
+      "path": "ohlcv/binance/TLM_USDT_USDT.json.gz",
+      "sha256": "94c2b199f17dc5a2532fd54173b5ecfed1d232d282453facf15b5e639d6c7452"
+    },
+    {
+      "path": "ohlcv/binance/TREE_USDT_USDT.json.gz",
+      "sha256": "c49d28a8963ac1b99c8fe2868ee20ce07171b61988e3864d28ed88bb841f74ee"
+    },
+    {
+      "path": "ohlcv/binance/TRX_USDT_USDT.json.gz",
+      "sha256": "4ce11bf0b238a84032deb0b66be20ee665320d258dca2bb7e214efd7b7d491ea"
+    },
+    {
+      "path": "ohlcv/binance/TSLL_USDT_USDT.json.gz",
+      "sha256": "c55e906be7594156649f4a28c329e53fb68a62278049fec59f4eb2aa0c93d77b"
+    },
+    {
+      "path": "ohlcv/binance/TSM_USDT_USDT.json.gz",
+      "sha256": "f5d38ae5c44e57d2728b04e4c7d191b03c1dd49d9d47bed0512677dfc8ed2ba4"
+    },
+    {
+      "path": "ohlcv/binance/TWST_USDT_USDT.json.gz",
+      "sha256": "52bdc50d123b2fc9c9026f294c6600fb9bb2f88208681d2c4fe2a45e060e6d02"
+    },
+    {
+      "path": "ohlcv/binance/TXN_USDT_USDT.json.gz",
+      "sha256": "1d94de1009ba0af8865cd1172d9bf8c112e866b6333bf4adc74f0950f8c36e9a"
+    },
+    {
+      "path": "ohlcv/binance/T_USDT_USDT.json.gz",
+      "sha256": "b5a91b341a2ec65b89342b16be50d036ff0f4f663cbf33414024cb1e9e9dd067"
+    },
+    {
+      "path": "ohlcv/binance/UMA_USDT_USDT.json.gz",
+      "sha256": "a35c678debe11036ccf6ce2fd28ca08a75f5ac967015b14651089a51422a40b5"
+    },
+    {
+      "path": "ohlcv/binance/UNH_USDT_USDT.json.gz",
+      "sha256": "e66fcde6b77d767bfb32cee1d3a32869a5a17fc4ea4e4d0d51164e29ab9b305f"
+    },
+    {
+      "path": "ohlcv/binance/UNITREE_USDT_USDT.json.gz",
+      "sha256": "f70f0d28cecca54433e3f37152f8625f773512f388097328d18e5da5373f47f0"
+    },
+    {
+      "path": "ohlcv/binance/USDBRL_USDT_USDT.json.gz",
+      "sha256": "63a3ea558aba2fecc8bbad91f5a512fc6eca8d1dcc47ee7e6065e4ea35de2a7b"
+    },
+    {
+      "path": "ohlcv/binance/UVXY_USDT_USDT.json.gz",
+      "sha256": "b5637745d8b74cdbef13d3ff3e2a87ab655211fd8787c0d2c2f3ca834101f810"
+    },
+    {
+      "path": "ohlcv/binance/VANA_USDT_USDT.json.gz",
+      "sha256": "e6a79687a6bb0fc47fb8e8fc13c7b9d6eb47db0a35c845d45c8318461b81ad7f"
+    },
+    {
+      "path": "ohlcv/binance/V_USDT_USDT.json.gz",
+      "sha256": "b99b36394860b6e49c95ad4f1d55758a469ec526b44b57fca1d40af8282f0c15"
+    },
+    {
+      "path": "ohlcv/binance/WAL_USDT_USDT.json.gz",
+      "sha256": "b57af9e8d73e9d146669e7847655ec9ad0f9ca3d878f692d39bb4cdcf1c7558e"
+    },
+    {
+      "path": "ohlcv/binance/WAXP_USDT_USDT.json.gz",
+      "sha256": "492f2cbc79644fb259a85435ecf5d639b77cc531c0b87a9b7e29f2922430af2c"
+    },
+    {
+      "path": "ohlcv/binance/WCT_USDT_USDT.json.gz",
+      "sha256": "be61b78e1bd97f2ec16dfd99b0f86bc5a12e5191e016f4a7b1f27e35e11a43e8"
+    },
+    {
+      "path": "ohlcv/binance/WEN_USDT_USDT.json.gz",
+      "sha256": "fa4805d3593f19d2bd2be04ce714c23280006a47302aa3722479fb8c69f7ef76"
+    },
+    {
+      "path": "ohlcv/binance/WET_USDT_USDT.json.gz",
+      "sha256": "359a9ea8e5945511cf450af107b7595fbeba63f124eafa26a735f12cb3aa7285"
+    },
+    {
+      "path": "ohlcv/binance/WLFI_USDT_USDT.json.gz",
+      "sha256": "732c5621d8066cbdc2dd49605a1d8cb54075e78edcb828491bc1c89ca9bde978"
+    },
+    {
+      "path": "ohlcv/binance/XAN_USDT_USDT.json.gz",
+      "sha256": "4902f42d3250f0274710b20468f60d2553403aa0418541917c71d2150c9fb6e0"
+    },
+    {
+      "path": "ohlcv/binance/XMR_USDT_USDT.json.gz",
+      "sha256": "3b49fd83f56a201895e7e7531b0acaad0711cd4455c626a87bacf8d01511cdd0"
+    },
+    {
+      "path": "ohlcv/binance/XOM_USDT_USDT.json.gz",
+      "sha256": "6f2756186e7129c4b20e3e26e1d7b577a7059f72f4b33c296bda89b685449e4d"
+    },
+    {
+      "path": "ohlcv/binance/YB_USDT_USDT.json.gz",
+      "sha256": "a8738bdf8dce7699c787153daa4a47fa68c073f574683e15c9e4d9eb73d2e7a5"
+    },
+    {
+      "path": "ohlcv/binance/ZCSH_USDT_USDT.json.gz",
+      "sha256": "e06071c15faa261c1c337af281ad7884337ef12faa3464a4ec5a377f37f85650"
+    },
+    {
+      "path": "ohlcv/binance/ZETA_USDT_USDT.json.gz",
+      "sha256": "d3323c79df5873f6604f79b79ce994e21912b874d612733fc97a5f4389078067"
+    },
+    {
+      "path": "ohlcv/binance/ZHIPU_USDT_USDT.json.gz",
+      "sha256": "fcec98c9140588152f7fc6615effcce4a2e5459b7cfd33f34cd3530e7bd242e0"
+    },
+    {
+      "path": "ohlcv/binance/ZHONGJI_USDT_USDT.json.gz",
+      "sha256": "d09959104ac9bda16c4a12bafa8232d4d11146462be54061bb09c822442258fc"
+    },
+    {
+      "path": "ohlcv/binance/ZIL_USDT_USDT.json.gz",
+      "sha256": "17ce0862caabf7c8b53f45de628e0ac5151d1a84fe834fa7a685f3e8a02259aa"
+    },
+    {
+      "path": "ohlcv/binance/ZKC_USDT_USDT.json.gz",
+      "sha256": "02d56178961effcdaee79dfddcfbf7ec7d4e8d24e9789bd39ea380b7265e7c78"
+    },
+    {
+      "path": "ohlcv/binance/ZM_USDT_USDT.json.gz",
+      "sha256": "78d1115ae80ecbd89ef78c255ccff22cc3537ef384bdfda2fe2a905fa1c904c8"
+    },
+    {
+      "path": "ohlcv/bitget/1000CAT_USDT_USDT.json.gz",
+      "sha256": "9b9958c814dc2dc334968216812e399c3efe872380b556c980be54c3d5df22f2"
+    },
+    {
+      "path": "ohlcv/bitget/1000XEC_USDT_USDT.json.gz",
+      "sha256": "a01b3a3b7d6a2b71ba6310aa3af85a598f10c7f5f0e79de46c44b114e65a9fb8"
+    },
+    {
+      "path": "ohlcv/bitget/AAPL_USDT_USDT.json.gz",
+      "sha256": "2f0e29165bfaa259091f55edc592902fa951c63ea404a40f422e4614849d91e0"
+    },
+    {
+      "path": "ohlcv/bitget/AAPU_USDT_USDT.json.gz",
+      "sha256": "4aebc51dcbaebec1183635a7b722f29f76f01f44eb0e8f15ef061a314b164b6d"
+    },
+    {
+      "path": "ohlcv/bitget/ACE_USDT_USDT.json.gz",
+      "sha256": "cf666be0ff3425e30344efbc30c1acb78bb9ef30c17aa2b587b916422a73238d"
+    },
+    {
+      "path": "ohlcv/bitget/AGPU_USDT_USDT.json.gz",
+      "sha256": "688eee83292412759139edb206121f49b618c20d42f0e276152a0ad4266507f2"
+    },
+    {
+      "path": "ohlcv/bitget/AKE_USDT_USDT.json.gz",
+      "sha256": "c400ec49fa32cfddb2116e3949b70d619233f2376061636a86610566464179a6"
+    },
+    {
+      "path": "ohlcv/bitget/ALT_USDT_USDT.json.gz",
+      "sha256": "fc15418850dbb254af53f2f23dee4fe1f908ae5e8fd6a4e9bd033edcc273c4ce"
+    },
+    {
+      "path": "ohlcv/bitget/AMAT_USDT_USDT.json.gz",
+      "sha256": "845c69b59e59f1fd131866ba57d6f1efc34d5f7d93de79dbdab1aa61560f8c45"
+    },
+    {
+      "path": "ohlcv/bitget/ANIME_USDT_USDT.json.gz",
+      "sha256": "24b489f1399efddc549cddfa1bb66b7d4a7ddf9d8e7c535c14b10fc2d06023c7"
+    },
+    {
+      "path": "ohlcv/bitget/APE_USDT_USDT.json.gz",
+      "sha256": "a2faa399763ee34de783100acb4a100b27ab55d114dd54f093399648e1bfa725"
+    },
+    {
+      "path": "ohlcv/bitget/API3_USDT_USDT.json.gz",
+      "sha256": "9c11a3d8881dc0805a104ecd6209bb415691281ddc0456c425751f43bb7b2c1e"
+    },
+    {
+      "path": "ohlcv/bitget/ARC_USDT_USDT.json.gz",
+      "sha256": "9bccf5deb23eb1ad938dd9476150c66e9fa6be4bba6dd174dbdc55d2a6ba69f5"
+    },
+    {
+      "path": "ohlcv/bitget/ARIA_USDT_USDT.json.gz",
+      "sha256": "f7bc886495a60148725522106cf71036a790e211c5d1f52da244a181f83738f0"
+    },
+    {
+      "path": "ohlcv/bitget/ARK_USDT_USDT.json.gz",
+      "sha256": "40b535d67e53d8fc82f6eff51b1d4a091a9987f03a4f9895dda0f59ab8671c9c"
+    },
+    {
+      "path": "ohlcv/bitget/ASML_USDT_USDT.json.gz",
+      "sha256": "d96ee985c1d5f66bc118939d2f595e0ca6b664444dc823f14bd9424dbb456f4c"
+    },
+    {
+      "path": "ohlcv/bitget/AVGO_USDT_USDT.json.gz",
+      "sha256": "3ee99e26847b77526ab0e3c71af82a1df43e5400852c22f98ec9c11997d5f8b2"
+    },
+    {
+      "path": "ohlcv/bitget/AXIS_USDT_USDT.json.gz",
+      "sha256": "b62d9d90aabe682b03db2341142924d50eb45600169f5bb4a5c223c026ff100f"
+    },
+    {
+      "path": "ohlcv/bitget/AXL_USDT_USDT.json.gz",
+      "sha256": "b30621350fc2e8242b7cfbe23b48a6d1598290b72ec3ccba6fb10a84a2d4d474"
+    },
+    {
+      "path": "ohlcv/bitget/AZTEC_USDT_USDT.json.gz",
+      "sha256": "6c64e7c74b4bc0022c49f8e78723d552fd841c0cf96f659aa6c4691dec2d4dce"
+    },
+    {
+      "path": "ohlcv/bitget/BABY_USDT_USDT.json.gz",
+      "sha256": "24b1d808e26bb47541c5762d6b34b9691676b5f040212c55feb6f0e0d4cdc25a"
+    },
+    {
+      "path": "ohlcv/bitget/BAC_USDT_USDT.json.gz",
+      "sha256": "946ae057f8d4e8ea07b471e22abc92024d848dbf94e678a3d1b1c6256eb65152"
+    },
+    {
+      "path": "ohlcv/bitget/BANK_USDT_USDT.json.gz",
+      "sha256": "f6a246c533abe8481512c2ff5198764f7de308c68e22a3f4d9fd364c8cb743a5"
+    },
+    {
+      "path": "ohlcv/bitget/BARD_USDT_USDT.json.gz",
+      "sha256": "a3ecdad8a4c3c17da6fd5e69c400f0c022781271332d561da4db162ba5f04bc7"
+    },
+    {
+      "path": "ohlcv/bitget/BERA_USDT_USDT.json.gz",
+      "sha256": "fa1e2c7146902818a443fe4c6bb774b4960ae408a72f75c48dbc8230ad95d038"
+    },
+    {
+      "path": "ohlcv/bitget/BIGTIME_USDT_USDT.json.gz",
+      "sha256": "f79b7af3431a17b8d1c2bedd4fa479efc8fdff6fe00cdbd54c4606a21ff2edeb"
+    },
+    {
+      "path": "ohlcv/bitget/BIRB_USDT_USDT.json.gz",
+      "sha256": "c9472f6121489f9c4bdc81738ddb942cf5b515fbe3e84ccc2ae69d38f57813cb"
+    },
+    {
+      "path": "ohlcv/bitget/BITO_USDT_USDT.json.gz",
+      "sha256": "e5d2c573c994001ce0289c1608b7393eb8f1661ad984a0ad21faa468f7a3a42a"
+    },
+    {
+      "path": "ohlcv/bitget/BLESS_USDT_USDT.json.gz",
+      "sha256": "15e8ae8b777f2a6480885f18289d98d11795430b2c21712e31c00e12e22c6773"
+    },
+    {
+      "path": "ohlcv/bitget/BLUR_USDT_USDT.json.gz",
+      "sha256": "ca0bbf5dcd0a2dd097de4af145d66a45d44a8701bc4546f24e24de16d50c7cf8"
+    },
+    {
+      "path": "ohlcv/bitget/BMNR_USDT_USDT.json.gz",
+      "sha256": "5a1738a7a7dc3df47a8f5d6618862d9e3bc265b87920f4d1faf0d3670026934e"
+    },
+    {
+      "path": "ohlcv/bitget/BNC_USDT_USDT.json.gz",
+      "sha256": "9655bbf9533c0750de47a7e4b8cfacbc68dd0ee45ed62b1138339d376fc6eca2"
+    },
+    {
+      "path": "ohlcv/bitget/BREV_USDT_USDT.json.gz",
+      "sha256": "89ac76650e8e5850eeed597c5ec772794970cc35b21331a3244efbf8d3353b81"
+    },
+    {
+      "path": "ohlcv/bitget/BROCCOLI_USDT_USDT.json.gz",
+      "sha256": "7dc067f26ebb00b49e5e8376e3ddade3d45f70ffb6bb35cfe9339963826f0bcc"
+    },
+    {
+      "path": "ohlcv/bitget/BSP_USDT_USDT.json.gz",
+      "sha256": "e02d31495191449ba39fd340e3d55550aa57f069720f20b6f678fbdd93ae50f9"
+    },
+    {
+      "path": "ohlcv/bitget/BTW_USDT_USDT.json.gz",
+      "sha256": "cd71b56b691f1ba3c03565dbc28343b35ddbf05b47126c83ecbd9288eb6e4b1b"
+    },
+    {
+      "path": "ohlcv/bitget/BWET_USDT_USDT.json.gz",
+      "sha256": "c377ba9a9a7241f78d782565b229efd4c09a4ce941fe5fd9a089482284e72207"
+    },
+    {
+      "path": "ohlcv/bitget/BX_USDT_USDT.json.gz",
+      "sha256": "015ac3861a510829a17731aa4cd9a4ff9bcf6a6840c90a6bcd16880576f99b4b"
+    },
+    {
+      "path": "ohlcv/bitget/CAP_USDT_USDT.json.gz",
+      "sha256": "4400eebe3863e57ee98b15f667dd129fe3a32dd66dee26b9ab19c467b6e95629"
+    },
+    {
+      "path": "ohlcv/bitget/CARV_USDT_USDT.json.gz",
+      "sha256": "a2c623127d437d319032c72b48781264a86aa68b3709522b434b9250bdcf7b70"
+    },
+    {
+      "path": "ohlcv/bitget/CELR_USDT_USDT.json.gz",
+      "sha256": "d1248382e57090f7c4691b756c2daf47b1a3d682893be0bba217a78318993d95"
+    },
+    {
+      "path": "ohlcv/bitget/CFG_USDT_USDT.json.gz",
+      "sha256": "879d910dd63f22121f1011727a92326c102cc1a246807cddad316cb408477142"
+    },
+    {
+      "path": "ohlcv/bitget/CKB_USDT_USDT.json.gz",
+      "sha256": "a4d3f4a3df85a87c055fdd3fc2045a66effa6fc59b40f61f9bf6b3a8b617f893"
+    },
+    {
+      "path": "ohlcv/bitget/CLS_USDT_USDT.json.gz",
+      "sha256": "d6bbb18863628fad77dbaef1dbfbb09a714254b2f68d577932d1af3933d69131"
+    },
+    {
+      "path": "ohlcv/bitget/CONL_USDT_USDT.json.gz",
+      "sha256": "4a34291aa9874cf383f9128ec5b2aa5eeb28ff2053801d38dfca4d88e03dae37"
+    },
+    {
+      "path": "ohlcv/bitget/COST_USDT_USDT.json.gz",
+      "sha256": "31f7e208efd85612bfe61efdc99128605b5a2f457f23ea3eac63d1c7e10f3ff6"
+    },
+    {
+      "path": "ohlcv/bitget/COTI_USDT_USDT.json.gz",
+      "sha256": "d0d4070c7694c01cb40fdddf791036cfa2f95ed35ceadae5b8b1bcc93fc85347"
+    },
+    {
+      "path": "ohlcv/bitget/CTK_USDT_USDT.json.gz",
+      "sha256": "0d87170b90f53da164f4c3df1d6a6888ad9b57d09c8dcaeb34890ba1c314bb79"
+    },
+    {
+      "path": "ohlcv/bitget/CT_USDT_USDT.json.gz",
+      "sha256": "78a3fbe6216bc970048fa7c542d94e7a51ea46ec26cea619c6534e7d98258fa1"
+    },
+    {
+      "path": "ohlcv/bitget/CVC_USDT_USDT.json.gz",
+      "sha256": "e8e38d48f99b06f9424803fb4eac3e2ad7451f3918cf3f047ad49b0a6bad86a3"
+    },
+    {
+      "path": "ohlcv/bitget/CXMT_USDT_USDT.json.gz",
+      "sha256": "5b39071173a7ca36cb559e74c7dc55290d688408fbf04371fa1cfa781289c26d"
+    },
+    {
+      "path": "ohlcv/bitget/CYBER_USDT_USDT.json.gz",
+      "sha256": "8ec1f1d80eeda406d48d431c783485a06cff3463dd6c7675770d4e3fd8a3da33"
+    },
+    {
+      "path": "ohlcv/bitget/CYPH_USDT_USDT.json.gz",
+      "sha256": "f9dba84f466a1de3368972b99be66b424f5ae52995743fe45f513355aced9a85"
+    },
+    {
+      "path": "ohlcv/bitget/DELL_USDT_USDT.json.gz",
+      "sha256": "56f101f066f0cf6ce82ebbe05db51f9ead428b022cec79292bd748116e84b523"
+    },
+    {
+      "path": "ohlcv/bitget/DOOD_USDT_USDT.json.gz",
+      "sha256": "a17fdd241ecf4ad7fc84d5316d3d49a6e9f8a4c632b1a01f469fdae3dc6f86ca"
+    },
+    {
+      "path": "ohlcv/bitget/DOS_USDT_USDT.json.gz",
+      "sha256": "81cdfb6a1c48c296a6ceb4043046d3be8250e383497ed12e4f88be8bc6a51015"
+    },
+    {
+      "path": "ohlcv/bitget/EGLD_USDT_USDT.json.gz",
+      "sha256": "186273d77b80a7730dd9b0f69a6a4a698be711888970c4c54ac8316a599dd21f"
+    },
+    {
+      "path": "ohlcv/bitget/ENJ_USDT_USDT.json.gz",
+      "sha256": "9db72da13fcc7c09ac1a4e26c62bfaa6cbab830b8290acb4529968c6c8f317af"
+    },
+    {
+      "path": "ohlcv/bitget/ENSO_USDT_USDT.json.gz",
+      "sha256": "5ae45a565c79e721762cbe31ee7043250bcea8423a2a94fa2c78d4ab7293966b"
+    },
+    {
+      "path": "ohlcv/bitget/ERA_USDT_USDT.json.gz",
+      "sha256": "3a64a15c370b7924a9d99b86b467be15f80fb2a0376760dd1910bfa8624477d4"
+    },
+    {
+      "path": "ohlcv/bitget/EUL_USDT_USDT.json.gz",
+      "sha256": "ab89ed5f4640479e9b0c2a14bb92d1f76562223442685ae565b02c8ca456a356"
+    },
+    {
+      "path": "ohlcv/bitget/EVAA_USDT_USDT.json.gz",
+      "sha256": "cf134609f4d08b793bf0cfd7df64b64b76a7c87050ce5c9448aad84efaffd5ed"
+    },
+    {
+      "path": "ohlcv/bitget/EWT_USDT_USDT.json.gz",
+      "sha256": "5a28d1fc4b36a2aeb67e057fcf174dadc717fdd7b92d584929702df3090b06eb"
+    },
+    {
+      "path": "ohlcv/bitget/EWZS_USDT_USDT.json.gz",
+      "sha256": "f23a6114c65f727a79cb4c5c5cc02219f02e5c87796e9c8abc3101fc71c15e16"
+    },
+    {
+      "path": "ohlcv/bitget/EWZ_USDT_USDT.json.gz",
+      "sha256": "4523d237108b1d4dd4f4de418848e247ba844cfd6b75733a2b0fb3ff10c5271c"
+    },
+    {
+      "path": "ohlcv/bitget/FET_USDT_USDT.json.gz",
+      "sha256": "e2ec18a82a5c3a4220f5033b3bb9d4d5a71b404a6fd03cbcdb01e9774dc39110"
+    },
+    {
+      "path": "ohlcv/bitget/FLOCK_USDT_USDT.json.gz",
+      "sha256": "374776d2541144635bc07a588eb5ed5ff513ce972ab4076214028ac9cf3169ea"
+    },
+    {
+      "path": "ohlcv/bitget/FRHC_USDT_USDT.json.gz",
+      "sha256": "54572e5903020871717a38e008e3b98b65728ff841ea5f46467650ab4fa81b80"
+    },
+    {
+      "path": "ohlcv/bitget/FTNT_USDT_USDT.json.gz",
+      "sha256": "fdc2721c0ad2679fece90e0f62faa4a020faa3db0d52758bc40fbbc070ea9540"
+    },
+    {
+      "path": "ohlcv/bitget/FWDI_USDT_USDT.json.gz",
+      "sha256": "f07450e5a5c9ea007f54f7d2b3a8dfa6a727defea74663f611f5d912d826044f"
+    },
+    {
+      "path": "ohlcv/bitget/F_USDT_USDT.json.gz",
+      "sha256": "506a1e83d594cb9907317a1d46c14fbd32a68357105eb3742545e9d91a646799"
+    },
+    {
+      "path": "ohlcv/bitget/GLW_USDT_USDT.json.gz",
+      "sha256": "1d43054aebfb9bd3becfaa8566e93b0078f9a27a17e9d78138e7504a680aac75"
+    },
+    {
+      "path": "ohlcv/bitget/GOOGL_USDT_USDT.json.gz",
+      "sha256": "0a7dd6316a19d90307d016273b962be233d63a2696e2bdf0b429c0179fac849e"
+    },
+    {
+      "path": "ohlcv/bitget/G_USDT_USDT.json.gz",
+      "sha256": "ec543447cf0e6b70078f19f2e1e48925bd9d1233c6ccf52332f1b8281e161958"
+    },
+    {
+      "path": "ohlcv/bitget/H100_USDT_USDT.json.gz",
+      "sha256": "a2f82442a989005875c2505d4902e2873e42c4cb22b98c35751b0ac34b18e846"
+    },
+    {
+      "path": "ohlcv/bitget/HANMI_USDT_USDT.json.gz",
+      "sha256": "d8b8e0e9b69ec9930f9c8e43ea12e0c6db2874f06040b0bbb44a183eb41eb206"
+    },
+    {
+      "path": "ohlcv/bitget/HOT_USDT_USDT.json.gz",
+      "sha256": "ca53e47a132a45621008b10573c9557c678642179b9e5a1866c4eea3888160c7"
+    },
+    {
+      "path": "ohlcv/bitget/HUMA_USDT_USDT.json.gz",
+      "sha256": "78bd4b2f3121300be59673a50b1b50c95cdd921feec385c8e06153f2a8c420e2"
+    },
+    {
+      "path": "ohlcv/bitget/INFQ_USDT_USDT.json.gz",
+      "sha256": "52dab7a621bbabe5d5b7ea01e5179f9d127579751bf76b36518a7cbfc88c8c19"
+    },
+    {
+      "path": "ohlcv/bitget/INIT_USDT_USDT.json.gz",
+      "sha256": "4069eb29a1f2d05eb4591209dfe00fc2a721ad199206c03bb4b5aa581c2f0cd7"
+    },
+    {
+      "path": "ohlcv/bitget/INTW_USDT_USDT.json.gz",
+      "sha256": "c5b58b0a33800d52527ab6df0e4d070810f59507eebadd6a6bccda57edd4d8e6"
+    },
+    {
+      "path": "ohlcv/bitget/IN_USDT_USDT.json.gz",
+      "sha256": "7aabcaa98a3f43b8adb75392195fa024226b498301f4f20915dd99f794d0030a"
+    },
+    {
+      "path": "ohlcv/bitget/IOST_USDT_USDT.json.gz",
+      "sha256": "13318d6810ffc23b614ee184429a24cce90036f0051870fc45527657d7ee498a"
+    },
+    {
+      "path": "ohlcv/bitget/IOTX_USDT_USDT.json.gz",
+      "sha256": "160ab694f1668a6a42f33fea9ae38c2386c7b0aeb59a7c071575667e7ac4c285"
+    },
+    {
+      "path": "ohlcv/bitget/IRYS_USDT_USDT.json.gz",
+      "sha256": "241ad732a0d1958944cd731fa10d40687c65cc8c7cb33deabd9480a98a718814"
+    },
+    {
+      "path": "ohlcv/bitget/JCT_USDT_USDT.json.gz",
+      "sha256": "673e71db8c36cf8c962f06846bd4ab71738a0c04c6c1f81cf674af39860f7852"
+    },
+    {
+      "path": "ohlcv/bitget/JIO_USDT_USDT.json.gz",
+      "sha256": "71d7fc3a6ed0b35c37f62657f6f77b1aababf55fb80c857b5dc4c826603a5903"
+    },
+    {
+      "path": "ohlcv/bitget/KAIA_USDT_USDT.json.gz",
+      "sha256": "96b0a93f204a6258ba062bafa1c575586160d6feec83732a11d93c342dc86910"
+    },
+    {
+      "path": "ohlcv/bitget/KAT_USDT_USDT.json.gz",
+      "sha256": "14aa48373e11821f37f6e58a9aecb174e0ff81d541fd5d865e945ee92566ebec"
+    },
+    {
+      "path": "ohlcv/bitget/KAVA_USDT_USDT.json.gz",
+      "sha256": "d136d075414f997bcae34454079d09b26e7b28a74136876f45e375510e413101"
+    },
+    {
+      "path": "ohlcv/bitget/KERNEL_USDT_USDT.json.gz",
+      "sha256": "633751274755764fc2304740b102eaa8371bad1cd336b6a54bdbda03a9ee6d42"
+    },
+    {
+      "path": "ohlcv/bitget/KIOXIA_USDT_USDT.json.gz",
+      "sha256": "46fbf6cf30087c4b4d249380539a2d838d6b02c71e8800ae4948c331ac6cde6f"
+    },
+    {
+      "path": "ohlcv/bitget/KORU_USDT_USDT.json.gz",
+      "sha256": "b9d3b082eedfd74493122f62edadfb3bfd541b4f758a7d6d2ea0a6049e3be037"
+    },
+    {
+      "path": "ohlcv/bitget/KSTR_USDT_USDT.json.gz",
+      "sha256": "1f7d05bedcd00cbb8fcd4ee2781e0bd7579fb08f9679b719e6af2e14b1001f4e"
+    },
+    {
+      "path": "ohlcv/bitget/LAYER_USDT_USDT.json.gz",
+      "sha256": "f1f2b81bce4b6d05bbde67c93d2ef2d76cc942910c82e91990d977b3fbf481b7"
+    },
+    {
+      "path": "ohlcv/bitget/LGELECTRONICS_USDT_USDT.json.gz",
+      "sha256": "f73a8f86aa35e878d5934ffb46fbb4c06512ad618a94c784a9ff5650b90d6e42"
+    },
+    {
+      "path": "ohlcv/bitget/LLY_USDT_USDT.json.gz",
+      "sha256": "ce8be1174b97ee3215d252ec38bf4a00a6c01e55df53619cd4227735fe3ca8ea"
+    },
+    {
+      "path": "ohlcv/bitget/LSK_USDT_USDT.json.gz",
+      "sha256": "8a96023fc7e676169a1cefbfde0d462858486ff1ec954a46af3cc3042ebef515"
+    },
+    {
+      "path": "ohlcv/bitget/MAGIC_USDT_USDT.json.gz",
+      "sha256": "d8f2d89ed7e8785f937ee1d802a5cab7b21a6159d27b89232f40289227b72d4e"
+    },
+    {
+      "path": "ohlcv/bitget/MANA_USDT_USDT.json.gz",
+      "sha256": "f62cabe0f54ddb245f18a03050662f8fc5e6543d2ab52070ba6ccbe437d3d3bb"
+    },
+    {
+      "path": "ohlcv/bitget/MANTRA_USDT_USDT.json.gz",
+      "sha256": "198dcec1df5de97138b16a933837b6822731e1e265bd5700a480bef62a3a5d83"
+    },
+    {
+      "path": "ohlcv/bitget/MEME_USDT_USDT.json.gz",
+      "sha256": "a651583b2962c77cdb66262b35f771704328fa87d7d4e750c63b2d0f9fa15dab"
+    },
+    {
+      "path": "ohlcv/bitget/META_USDT_USDT.json.gz",
+      "sha256": "4c2d7d098e5620976814ff7c9966ae38cf8bb2db592806a1396f21b8ff76873a"
+    },
+    {
+      "path": "ohlcv/bitget/MET_USDT_USDT.json.gz",
+      "sha256": "262573ad2e79b8579c8709343678b56077a59d35374bd30dd121b23cd7092fbd"
+    },
+    {
+      "path": "ohlcv/bitget/MEW_USDT_USDT.json.gz",
+      "sha256": "0adbbf8572a69568d87280c361f47885c2e6cffdf800a149e26916679885e1c5"
+    },
+    {
+      "path": "ohlcv/bitget/ME_USDT_USDT.json.gz",
+      "sha256": "d084ad5fe9fd1c4010332a6c27b7e0c177c934b4c35f7bdebf6ef7389b6db1b5"
+    },
+    {
+      "path": "ohlcv/bitget/MINA_USDT_USDT.json.gz",
+      "sha256": "a01a49de5ad4f25a0b63732de52781c04452befeb0b4e87f137d2888d4d6af43"
+    },
+    {
+      "path": "ohlcv/bitget/MMT_USDT_USDT.json.gz",
+      "sha256": "9038c7754a3f8300c43821558a080599c08eeba437c75471e4b124e5c387945c"
+    },
+    {
+      "path": "ohlcv/bitget/MOODENG_USDT_USDT.json.gz",
+      "sha256": "d4031afcc2f19c3fe1318368a9b570cafc00227af576ea6dae011aeac3ce07af"
+    },
+    {
+      "path": "ohlcv/bitget/MOVE_USDT_USDT.json.gz",
+      "sha256": "1e2dff9db31530d2af40d4b75335bb9b2294848a7077f565151ce7556b49189c"
+    },
+    {
+      "path": "ohlcv/bitget/MSFT_USDT_USDT.json.gz",
+      "sha256": "9d41aa8bac3181519ef0e5c22ad2e33f316343d6ea4fe3b7ac7556bf9a7deef8"
+    },
+    {
+      "path": "ohlcv/bitget/MSTU_USDT_USDT.json.gz",
+      "sha256": "bcaa6c30049fe40b98fbb62a85d3c456cc31cd9f42051641493d7ffa4ed5e643"
+    },
+    {
+      "path": "ohlcv/bitget/MUU_USDT_USDT.json.gz",
+      "sha256": "3e982e067c0a9e96bea35358ce686fcc7b18908a6ebdbc8cf99484ef114421a8"
+    },
+    {
+      "path": "ohlcv/bitget/MVLL_USDT_USDT.json.gz",
+      "sha256": "c14bbd8738750f9750ca484c214925da628cf377957e9e0b7cdaf3e689460e75"
+    },
+    {
+      "path": "ohlcv/bitget/NATGAS_USDT_USDT.json.gz",
+      "sha256": "503efd9acefe45531a765e1d2131145bbac0957c9a3c0426cb4b062b383671ed"
+    },
+    {
+      "path": "ohlcv/bitget/NAVER_USDT_USDT.json.gz",
+      "sha256": "bec9a90dbaf6837698be981774801a9f01e162e9f3d7c41629b69a6e26cca3b3"
+    },
+    {
+      "path": "ohlcv/bitget/NIL_USDT_USDT.json.gz",
+      "sha256": "52c783fbe3dbd054c6387b1c61318f647544bbc3790fc0b33a0b856b49811a6f"
+    },
+    {
+      "path": "ohlcv/bitget/NKE_USDT_USDT.json.gz",
+      "sha256": "4429713c74f142865cabe12636c1ad044c1585f9e8dad0d4d78c4e03fb12e638"
+    },
+    {
+      "path": "ohlcv/bitget/NMR_USDT_USDT.json.gz",
+      "sha256": "b14f05417d4de3a109270ad7e436e560a69463ee972dc92ab163fa0ca630a130"
+    },
+    {
+      "path": "ohlcv/bitget/NVDA_USDT_USDT.json.gz",
+      "sha256": "9d62db1bcef27c3fe5f151274d048891ebe053fc992c13be8c1c2611500b5834"
+    },
+    {
+      "path": "ohlcv/bitget/OGN_USDT_USDT.json.gz",
+      "sha256": "1fa4811c6d91fd263012c05b3939d5b1af768fc75fe1783786f194f2de261306"
+    },
+    {
+      "path": "ohlcv/bitget/ONE_USDT_USDT.json.gz",
+      "sha256": "f6f5802f4446bb4501be442320b4607bbf4f9bd67fdc9654bd736a7652c1097d"
+    },
+    {
+      "path": "ohlcv/bitget/ONG_USDT_USDT.json.gz",
+      "sha256": "56cd60ba711b1db6b890bd5b779c53a9490ff09772b8250f7c85494d78a25d32"
+    },
+    {
+      "path": "ohlcv/bitget/ORCL_USDT_USDT.json.gz",
+      "sha256": "6d8ac45b715880c4cf42dadd3e0c18a30d7fbbf69c4d230741d60166b8f8e07d"
+    },
+    {
+      "path": "ohlcv/bitget/ORDER_USDT_USDT.json.gz",
+      "sha256": "32bd108bbe7d0d8096efb7bcc9b3effbe491816ac00cbedb8038234193019ef5"
+    },
+    {
+      "path": "ohlcv/bitget/PIPPIN_USDT_USDT.json.gz",
+      "sha256": "2d9301b92284b3f5d16778eeac8b437884ba69dfdd916201b99cb2d9bb99824f"
+    },
+    {
+      "path": "ohlcv/bitget/POWER_USDT_USDT.json.gz",
+      "sha256": "6e3ba7c026820eabceb650975a74df22fbc379ef8e4f9815425aa42118162e75"
+    },
+    {
+      "path": "ohlcv/bitget/POWR_USDT_USDT.json.gz",
+      "sha256": "0b7db6b8f64e75ab94f494561581564baef80f6d9a8d1650474f2fdd83fe9854"
+    },
+    {
+      "path": "ohlcv/bitget/PROVE_USDT_USDT.json.gz",
+      "sha256": "e30fa92643e38ee98797484d84ecf8368ee740c6006aa358ffdd050c50ff4e39"
+    },
+    {
+      "path": "ohlcv/bitget/QCOM_USDT_USDT.json.gz",
+      "sha256": "ac47aab3ccf329767687d0f39e37d0221688dd8600a0fddf9b37c213c2bfe9d7"
+    },
+    {
+      "path": "ohlcv/bitget/QQQ_USDT_USDT.json.gz",
+      "sha256": "91d89990f3935cc911e73aaeee6d6be9b923094c66a2c2bea691cba7effb5516"
+    },
+    {
+      "path": "ohlcv/bitget/QTUM_USDT_USDT.json.gz",
+      "sha256": "3edf37e5c05eb7726a989b8cf2d6f48e782858c1ab7472b4f2dc4a4ce94ed535"
+    },
+    {
+      "path": "ohlcv/bitget/Q_USDT_USDT.json.gz",
+      "sha256": "88217d2f1e0252eb218bb71438553e8038cb307fa8c353bf7d965e6d30d5eae1"
+    },
+    {
+      "path": "ohlcv/bitget/RARE_USDT_USDT.json.gz",
+      "sha256": "97f665c46f05c485bc266f89ca2629f817077b568aeb2429c43448856a979c92"
+    },
+    {
+      "path": "ohlcv/bitget/RAVE_USDT_USDT.json.gz",
+      "sha256": "aeda54568315f8cd0eb5c35329cd5b4ed9716a099d701a6ea6eb497bae05adc0"
+    },
+    {
+      "path": "ohlcv/bitget/RE_USDT_USDT.json.gz",
+      "sha256": "2f64e611a44f6d5dc267f2e33efbe1a71a1554f9ad9be7f18a82e5726f8171af"
+    },
+    {
+      "path": "ohlcv/bitget/RIVER_USDT_USDT.json.gz",
+      "sha256": "2e77cf25830a27b2fd824f00903f03025e9e17b5848cb4e954b429f3b32242bd"
+    },
+    {
+      "path": "ohlcv/bitget/RSR_USDT_USDT.json.gz",
+      "sha256": "74291b10830caa8891b727bdad98987c710a1afe62f1dded7aaf40b7045876e4"
+    },
+    {
+      "path": "ohlcv/bitget/SAHARA_USDT_USDT.json.gz",
+      "sha256": "0a20825ed088e6187478ccd343e89c82490e13b2e4f1c68183d7155707112f50"
+    },
+    {
+      "path": "ohlcv/bitget/SAMSUNGEM_USDT_USDT.json.gz",
+      "sha256": "6add48b4074f0e9289963e05db79988551415ae1634550034a4c6bacbac309a2"
+    },
+    {
+      "path": "ohlcv/bitget/SAMSUNG_USDT_USDT.json.gz",
+      "sha256": "8e9bbedd8387fc5d7f813d55ebb5b0057d3464005c26e11d4efcc9c2516e7ee7"
+    },
+    {
+      "path": "ohlcv/bitget/SAND_USDT_USDT.json.gz",
+      "sha256": "4d46ab969bece9a3735feb373904f4489323a1c9a607093d0497459be3f2552e"
+    },
+    {
+      "path": "ohlcv/bitget/SECZ_USDT_USDT.json.gz",
+      "sha256": "245637d1348a110eb6e1d378772c6beb29d174527dba21e6b9de64a4490f0847"
+    },
+    {
+      "path": "ohlcv/bitget/SHAZ_USDT_USDT.json.gz",
+      "sha256": "00a5b360a8187512d8fac29f92a4d4942098ec900d3148c826923db20f930a52"
+    },
+    {
+      "path": "ohlcv/bitget/SIMO_USDT_USDT.json.gz",
+      "sha256": "a8ebed4110ea68c94a203f1728205072412079a071c1f28fa6a536674292c259"
+    },
+    {
+      "path": "ohlcv/bitget/SIREN_USDT_USDT.json.gz",
+      "sha256": "bd421db9bffedfaae4d59734358558a89ba9915919bdbbc3d64682064cbd6e9e"
+    },
+    {
+      "path": "ohlcv/bitget/SKDD_USDT_USDT.json.gz",
+      "sha256": "6fe37f39bab23661c7f1b760875d4f40db54b78eea4f2109addc2bb8c4e19ba7"
+    },
+    {
+      "path": "ohlcv/bitget/SKHYNIX_USDT_USDT.json.gz",
+      "sha256": "3e8b591530360f236e426c3020de3c065ab01cc414cdb5f760df3109973af435"
+    },
+    {
+      "path": "ohlcv/bitget/SKHY_USDT_USDT.json.gz",
+      "sha256": "744b3d7a9b18b862dc9bf0e502904dc56c7faadcd3c2b548a37008f47bf3731b"
+    },
+    {
+      "path": "ohlcv/bitget/SKL_USDT_USDT.json.gz",
+      "sha256": "6b478e907aa52f9d43146914d2a5d459d540baf7094536988f8678c16f394413"
+    },
+    {
+      "path": "ohlcv/bitget/SKR_USDT_USDT.json.gz",
+      "sha256": "dbfc446993a4e26ad3f45233d67a88ed86af76cd42780d9f13c7476d46ab783e"
+    },
+    {
+      "path": "ohlcv/bitget/SKUU_USDT_USDT.json.gz",
+      "sha256": "b40d0c2e750c438ed18684bdb6b53660bd7c9fd9bba8cdfd810b90c5935a00d0"
+    },
+    {
+      "path": "ohlcv/bitget/SLX_USDT_USDT.json.gz",
+      "sha256": "f7689befea44c9a6ca38303dc232e91cfd1a7366e0d82a6454aaacc1749d6b8f"
+    },
+    {
+      "path": "ohlcv/bitget/SNXX_USDT_USDT.json.gz",
+      "sha256": "e9524bef4f402078b6d54ebd6002ae96151c883f23e014c63bcf2e750830aa4d"
+    },
+    {
+      "path": "ohlcv/bitget/SOPH_USDT_USDT.json.gz",
+      "sha256": "36592dcae0232acdd43608ce6740a02929aa8a821f74dd57fc86943f4969db17"
+    },
+    {
+      "path": "ohlcv/bitget/SOXL_USDT_USDT.json.gz",
+      "sha256": "97739d66307d1f0e84420c1338700e113bb28de03926bad71f08f69c1df5957b"
+    },
+    {
+      "path": "ohlcv/bitget/SOXS_USDT_USDT.json.gz",
+      "sha256": "43976860ded7616f931f258b09b59f2c475cd3a483f2b95b514b5cf9d56fab16"
+    },
+    {
+      "path": "ohlcv/bitget/STABLE_USDT_USDT.json.gz",
+      "sha256": "23234fb2890f590101b59130fd44eb929bd642895c5188c6268c122e58ae144f"
+    },
+    {
+      "path": "ohlcv/bitget/STEEM_USDT_USDT.json.gz",
+      "sha256": "d238b9a68dfe68f8e96147f28a5006ba77f7d84b59301cabf47d74a2900d3b1d"
+    },
+    {
+      "path": "ohlcv/bitget/STRC_USDT_USDT.json.gz",
+      "sha256": "712ab98cf9ffbd1be978258bad59468766b551cab06d3b6b63ee8eaca513709f"
+    },
+    {
+      "path": "ohlcv/bitget/THE_USDT_USDT.json.gz",
+      "sha256": "295d694c5f62b5fd46e4279f76e88b2748c41a4c24740a562df6922a71fb8a5e"
+    },
+    {
+      "path": "ohlcv/bitget/TRX_USDT_USDT.json.gz",
+      "sha256": "89fc07fce49b7b23c05e67229adb1959a0a3ab5c91b6a397962f901201c8ed3c"
+    },
+    {
+      "path": "ohlcv/bitget/TSEM_USDT_USDT.json.gz",
+      "sha256": "f2c3e71d06ce5211d8088ab17014860f768ca411d94cf9ca65d346025a95937f"
+    },
+    {
+      "path": "ohlcv/bitget/TSLL_USDT_USDT.json.gz",
+      "sha256": "01d4fa4a14e6b714ae63552dce40100f757211d94bc07b86614f4b8801bac730"
+    },
+    {
+      "path": "ohlcv/bitget/TSM_USDT_USDT.json.gz",
+      "sha256": "f881cffe71d741138dcd861323b46939e58c9a77c3d32105f8cf0b4860884734"
+    },
+    {
+      "path": "ohlcv/bitget/TWST_USDT_USDT.json.gz",
+      "sha256": "47e16659b755bf16e057b915b874123978104c9353baf8c679d15af48e10282f"
+    },
+    {
+      "path": "ohlcv/bitget/T_USDT_USDT.json.gz",
+      "sha256": "3067e4b9e25872484a21645d99edab3f07b4d8b13d9a24b35c3f9d85fa2ea095"
+    },
+    {
+      "path": "ohlcv/bitget/UMA_USDT_USDT.json.gz",
+      "sha256": "08f0548eb28fb37a0d945005cce522a6c93031972f3ec5e786d2bf1214c850cf"
+    },
+    {
+      "path": "ohlcv/bitget/UNITREE_USDT_USDT.json.gz",
+      "sha256": "ac6bfef8479e086de871bc20f95f187a202059a7e6192357dd562dc24638f818"
+    },
+    {
+      "path": "ohlcv/bitget/USDBRL_USDT_USDT.json.gz",
+      "sha256": "c2da0449d1f9955783670bcc3bc9e9557cc622835f977074363e30eb1a207b7a"
+    },
+    {
+      "path": "ohlcv/bitget/UVXY_USDT_USDT.json.gz",
+      "sha256": "3eb073f8e1bc15c1c20453a7c4de12109837fb28bd978d8f460a6c6e7fd3a7c7"
+    },
+    {
+      "path": "ohlcv/bitget/VANA_USDT_USDT.json.gz",
+      "sha256": "7442613462aeeb05c72ac5eb321958d7f93c07bfe82aff788aeb806f45ad1f94"
+    },
+    {
+      "path": "ohlcv/bitget/VVV_USDT_USDT.json.gz",
+      "sha256": "d66f1c716456699b6d8840f1aa81f82f86a27afb202f9ba504e324b74af6d2d5"
+    },
+    {
+      "path": "ohlcv/bitget/WAL_USDT_USDT.json.gz",
+      "sha256": "9b5c487243613315cf0c44e518772a28e9d186401abe8572fddd9fcc15c9c5da"
+    },
+    {
+      "path": "ohlcv/bitget/WAXP_USDT_USDT.json.gz",
+      "sha256": "22c6e86da5594aa97dab34445f3f265067f2cb44377f666708851655c8336aba"
+    },
+    {
+      "path": "ohlcv/bitget/WCT_USDT_USDT.json.gz",
+      "sha256": "87e548cabc64f18203344452c0ca3b8d8c0d0b9d32db0fca759dc5b8099ecc4a"
+    },
+    {
+      "path": "ohlcv/bitget/WET_USDT_USDT.json.gz",
+      "sha256": "d5a24b8d099d78bd039828b29559e389a26db3862f1e17b47c58369ee79b41b5"
+    },
+    {
+      "path": "ohlcv/bitget/WLFI_USDT_USDT.json.gz",
+      "sha256": "e49ad50eaed2767cf32efa526df063e825f5922a7cfa8f4f39b8a3e54d138925"
+    },
+    {
+      "path": "ohlcv/bitget/XMR_USDT_USDT.json.gz",
+      "sha256": "cc0ba7173e5f0900b8f67adf19b4ffd77ad286263e021095508b51c25c955456"
+    },
+    {
+      "path": "ohlcv/bitget/XOM_USDT_USDT.json.gz",
+      "sha256": "cd117dcf5af159ca7dbf947d8d74a6fbfcb74b80bfa084c6e5963dc847255440"
+    },
+    {
+      "path": "ohlcv/bitget/YB_USDT_USDT.json.gz",
+      "sha256": "a76d1aac34f6a3d95ece3e5a9c3c6e17f5a46192718074ed8ec17a85d3882aec"
+    },
+    {
+      "path": "ohlcv/bitget/ZCSH_USDT_USDT.json.gz",
+      "sha256": "aaf81a391752e2b7e8acd7250866e258754785cade499bc480fd303b60eec5b3"
+    },
+    {
+      "path": "ohlcv/bitget/ZETA_USDT_USDT.json.gz",
+      "sha256": "ae3bc04858197e0c0ffa1aace9c224b074f9debc4524b8c0cdd047517da317b3"
+    },
+    {
+      "path": "ohlcv/bitget/ZHIPUHKD_USDT_USDT.json.gz",
+      "sha256": "3c4cba7e17bb8af67f3268fae61508c8b769aba8f34ff1ed759420f97e9a2e39"
+    },
+    {
+      "path": "ohlcv/bitget/ZHIPU_USDT_USDT.json.gz",
+      "sha256": "8afd0df98870da9345edadf705a285dbf164dd44e569a77752dea8d40897a718"
+    },
+    {
+      "path": "ohlcv/bitget/ZHONGJI_USDT_USDT.json.gz",
+      "sha256": "95d75a9e31c76eae865bd6f0297f38963fde98aa1eca057be817d88fd5a84bae"
+    },
+    {
+      "path": "ohlcv/bitget/ZKC_USDT_USDT.json.gz",
+      "sha256": "1d808c083b76e6927ecfeac2660f5e826937eff4bf6161986f4a3faeb98e0cee"
+    },
+    {
+      "path": "ohlcv/bitget/ZKP_USDT_USDT.json.gz",
+      "sha256": "48a3ffb1b608e333465c4bf88f5bb730df9c454e9abe1a2c5d383e03746ee16d"
+    },
+    {
+      "path": "ohlcv/bybit/1000CAT_USDT_USDT.json.gz",
+      "sha256": "ff3389c3ffcda529f488d1bd48d133e4445329c44eff5e925a75b8200bdc0356"
+    },
+    {
+      "path": "ohlcv/bybit/1000XEC_USDT_USDT.json.gz",
+      "sha256": "495ab5536ada9b7819137d22030ac350a5bfa9fd079142fdd9d0131df097990f"
+    },
+    {
+      "path": "ohlcv/bybit/AAPL_USDT_USDT.json.gz",
+      "sha256": "fe4b28d206c45d5d09518182f269ff8075ac7e3759832f5b001ca20c808923af"
+    },
+    {
+      "path": "ohlcv/bybit/ACE_USDT_USDT.json.gz",
+      "sha256": "7b1e8b4fffaf79acc204f52e0b2d1dd1a0d00d3d9bb0ad333213e210079f8371"
+    },
+    {
+      "path": "ohlcv/bybit/AGPU_USDT_USDT.json.gz",
+      "sha256": "20d6e2da546a73d10fb14fe27a74c888e54d88fba44984457eb0b1c377cedbfe"
+    },
+    {
+      "path": "ohlcv/bybit/AIGENSYN_USDT_USDT.json.gz",
+      "sha256": "d13a193de9c8b56d3e594c3d4a09dc64f0476a4ed4022d91fc8658123eb42b83"
+    },
+    {
+      "path": "ohlcv/bybit/AKE_USDT_USDT.json.gz",
+      "sha256": "530658bfe624c05ea640cfce63e34dd36053a6c92b85ccedf9139b937d61d600"
+    },
+    {
+      "path": "ohlcv/bybit/ALPINE_USDT_USDT.json.gz",
+      "sha256": "638add341319b502d53213dd32318389438c77c19ace39f2bc758e8b5dc80e22"
+    },
+    {
+      "path": "ohlcv/bybit/ALT_USDT_USDT.json.gz",
+      "sha256": "e97e5f9d44a92ed18714fafc8ea9ed281800e71bf5bc6c98f3d6be2a86b91a6b"
+    },
+    {
+      "path": "ohlcv/bybit/AMAT_USDT_USDT.json.gz",
+      "sha256": "2984756a36bf5032b99ef4df887b1f1cc126911683cb5b5a74ae700c8a55b6db"
+    },
+    {
+      "path": "ohlcv/bybit/ANIME_USDT_USDT.json.gz",
+      "sha256": "465247c9398a5fa2b2d254856fe48f292c1e2c583d91ce6da8f679bf3c69062f"
+    },
+    {
+      "path": "ohlcv/bybit/APE_USDT_USDT.json.gz",
+      "sha256": "3c87d98d3777543657a2c4cbab5fc7adcd52877f5f6ee2cdc624a899a3d5dec1"
+    },
+    {
+      "path": "ohlcv/bybit/API3_USDT_USDT.json.gz",
+      "sha256": "4c77c7bf4b5cef29a64b12305740c62262b4ad8afc9512cb4c79ad1bcde6241d"
+    },
+    {
+      "path": "ohlcv/bybit/ARC_USDT_USDT.json.gz",
+      "sha256": "b6f5f5e666931a677a992e3e90fe4b1d5244461ca3800b3c4f64284950403712"
+    },
+    {
+      "path": "ohlcv/bybit/ARIA_USDT_USDT.json.gz",
+      "sha256": "d01c64b5a715143a487640dc01195138774dab9e3e2c73b9c9c067e240af67c1"
+    },
+    {
+      "path": "ohlcv/bybit/ARK_USDT_USDT.json.gz",
+      "sha256": "678e148ed3a42902151de4dcb60066c73c10cdd9d94ee89e729368943d7ab1ca"
+    },
+    {
+      "path": "ohlcv/bybit/AXIS_USDT_USDT.json.gz",
+      "sha256": "0f7511891528381fbf095fe31e42fc9667ca3826fa4667adb40c6f18fc9e2d68"
+    },
+    {
+      "path": "ohlcv/bybit/AZTEC_USDT_USDT.json.gz",
+      "sha256": "43fe3a0b7d7100b823591f99b7ab71279cfe237fbbfedbec48f834a451e6ac8f"
+    },
+    {
+      "path": "ohlcv/bybit/BABY_USDT_USDT.json.gz",
+      "sha256": "7af83c8b57312a186b13b172686d6bc14ea763b93929e010240a2e5358ae7e66"
+    },
+    {
+      "path": "ohlcv/bybit/BARD_USDT_USDT.json.gz",
+      "sha256": "06af3e31319e7522ccc1a7a66d745d095a873a3b7c6279d6d01d37969d0bcfa7"
+    },
+    {
+      "path": "ohlcv/bybit/BERA_USDT_USDT.json.gz",
+      "sha256": "818272d2def270997cf5f11ca3cf39745b28f9b64daf09e4ed7439129b7c8c60"
+    },
+    {
+      "path": "ohlcv/bybit/BIGTIME_USDT_USDT.json.gz",
+      "sha256": "a122dbc7d351c063bb0be3fc10dffb2fbf83506bcb41329081dbf8496b433990"
+    },
+    {
+      "path": "ohlcv/bybit/BIRB_USDT_USDT.json.gz",
+      "sha256": "cd6d78e38d6df7fe3cfe07e8877478706bbf75133f84c916cb9972d76a604b00"
+    },
+    {
+      "path": "ohlcv/bybit/BLEND_USDT_USDT.json.gz",
+      "sha256": "491d40cc6dcb7396a055a60c34bf3d2ecea706f42e755c9f97d65668b5656a3e"
+    },
+    {
+      "path": "ohlcv/bybit/BLESS_USDT_USDT.json.gz",
+      "sha256": "025c165d84ec8918d07ddaa5c15af7f401075d57975018149449b1e2b5d5323c"
+    },
+    {
+      "path": "ohlcv/bybit/BLUR_USDT_USDT.json.gz",
+      "sha256": "9663e433a82811dc990f790a5d667b501194ec11eeb96300d4a925d2094c9367"
+    },
+    {
+      "path": "ohlcv/bybit/BMNR_USDT_USDT.json.gz",
+      "sha256": "134ea57f5dbdb595014f976d3723d42a0906061a8eaea515aaac283faf70d208"
+    },
+    {
+      "path": "ohlcv/bybit/BMT_USDT_USDT.json.gz",
+      "sha256": "2e5dda4f2530f5ad120f58ea5d6dd174c9d2aa8d69eaa3e420063be4b101a0b8"
+    },
+    {
+      "path": "ohlcv/bybit/BNC_USDT_USDT.json.gz",
+      "sha256": "d0d0f5a00fe75a6523f2904acfa227af977b85e3493a8fb4a695f39950ee72ea"
+    },
+    {
+      "path": "ohlcv/bybit/BOT_USDT_USDT.json.gz",
+      "sha256": "422338d094406d5b238dd369e861765c5d5099e55cd99d0b257944f35eb074d9"
+    },
+    {
+      "path": "ohlcv/bybit/BREV_USDT_USDT.json.gz",
+      "sha256": "26a7aa9a9199d4840631239da11206b0d78ab59891705ef5bdfc570de070c0eb"
+    },
+    {
+      "path": "ohlcv/bybit/BROCCOLI_USDT_USDT.json.gz",
+      "sha256": "f9af25fb90308d35f7e8b5f779c8481e6bb1137fed5d2a85a6a1d96626be7527"
+    },
+    {
+      "path": "ohlcv/bybit/BR_USDT_USDT.json.gz",
+      "sha256": "e2480fa09cb9f11b0223c9a99c4cde763d8dd2181d49935db1977bd71e55467c"
+    },
+    {
+      "path": "ohlcv/bybit/BTW_USDT_USDT.json.gz",
+      "sha256": "704f28b9d002740354bd57ebc14afcfe03d3c4257c25552e0e3f2dc1f78b2074"
+    },
+    {
+      "path": "ohlcv/bybit/BWET_USDT_USDT.json.gz",
+      "sha256": "92286eae6d611440b66134aff0a729ce37d50613bc6601a87ba4047f502338cc"
+    },
+    {
+      "path": "ohlcv/bybit/CAP_USDT_USDT.json.gz",
+      "sha256": "a0114edf3d6aff5ab98ad144aa41c888b145b1be55dffc486c555be9f77bcf48"
+    },
+    {
+      "path": "ohlcv/bybit/CARV_USDT_USDT.json.gz",
+      "sha256": "20ccd1c106d9c23f7c19acc4ed64873d39125a00152d09e886aee238a631f284"
+    },
+    {
+      "path": "ohlcv/bybit/CFG_USDT_USDT.json.gz",
+      "sha256": "adef866b27132952263096fdba31a4376da53b20ad87a69e475d161a1ffa6c32"
+    },
+    {
+      "path": "ohlcv/bybit/CKB_USDT_USDT.json.gz",
+      "sha256": "1b465536f21286e3d3685d6fbb4191b5e80ed90bf36449e0ca1bde6664ac265b"
+    },
+    {
+      "path": "ohlcv/bybit/CONL_USDT_USDT.json.gz",
+      "sha256": "b6b703dcb8c3aafb3fd8ef882bf716139ac3f774c789ec40117a4d944bfbe778"
+    },
+    {
+      "path": "ohlcv/bybit/COST_USDT_USDT.json.gz",
+      "sha256": "ba8641f82ca96246c7f5941e64a07a15242ed3826671bfa7c6cdf36974dc2f33"
+    },
+    {
+      "path": "ohlcv/bybit/COTI_USDT_USDT.json.gz",
+      "sha256": "f5c566029631fdc0f53cbb420b0ac99431b04ddbdcb4f5060b4b4a3879f95b87"
+    },
+    {
+      "path": "ohlcv/bybit/COW_USDT_USDT.json.gz",
+      "sha256": "0f5f27b77847a521bc8a80c94a70949ce3f87959f083c4b662ac0dfaa4687670"
+    },
+    {
+      "path": "ohlcv/bybit/CP_USDT_USDT.json.gz",
+      "sha256": "eec14e80bbaa7bedce7910446bdaa12528d51958f36bb6e3b6e684c2f1f9e957"
+    },
+    {
+      "path": "ohlcv/bybit/CSCO_USDT_USDT.json.gz",
+      "sha256": "bf4a4bc6ca9bc19a8d88f131700bf94a26b6709f4d741ffdda25e025b71307ee"
+    },
+    {
+      "path": "ohlcv/bybit/CSOPSAMSUNG2L_USDT_USDT.json.gz",
+      "sha256": "426375af1830a20a9171f425189a9e6a0726508ceeac95a2f52b9655faec8861"
+    },
+    {
+      "path": "ohlcv/bybit/CSOPSKHYNIX2L_USDT_USDT.json.gz",
+      "sha256": "159fa78849532c299962b1ef935a7294bc72c7b3369eb306a8dfcba5b371e8eb"
+    },
+    {
+      "path": "ohlcv/bybit/CT_USDT_USDT.json.gz",
+      "sha256": "308c1de7d9f53a8047dfdf975d6e9dd602087a4cb6dd2fb04fec1cb2e698b27e"
+    },
+    {
+      "path": "ohlcv/bybit/CVC_USDT_USDT.json.gz",
+      "sha256": "3d8cebf7ca89b364857f05826747249ec1200eb08aec66ba3ced51a6da63e6e4"
+    },
+    {
+      "path": "ohlcv/bybit/CYBER_USDT_USDT.json.gz",
+      "sha256": "30c1e7fa9c31a64c9b0163841c6e3c57ed59f3548c62b86fd44ae331b3a5b346"
+    },
+    {
+      "path": "ohlcv/bybit/DELL_USDT_USDT.json.gz",
+      "sha256": "700081c1f54a74e2e244c5abf8755cbfc62975a5230193f1d137717014ddbd1f"
+    },
+    {
+      "path": "ohlcv/bybit/DOOD_USDT_USDT.json.gz",
+      "sha256": "574254cc55b10f7c1ac8eab336fe2367dcd377aa130f71fa24dae11164b6c26b"
+    },
+    {
+      "path": "ohlcv/bybit/DOS_USDT_USDT.json.gz",
+      "sha256": "7107793e1b41a612a4344bfe8b243670f1c04790889fedb9b660893d60226ae7"
+    },
+    {
+      "path": "ohlcv/bybit/EIDO_USDT_USDT.json.gz",
+      "sha256": "2603c0de1dcbb48e94059dddc8818f776a4bca2df4d936cfc089360addc40d10"
+    },
+    {
+      "path": "ohlcv/bybit/ENJ_USDT_USDT.json.gz",
+      "sha256": "5b3974689246a0a31548dd1f67fb1c40d6da11c004185753369fd60c7258515d"
+    },
+    {
+      "path": "ohlcv/bybit/ENSO_USDT_USDT.json.gz",
+      "sha256": "9474cbd33210c95216ca360c7f9dc2e76627ed817d99fa59d7025a1f03a92bb5"
+    },
+    {
+      "path": "ohlcv/bybit/EQT_USDT_USDT.json.gz",
+      "sha256": "2f61c80f9abf4f6e795bfcd5dcc1095781f5952b96ef1be7e3ea47d5bdce869f"
+    },
+    {
+      "path": "ohlcv/bybit/ERA_USDT_USDT.json.gz",
+      "sha256": "b0f3726c98783dd0b0b739b2886168c56891e27fac584f58879fc3a190ff1501"
+    },
+    {
+      "path": "ohlcv/bybit/ESP_USDT_USDT.json.gz",
+      "sha256": "1440eba5f0b7565c42e47c84efc8ef16718c727a1cf9e3aa88e657e349805bfa"
+    },
+    {
+      "path": "ohlcv/bybit/EUL_USDT_USDT.json.gz",
+      "sha256": "ade3ffc3c5aebdf4d5131dde22c9e2e8cd2fa88017c69c6a51db4f75f9122a74"
+    },
+    {
+      "path": "ohlcv/bybit/EVAA_USDT_USDT.json.gz",
+      "sha256": "f043eed2089566d994a092486008b29556c9203fa3e9d9c9f990e9da90188939"
+    },
+    {
+      "path": "ohlcv/bybit/EWT_USDT_USDT.json.gz",
+      "sha256": "52ca143062e41cb7d742c644cc90d8a71fc562ea32806f9b7e46c59d34d2f1a4"
+    },
+    {
+      "path": "ohlcv/bybit/EWY_USDT_USDT.json.gz",
+      "sha256": "d3b97e8ad17b65e7829d249a60f7f6fc16a260f2a5be37793b86b7abe52a5856"
+    },
+    {
+      "path": "ohlcv/bybit/EWZ_USDT_USDT.json.gz",
+      "sha256": "6c349b2c80a78601ef44704a497aeae045a93f9635f486348a7ba68e1bb172a2"
+    },
+    {
+      "path": "ohlcv/bybit/FIGHT_USDT_USDT.json.gz",
+      "sha256": "836f96845045e7924a8cf8dee09b2376ce8388d2bb3abf34070d049796a3050f"
+    },
+    {
+      "path": "ohlcv/bybit/FLOCK_USDT_USDT.json.gz",
+      "sha256": "c8a66577045bf90752958154969f901f4b2d6dcf6c06e21af052a01b5b9a7f86"
+    },
+    {
+      "path": "ohlcv/bybit/FWDI_USDT_USDT.json.gz",
+      "sha256": "9684e494b680eb3d290f9552aada8d5c20110338c0ac30ccab697b2f09151b72"
+    },
+    {
+      "path": "ohlcv/bybit/F_USDT_USDT.json.gz",
+      "sha256": "e0dbd210c4dde1be3a29f8bbd762708c9901c5165036a8a843e4cc4bfacd7598"
+    },
+    {
+      "path": "ohlcv/bybit/GLW_USDT_USDT.json.gz",
+      "sha256": "8343799bfc2ca3ddd5e91196342ec6595b39c1667846343088424a3177c17f20"
+    },
+    {
+      "path": "ohlcv/bybit/GOOGL_USDT_USDT.json.gz",
+      "sha256": "b518e5cc518ee035f7a11733f78b289fa12d72d70daebd9632d74b35a8209563"
+    },
+    {
+      "path": "ohlcv/bybit/HANMI_USDT_USDT.json.gz",
+      "sha256": "06ce4c4fa4bc861d313447205c3a93e609f066770e2b6e71e62fac2c2f127175"
+    },
+    {
+      "path": "ohlcv/bybit/HEI_USDT_USDT.json.gz",
+      "sha256": "d51d56656a90959cd93edb6c0f06a6ddf61068eec27c26ad7f8081256aee41e2"
+    },
+    {
+      "path": "ohlcv/bybit/HUMA_USDT_USDT.json.gz",
+      "sha256": "9b37cac2a939e088ae2b5354def5a966b833c07a4261d819d956c8e2bcf1a00c"
+    },
+    {
+      "path": "ohlcv/bybit/IBM_USDT_USDT.json.gz",
+      "sha256": "9ac2bbdfb4f2b61731bb93fb01271aee38c1f19f3d15e9a4e4d920ab34f3bfd9"
+    },
+    {
+      "path": "ohlcv/bybit/INFQ_USDT_USDT.json.gz",
+      "sha256": "8b2c66f088689c121b57c6d0859c80cd3e8c1d59a070959da28ea4154143fd04"
+    },
+    {
+      "path": "ohlcv/bybit/INIT_USDT_USDT.json.gz",
+      "sha256": "56284f88b65d5730b3e85d9f02b502492db4816e3a45009644dcb8c109765484"
+    },
+    {
+      "path": "ohlcv/bybit/IN_USDT_USDT.json.gz",
+      "sha256": "70e17c22eb663ee574804d3c7fa86380d44d02b207f13264b4587172cd861b91"
+    },
+    {
+      "path": "ohlcv/bybit/IOST_USDT_USDT.json.gz",
+      "sha256": "3195b3f4ae360fff2be23da41431be789d148dd6c2d6524b6b09c6406706879b"
+    },
+    {
+      "path": "ohlcv/bybit/IOTX_USDT_USDT.json.gz",
+      "sha256": "ea9a993f5e37e3851c4a9e432dc4dd9e563408a4b0765cff3535dca771e0bf6a"
+    },
+    {
+      "path": "ohlcv/bybit/IRYS_USDT_USDT.json.gz",
+      "sha256": "5024286b93f9236ea258b975113733097d1ca6379fea410911605850be1a8b34"
+    },
+    {
+      "path": "ohlcv/bybit/JCT_USDT_USDT.json.gz",
+      "sha256": "467e629c473eb94b2dac8326b52210009036a29dc4053ba90ffe7c90f721cedd"
+    },
+    {
+      "path": "ohlcv/bybit/JPM_USDT_USDT.json.gz",
+      "sha256": "0f95955ae897c7ae9a16804e7c0c21c3001d29a91848476a397a5b78596bdd8e"
+    },
+    {
+      "path": "ohlcv/bybit/KAIA_USDT_USDT.json.gz",
+      "sha256": "93399c37001ebc3c27ce2826fa9a14e2dbb7f5a257d555877a4d0aa63e811263"
+    },
+    {
+      "path": "ohlcv/bybit/KAT_USDT_USDT.json.gz",
+      "sha256": "9c7e342680f84a43535f396df8ffc91f0b7990909468cb50d976a6f9d276bd50"
+    },
+    {
+      "path": "ohlcv/bybit/KAVA_USDT_USDT.json.gz",
+      "sha256": "d454eb1e0147449dfd740a25bde9fb789567982ca50111ed0602fd366c3aae23"
+    },
+    {
+      "path": "ohlcv/bybit/KERNEL_USDT_USDT.json.gz",
+      "sha256": "1f42e8e439551d57d326c323df16e55e191029ad3c0e3dba3be24c71430e5334"
+    },
+    {
+      "path": "ohlcv/bybit/KII_USDT_USDT.json.gz",
+      "sha256": "fcc65e1f195a4cdd9e1a82a5ead4b29137ebc4130cb3f82b170ae3a965b0883d"
+    },
+    {
+      "path": "ohlcv/bybit/KORU_USDT_USDT.json.gz",
+      "sha256": "a9ded6aafae066d7ebb5e4ed25cc93aa4cd10c1235ec99029527990d53e434a4"
+    },
+    {
+      "path": "ohlcv/bybit/KSTR_USDT_USDT.json.gz",
+      "sha256": "f3736c5b137b13b2152dddbef4ef892c0b7ad02adc6cef3c5ae85a473dba9441"
+    },
+    {
+      "path": "ohlcv/bybit/LA_USDT_USDT.json.gz",
+      "sha256": "2bc53951ea4d66696c685104792db358fdff2ad08805d0109b8ad78a54ff8639"
+    },
+    {
+      "path": "ohlcv/bybit/LGELECTRONICS_USDT_USDT.json.gz",
+      "sha256": "4dd0666d45c61c182844be7818885d65d02155e94ece95784547753a65620eec"
+    },
+    {
+      "path": "ohlcv/bybit/LLY_USDT_USDT.json.gz",
+      "sha256": "4385da9c82bc02f8e355b55b0ed1c74479773cb5591709fdce2904ae2e8a7a37"
+    },
+    {
+      "path": "ohlcv/bybit/LSK_USDT_USDT.json.gz",
+      "sha256": "f833cee47b325ae00df53346de4ee8905b5e9710604e309e637d7f22c338cb95"
+    },
+    {
+      "path": "ohlcv/bybit/MAGIC_USDT_USDT.json.gz",
+      "sha256": "5d4a540a0287951b658802eb402e0fc60079bac217401633a0bcb97db1bc10f3"
+    },
+    {
+      "path": "ohlcv/bybit/MAGMA_USDT_USDT.json.gz",
+      "sha256": "5fb40d71dc46d7208952a94973b5ce01efbbb33386368a7806b8f9f8c913de9a"
+    },
+    {
+      "path": "ohlcv/bybit/MANA_USDT_USDT.json.gz",
+      "sha256": "134c8e1adcb900444778471b5dd6320415a0f4a63c4d3790a678fb87623ad338"
+    },
+    {
+      "path": "ohlcv/bybit/MEME_USDT_USDT.json.gz",
+      "sha256": "bfce87f34721f6dbb8dc6ac14dbce60be3f919df4a82ba06a2b3a5e0d9a7d42b"
+    },
+    {
+      "path": "ohlcv/bybit/META_USDT_USDT.json.gz",
+      "sha256": "6c385dc02aa904bc491cae56a26c9db8e4aad4c2b37c1e62b6da380d355d2033"
+    },
+    {
+      "path": "ohlcv/bybit/MET_USDT_USDT.json.gz",
+      "sha256": "3032fcce57f2ae7a74f4fc5d25e30f25be76ce93bec10cefe9f10f3479948ce4"
+    },
+    {
+      "path": "ohlcv/bybit/MEW_USDT_USDT.json.gz",
+      "sha256": "2261d8459c426b182c52f1b818c8764911687a6b3a9e31d6deaf3b02128bf1ea"
+    },
+    {
+      "path": "ohlcv/bybit/ME_USDT_USDT.json.gz",
+      "sha256": "4138cea72fbef9a501a96363a9eeef004b4ebdbbf6085daf1675f81799e06618"
+    },
+    {
+      "path": "ohlcv/bybit/MINA_USDT_USDT.json.gz",
+      "sha256": "77d8d1b271ccc1e25580bf57a11a3152f46fe50e0f68d0e67ec07e3dbe435245"
+    },
+    {
+      "path": "ohlcv/bybit/MMT_USDT_USDT.json.gz",
+      "sha256": "ad8c7e59e6d414227468f193910ce07e3405cc47ef87bfe6162a2ab233175817"
+    },
+    {
+      "path": "ohlcv/bybit/MOODENG_USDT_USDT.json.gz",
+      "sha256": "abbc6caa54f92a22007d33c2626a6729d89b22979d89dbb8a8838c4aeb3ff263"
+    },
+    {
+      "path": "ohlcv/bybit/MOVE_USDT_USDT.json.gz",
+      "sha256": "9b6e81ff4a14a677254e6b16a20ea3d74839ab7a365e239214690c3ce3afe404"
+    },
+    {
+      "path": "ohlcv/bybit/MSFT_USDT_USDT.json.gz",
+      "sha256": "3ecdb0d31368f207ac2a006b33a6dd7ea073d968a45fb9dd575b0cbb89ef75cb"
+    },
+    {
+      "path": "ohlcv/bybit/MSTU_USDT_USDT.json.gz",
+      "sha256": "88e6134b98051e1fb5dc97a87c0a8a3e7c71f1cde08f19d12f2892b430e04b2f"
+    },
+    {
+      "path": "ohlcv/bybit/MUU_USDT_USDT.json.gz",
+      "sha256": "314d97b275d637b2cb888cdbf8ab76b712848a6a2f6c430ed41676e94f37d8b8"
+    },
+    {
+      "path": "ohlcv/bybit/MVLL_USDT_USDT.json.gz",
+      "sha256": "9162b2f0d96c187e3319bf9903f8747cd9307e9e586176a5a944153b6320c087"
+    },
+    {
+      "path": "ohlcv/bybit/NAVER_USDT_USDT.json.gz",
+      "sha256": "b7ced2d93eae83208432bf99dd4cd3c96556ec1f674d055c6488f5c78ac2a5a4"
+    },
+    {
+      "path": "ohlcv/bybit/NIL_USDT_USDT.json.gz",
+      "sha256": "d2dec53d1060ba1d0fdf67317d81a6e66ca64c80e75e025deec736cad72aa80a"
+    },
+    {
+      "path": "ohlcv/bybit/NKE_USDT_USDT.json.gz",
+      "sha256": "d491ba0e18b2c1e60f00491b32669ce78d66d6fb7dd8635c3f4d203579d5deb9"
+    },
+    {
+      "path": "ohlcv/bybit/NMR_USDT_USDT.json.gz",
+      "sha256": "a186a0009d4be8d7276abce7fba7db24af314c5c4c29131e96d2d52000ea33f8"
+    },
+    {
+      "path": "ohlcv/bybit/NVDA_USDT_USDT.json.gz",
+      "sha256": "c7adf28c687fa30890d4371dbefdf3ad5bd53423376ff7c578121e789fbfd821"
+    },
+    {
+      "path": "ohlcv/bybit/OGN_USDT_USDT.json.gz",
+      "sha256": "90e2bb2debac430d324e6719371f7329d47545e0b5f427b30afe5870bd19988f"
+    },
+    {
+      "path": "ohlcv/bybit/ONG_USDT_USDT.json.gz",
+      "sha256": "ce61de8f9ad6652625f9cf95b9c21c3b94c29d7b3f951b8e27f2ca529c46b071"
+    },
+    {
+      "path": "ohlcv/bybit/ON_USDT_USDT.json.gz",
+      "sha256": "1f912fb8ee9e813e12fa80213ccb41e7cd20565873b5b313af67c992443f15ac"
+    },
+    {
+      "path": "ohlcv/bybit/ORCA_USDT_USDT.json.gz",
+      "sha256": "3e303a14118df04604c4807bf4a8e29850763047cc42c5242914ee99cd10fdcb"
+    },
+    {
+      "path": "ohlcv/bybit/ORCL_USDT_USDT.json.gz",
+      "sha256": "923f8a49ae5a4106b4824b5e20af686bbc7cd6ae93d4f0d2260c73ce7100f48e"
+    },
+    {
+      "path": "ohlcv/bybit/ORDER_USDT_USDT.json.gz",
+      "sha256": "396e5702cfbfe0249eaa589030684a698627787376aa7b59fa6e931b3f97de6a"
+    },
+    {
+      "path": "ohlcv/bybit/PARTI_USDT_USDT.json.gz",
+      "sha256": "10d73ebf4e71dc9aa33c3e483e44c0ce6b9c8277272fbc252ac32e702b2a9254"
+    },
+    {
+      "path": "ohlcv/bybit/PHAROS_USDT_USDT.json.gz",
+      "sha256": "1cb399477157853ea630ab38b7678999b38b1a267d41e8529ad34183f8dfef7d"
+    },
+    {
+      "path": "ohlcv/bybit/PIPPIN_USDT_USDT.json.gz",
+      "sha256": "91a269660959bb4a49e6cbdd8bf0d302f82e90859252e26bef1208115e038643"
+    },
+    {
+      "path": "ohlcv/bybit/PORTAL_USDT_USDT.json.gz",
+      "sha256": "5df4d25500f4a6e469811be743ac6e439911b616f2b8b2529944f9e82b545323"
+    },
+    {
+      "path": "ohlcv/bybit/POWER_USDT_USDT.json.gz",
+      "sha256": "63a2400e5e06cee5aae88650337e81e39ccb1185b5b7729dbcaaed9f9f54e05e"
+    },
+    {
+      "path": "ohlcv/bybit/POWR_USDT_USDT.json.gz",
+      "sha256": "c306e981c5f44f0a0583b4ac5c82edd77754bf3c8bac829bc5c0fa56fc8107f5"
+    },
+    {
+      "path": "ohlcv/bybit/PROVE_USDT_USDT.json.gz",
+      "sha256": "b3bdcf75a54a8816e2253849daac6c13eedf7c94449bb045f0f18f2266790c99"
+    },
+    {
+      "path": "ohlcv/bybit/PUNDIX_USDT_USDT.json.gz",
+      "sha256": "0cbbdad595576c8c72f960457830896651ad53397a933266565ceda16ba6564c"
+    },
+    {
+      "path": "ohlcv/bybit/QCOM_USDT_USDT.json.gz",
+      "sha256": "362da0c0aa4ac8d6f017802e62b77b87a1347f61529d3c78258ccbc0069716d7"
+    },
+    {
+      "path": "ohlcv/bybit/QQQ_USDT_USDT.json.gz",
+      "sha256": "93e489b03734bbed538db38262f59273637a71f142603a6f78ec8c055d2da091"
+    },
+    {
+      "path": "ohlcv/bybit/QTUM_USDT_USDT.json.gz",
+      "sha256": "1a900fea61befb61887680922b80d15ecfae3c887c891190128b0aba162132b4"
+    },
+    {
+      "path": "ohlcv/bybit/Q_USDT_USDT.json.gz",
+      "sha256": "460f6e7087187df93b9b19e594336ccf64734c3d847164a08e9c10b653418111"
+    },
+    {
+      "path": "ohlcv/bybit/RARE_USDT_USDT.json.gz",
+      "sha256": "fa363fcd85faf6e7ce5452c4ae217bdba284ae1e87af285af7296cdcc2200c92"
+    },
+    {
+      "path": "ohlcv/bybit/RAVE_USDT_USDT.json.gz",
+      "sha256": "1854e88889f68b1d21f6a634a8dbf448031e9c5360cbd5e0ad48344e1e5bc721"
+    },
+    {
+      "path": "ohlcv/bybit/REZ_USDT_USDT.json.gz",
+      "sha256": "6ea85a8e7ec582bc3e4b263b6c6d348d0f2fc7bcc0046610e3be3f2d404d6e43"
+    },
+    {
+      "path": "ohlcv/bybit/RIVER_USDT_USDT.json.gz",
+      "sha256": "02f8456fb028e110b35c9966721fa023179e7bc1dac8fe327d09dacd56e4899a"
+    },
+    {
+      "path": "ohlcv/bybit/RLC_USDT_USDT.json.gz",
+      "sha256": "039c22848534881d4a7e9335e42058f4cff1af2f5c21f0e009839e8edcfbbeed"
+    },
+    {
+      "path": "ohlcv/bybit/RSR_USDT_USDT.json.gz",
+      "sha256": "66a1c3a4d363a934c4e1233b5d657706360c153f268a1bf6fc05142daf4cd43d"
+    },
+    {
+      "path": "ohlcv/bybit/SAGA_USDT_USDT.json.gz",
+      "sha256": "a8b917c40721f9ce14e1281ac31e637b8f847511b9e806916bd07bdfdf1eabb2"
+    },
+    {
+      "path": "ohlcv/bybit/SAHARA_USDT_USDT.json.gz",
+      "sha256": "e8ef0592ed90c5eb0925bf840c940a86edf395b0f727ea7ba05e0b7262025ab8"
+    },
+    {
+      "path": "ohlcv/bybit/SAMSUNGEM_USDT_USDT.json.gz",
+      "sha256": "6cbf8da9584da8250de9fda5536c12754fbf55ccdabc35e11e32c5ca759b9dd8"
+    },
+    {
+      "path": "ohlcv/bybit/SAMSUNG_USDT_USDT.json.gz",
+      "sha256": "0107133b736248e614e5dcceeac3bfe544b9e1d1bdaa5ad74c53f8711e260ff8"
+    },
+    {
+      "path": "ohlcv/bybit/SAND_USDT_USDT.json.gz",
+      "sha256": "7f5381aef748ab3ab5de8f3fa29ce61a9e1e8162acaf68dea47daf1467c22c6b"
+    },
+    {
+      "path": "ohlcv/bybit/SAPIEN_USDT_USDT.json.gz",
+      "sha256": "4c7c5413e895c265342a048233c0cb84ab44e5b7197fea6f158e23af93cea5e3"
+    },
+    {
+      "path": "ohlcv/bybit/SECZ_USDT_USDT.json.gz",
+      "sha256": "60ffa408c61b311ba03dbdd7932c8c6a60813f27fe78bea7f29090859c39935e"
+    },
+    {
+      "path": "ohlcv/bybit/SHAZ_USDT_USDT.json.gz",
+      "sha256": "ac158ba70c956cfe7800b6657faac1a35289309fd060bd7e54871b4e7f71ecd0"
+    },
+    {
+      "path": "ohlcv/bybit/SIREN_USDT_USDT.json.gz",
+      "sha256": "414340c2f76d90cfdaad63acfd60eb2a538eaca1a205789d08e2623898517380"
+    },
+    {
+      "path": "ohlcv/bybit/SKDD_USDT_USDT.json.gz",
+      "sha256": "4b4e785945e67e747a8de6d4ced2f220266e7c015c8f13a76830155ad0aafd99"
+    },
+    {
+      "path": "ohlcv/bybit/SKHYNIX_USDT_USDT.json.gz",
+      "sha256": "1768ce08cae6c19149cd19444748f7335402e0ac31e6e4f8c5283156b1b21f4c"
+    },
+    {
+      "path": "ohlcv/bybit/SKHY_USDT_USDT.json.gz",
+      "sha256": "e0ee594e44346f8c72cf13ec78beb0e646ccfa131fb258e1d72d5ec971277c85"
+    },
+    {
+      "path": "ohlcv/bybit/SKL_USDT_USDT.json.gz",
+      "sha256": "1f45360f20ed53c91be1d5a5349b8bafb2f87934fddb9f0a4c627d84470f1912"
+    },
+    {
+      "path": "ohlcv/bybit/SKR_USDT_USDT.json.gz",
+      "sha256": "44744d317c35ba363e7c0be89e6f60a560445e624897d832ca6a79543ce93573"
+    },
+    {
+      "path": "ohlcv/bybit/SLX_USDT_USDT.json.gz",
+      "sha256": "6ea3d87a60cc56e159fa5c9a189dffbbd66c33db859e043b74da8db3ab9eb2ac"
+    },
+    {
+      "path": "ohlcv/bybit/SNDQ_USDT_USDT.json.gz",
+      "sha256": "77d7f6aaf6b2530834009d66f6e4041179d7a861acd1bca315acff5fba7b0f00"
+    },
+    {
+      "path": "ohlcv/bybit/SNXX_USDT_USDT.json.gz",
+      "sha256": "3b2dafb488ab137d709149cf37aca0b1fc243e6396eead60f7f14639bdfd39e0"
+    },
+    {
+      "path": "ohlcv/bybit/SOON_USDT_USDT.json.gz",
+      "sha256": "1b24a1be04c3dfcdbdbcbcd4a03192ee3b6ef590368c976eaeb4ae67aff1e15c"
+    },
+    {
+      "path": "ohlcv/bybit/SOPH_USDT_USDT.json.gz",
+      "sha256": "6cc8e2c948f8647fab14316c3d5d21dec6112ecf09a9c4dc83bf6afb4b8b4f2f"
+    },
+    {
+      "path": "ohlcv/bybit/SOXS_USDT_USDT.json.gz",
+      "sha256": "1d1b3e524222dec126de272afe9f0b3d9ececa18774895869dcc9f37f84c0b7e"
+    },
+    {
+      "path": "ohlcv/bybit/STABLE_USDT_USDT.json.gz",
+      "sha256": "10a596aaddb7c8c8be8ee27955f3a64150098b1a56eca54c96ee330af03506d4"
+    },
+    {
+      "path": "ohlcv/bybit/STEEM_USDT_USDT.json.gz",
+      "sha256": "346bb43c9ace16ff91496f291e00a989700b9bbcf332be7225cfbb4910096433"
+    },
+    {
+      "path": "ohlcv/bybit/STXX_USDT_USDT.json.gz",
+      "sha256": "ace0d0bc00373bb745d1b6f9f950785f3da36f5ce8cd37bd5e352d5084e34cbf"
+    },
+    {
+      "path": "ohlcv/bybit/SUN_USDT_USDT.json.gz",
+      "sha256": "31e2b4dbd244a258c950fd020143727b082441fdcda71282b14a715cd88cc338"
+    },
+    {
+      "path": "ohlcv/bybit/SXT_USDT_USDT.json.gz",
+      "sha256": "5f6657c2a98343b5b61ed9bb11bf3220cb3cb8567fb020c2eb37c80e16a5374d"
+    },
+    {
+      "path": "ohlcv/bybit/THE_USDT_USDT.json.gz",
+      "sha256": "95d6086b443fb155512653bb5ec4dcc7570447b4888de58fda5095dcd9e46218"
+    },
+    {
+      "path": "ohlcv/bybit/TLM_USDT_USDT.json.gz",
+      "sha256": "f906b50b70b936753d6f7e1c58a8010c7265d8cc9b6dbeccb0a0f78a71ca7392"
+    },
+    {
+      "path": "ohlcv/bybit/TREE_USDT_USDT.json.gz",
+      "sha256": "80fe40fee8352db18366e6d98b2d365bd208cf29166f9aa0150ff7d02b47effe"
+    },
+    {
+      "path": "ohlcv/bybit/TRX_USDT_USDT.json.gz",
+      "sha256": "3a0c3c12920293a66a251482c54bf322e34afd07b56165a23c73c8e2034b7c7b"
+    },
+    {
+      "path": "ohlcv/bybit/TSM_USDT_USDT.json.gz",
+      "sha256": "b611c8f08904088ddb5fa310175f056f04457def212ccfa45938ff109cd5ae10"
+    },
+    {
+      "path": "ohlcv/bybit/T_USDT_USDT.json.gz",
+      "sha256": "126b637880a083965753a72544233063b9a54d1c00bf266a4871d4348aa3c405"
+    },
+    {
+      "path": "ohlcv/bybit/UMA_USDT_USDT.json.gz",
+      "sha256": "4c2b724f9d50e35aaaef67cadb9fd142ba2c7a855d98229802f6209cc6e3096a"
+    },
+    {
+      "path": "ohlcv/bybit/UNITREE_USDT_USDT.json.gz",
+      "sha256": "bfe5244045b2ea51111e1540c4b7d95968c25389a328478bb640b4e17d0b9c09"
+    },
+    {
+      "path": "ohlcv/bybit/UVXY_USDT_USDT.json.gz",
+      "sha256": "3e24c9fd85023ff7ce58806eba570609206599c8588ef8f2dbdc8c1299f85d01"
+    },
+    {
+      "path": "ohlcv/bybit/VANA_USDT_USDT.json.gz",
+      "sha256": "e033f966da5fe336f7c0adf4d3d705864c631488a6239b669eed88241b9e6819"
+    },
+    {
+      "path": "ohlcv/bybit/VVV_USDT_USDT.json.gz",
+      "sha256": "b202bf3a1290ad7dac1763267e1c3660d376a95079c731f92f6b9356fd208085"
+    },
+    {
+      "path": "ohlcv/bybit/WAL_USDT_USDT.json.gz",
+      "sha256": "2371b2098f31d7e3662eee7ab08243683775f66fd44d5947519f4a4459fbe06d"
+    },
+    {
+      "path": "ohlcv/bybit/WAXP_USDT_USDT.json.gz",
+      "sha256": "f653dae511050bd9b15ec99434247aae8fffdfa7ac22e0ddbfb560c24fcc0fd1"
+    },
+    {
+      "path": "ohlcv/bybit/WCT_USDT_USDT.json.gz",
+      "sha256": "7ffd20deb7dfbff0057de0a7e390e35df873bead4b117c0ad70843fed9ede221"
+    },
+    {
+      "path": "ohlcv/bybit/WET_USDT_USDT.json.gz",
+      "sha256": "df992090f97cc1c98d637b4c4165880aa7384a153ee907f11b4efeef17f1a930"
+    },
+    {
+      "path": "ohlcv/bybit/WLFI_USDT_USDT.json.gz",
+      "sha256": "20a88e33a213536eedc38cb2f45a00b405a99215e73158c7059d50c7a673901d"
+    },
+    {
+      "path": "ohlcv/bybit/XAN_USDT_USDT.json.gz",
+      "sha256": "8d8b3c1685674b03a865f8cd6804a5f1d70253db8026bc8454e0e37df26277fd"
+    },
+    {
+      "path": "ohlcv/bybit/XCN_USDT_USDT.json.gz",
+      "sha256": "bf78914a37311d19b20231f5c0a1d6e0a6dfb2e355cbb8f9d7e57ae5d2e9bb26"
+    },
+    {
+      "path": "ohlcv/bybit/XMR_USDT_USDT.json.gz",
+      "sha256": "1243778db859d61efcb9b9a54a59e2d6a6dfed68664eb28dca81c49b429f8448"
+    },
+    {
+      "path": "ohlcv/bybit/XOM_USDT_USDT.json.gz",
+      "sha256": "5881ca2232ded2c486704a572b0a7279c58e1426849f9b99bb49d4315ffac174"
+    },
+    {
+      "path": "ohlcv/bybit/YB_USDT_USDT.json.gz",
+      "sha256": "e25065b61e804f8f790d33347070921dd94918a9c21a579b9a4b94abea695abf"
+    },
+    {
+      "path": "ohlcv/bybit/ZETA_USDT_USDT.json.gz",
+      "sha256": "a069e39ae0058ac95006163722d432f296dac43b97af18ef02fc564a954bef2e"
+    },
+    {
+      "path": "ohlcv/bybit/ZHIPU_USDT_USDT.json.gz",
+      "sha256": "5170d2af3fb5f29ea47699cb072a520de326bdfb89ee855c47a55048d6352f4a"
+    },
+    {
+      "path": "ohlcv/bybit/ZHONGJI_USDT_USDT.json.gz",
+      "sha256": "7a167d20df28a43ea28132ff6bc77dae0833e5b98b1b9e3ba76c92e4b23c7bf2"
+    },
+    {
+      "path": "ohlcv/bybit/ZIL_USDT_USDT.json.gz",
+      "sha256": "f340db2be33dfb6898db2c4a46ee839b80484973042ccd8aaefc33cb3f016380"
+    },
+    {
+      "path": "ohlcv/bybit/ZKC_USDT_USDT.json.gz",
+      "sha256": "7194612db4ae20fc89eb61627e010aa115869670c24381ed4b9d1f772fbaf1a4"
+    },
+    {
+      "path": "ohlcv/bybit/ZKP_USDT_USDT.json.gz",
+      "sha256": "dc5c12f72555a5929e68a591679ffeb62101b28f72e83b5de25fa12a9e3d1766"
+    },
+    {
+      "path": "ohlcv/gate/AAPL_USDT_USDT.json.gz",
+      "sha256": "67b3f04302cd299ac5e034b6947afe472e5047c6c8028cdb105a71739048ffd8"
+    },
+    {
+      "path": "ohlcv/gate/AAPU_USDT_USDT.json.gz",
+      "sha256": "9c21c1fd6d87b93c122fff3c72e5cc55b000c6d6476bf9a2750ac37b7d561d47"
+    },
+    {
+      "path": "ohlcv/gate/ACN_USDT_USDT.json.gz",
+      "sha256": "7f4411fd6dbc41324dad7f1336e4caf3913f8c66d504bac1f55a3b24acd8f8d4"
+    },
+    {
+      "path": "ohlcv/gate/AGPU_USDT_USDT.json.gz",
+      "sha256": "f2a3e80a07aec8bb39dd0cfc2d68cb7f76d2bc45a713c6666dcdd5379db3e0dc"
+    },
+    {
+      "path": "ohlcv/gate/AIGENSYN_USDT_USDT.json.gz",
+      "sha256": "981c157a0bca43e2966cac4fb78d2ae938690b51e33e5040bc24eab1a00bf34d"
+    },
+    {
+      "path": "ohlcv/gate/AIN_USDT_USDT.json.gz",
+      "sha256": "03167d68c0e68a88ff00e579f0b932d3b35e44be9646211c43493f2793403215"
+    },
+    {
+      "path": "ohlcv/gate/AKE_USDT_USDT.json.gz",
+      "sha256": "fbfdf14b8f0f9cdffcafde682b83cda5923a43cf94f34579cac9cac706c7b7ad"
+    },
+    {
+      "path": "ohlcv/gate/ALPINE_USDT_USDT.json.gz",
+      "sha256": "a62f2c4dc332bafd215976c0ea1538f12acc63253143bbb6c10710ba8e9d5064"
+    },
+    {
+      "path": "ohlcv/gate/ALT_USDT_USDT.json.gz",
+      "sha256": "0bac4f440748972ddb8fcd64d966078946e4dc1a0eb32b9dbd24edb6c07bff16"
+    },
+    {
+      "path": "ohlcv/gate/AMAT_USDT_USDT.json.gz",
+      "sha256": "8cdcb893848dafea41a7ca5d101ca6de097372c9556efe34d4259c452d80591a"
+    },
+    {
+      "path": "ohlcv/gate/ANIME_USDT_USDT.json.gz",
+      "sha256": "b8de88c7bc294496dcf95001f5a98779c4824cd76cf3f463bdb7e3102adc24df"
+    },
+    {
+      "path": "ohlcv/gate/APE_USDT_USDT.json.gz",
+      "sha256": "22c08ad4cbad2987d5b3a89c63da015faf0c1a101c29c44ce38f674a6b8346c2"
+    },
+    {
+      "path": "ohlcv/gate/API3_USDT_USDT.json.gz",
+      "sha256": "0bdb74aa1d1629ba6027337441aabbda4066259d274825ae7c70424de37155ca"
+    },
+    {
+      "path": "ohlcv/gate/ARC_USDT_USDT.json.gz",
+      "sha256": "2862204c7498915c9587d6ffcabbc9f790df814fbae292853bcf160b1a613656"
+    },
+    {
+      "path": "ohlcv/gate/ARIA_USDT_USDT.json.gz",
+      "sha256": "b4f319128510c61adaa451bf93bfcd3021c0c34f09beb3beb2f633d9081bb115"
+    },
+    {
+      "path": "ohlcv/gate/ARK_USDT_USDT.json.gz",
+      "sha256": "9c97f2932b4a2f48e9fd8f4299de85ba549689cf43a351b6a44db7476ef4d055"
+    },
+    {
+      "path": "ohlcv/gate/ASML_USDT_USDT.json.gz",
+      "sha256": "eea6d9c2071d0df3398d956087444fdacff83fc68bd4a77c91ce059fdb4592bd"
+    },
+    {
+      "path": "ohlcv/gate/AVGO_USDT_USDT.json.gz",
+      "sha256": "4baf993415ee098cca7a1c9072c4f96fbd7643d131231f461432373acd12f43a"
+    },
+    {
+      "path": "ohlcv/gate/AZTEC_USDT_USDT.json.gz",
+      "sha256": "6b0cb3b507171571f852c6013ce92c13c1a95b5f2931436ad1452da992316bcb"
+    },
+    {
+      "path": "ohlcv/gate/BARD_USDT_USDT.json.gz",
+      "sha256": "4eaece102997f886f2c8937948d27327b3870a45c5056250aaee712d0d3ad5d2"
+    },
+    {
+      "path": "ohlcv/gate/BERA_USDT_USDT.json.gz",
+      "sha256": "b5a232547c1e91177b94d09efbfa6926b775f25110ac48d151435e27e06d3789"
+    },
+    {
+      "path": "ohlcv/gate/BIGTIME_USDT_USDT.json.gz",
+      "sha256": "d0199c3adef49b53f36d5131fb70dc71a6ec90593f6c80cfe0d11cd1ae978f43"
+    },
+    {
+      "path": "ohlcv/gate/BIRB_USDT_USDT.json.gz",
+      "sha256": "6faf0e68ac1d42051aa0e95522a2608f43ffc0d97c29a3dc754238ed5bf796cf"
+    },
+    {
+      "path": "ohlcv/gate/BLEND_USDT_USDT.json.gz",
+      "sha256": "1368e6ef05dae53ec0c618981620125fb5829cff8e9312d6146ed4331cf53c4c"
+    },
+    {
+      "path": "ohlcv/gate/BLUR_USDT_USDT.json.gz",
+      "sha256": "506cf2090750e08558ff88c7a76244b4877339f61a3e3bafc0ea19bc87167e19"
+    },
+    {
+      "path": "ohlcv/gate/BMNR_USDT_USDT.json.gz",
+      "sha256": "21ae8fa936850866dd888daec25b05e264fd2c9c16a4c80b242ee52b54ffbb9e"
+    },
+    {
+      "path": "ohlcv/gate/BMT_USDT_USDT.json.gz",
+      "sha256": "6100537e4612c675f45fab6e1a3f92136a3f579af5a6a37d2e47f6b2f4814cca"
+    },
+    {
+      "path": "ohlcv/gate/BOT_USDT_USDT.json.gz",
+      "sha256": "eb4b3030b456d2b7e89baa4176023fdfc5d8a82e2cb21d9ec9a970718eb1cb2b"
+    },
+    {
+      "path": "ohlcv/gate/BREV_USDT_USDT.json.gz",
+      "sha256": "75a40b5a919b635538c78037bd0f7c35ccc8ed9089585d036a1f8a6cc5b2b4ad"
+    },
+    {
+      "path": "ohlcv/gate/BROCCOLI_USDT_USDT.json.gz",
+      "sha256": "f8830853520514554f0735214242f87c875b6fa4bfa7c74cb6171a38d6bb1697"
+    },
+    {
+      "path": "ohlcv/gate/BR_USDT_USDT.json.gz",
+      "sha256": "7963684d879106165db03220d4af75c717e0a067b73c592577b653e3aa4b4d13"
+    },
+    {
+      "path": "ohlcv/gate/BTW_USDT_USDT.json.gz",
+      "sha256": "cfdd4bd3f72f15f83be875494801cab1d8524e572957fa1b40c6935f1b5d2128"
+    },
+    {
+      "path": "ohlcv/gate/BULLA_USDT_USDT.json.gz",
+      "sha256": "e21dec32618416f64928b8f76d4b2abcf64e3fa7c79387ef64022a17889b566e"
+    },
+    {
+      "path": "ohlcv/gate/BWET_USDT_USDT.json.gz",
+      "sha256": "0f397f1c4d40126922f501100043aa68e979267e0908f04cd3ebe152a733394a"
+    },
+    {
+      "path": "ohlcv/gate/BX_USDT_USDT.json.gz",
+      "sha256": "60e7eacb41d4f4b8a84755ff17b02a0b841ab441dc6e9d26e95b8458662fe3b5"
+    },
+    {
+      "path": "ohlcv/gate/CAP_USDT_USDT.json.gz",
+      "sha256": "3e12a185066071ca6b342fe5f7bb63a04282064f73bac1f081d3e09412bcabf4"
+    },
+    {
+      "path": "ohlcv/gate/CARV_USDT_USDT.json.gz",
+      "sha256": "1de14f8c6cd0e9c2dc28fc41a25bdf70cf40cacca068d5b4699be2b1310a3ac4"
+    },
+    {
+      "path": "ohlcv/gate/CCJ_USDT_USDT.json.gz",
+      "sha256": "f06a4450846b3d32b119e4f3b7829bcacda37e8cacae9fd380416e9cab1a54b5"
+    },
+    {
+      "path": "ohlcv/gate/CELR_USDT_USDT.json.gz",
+      "sha256": "d678176c7ea25084ce1986512707183615ada2898165d9aeceb237d83a4d5adb"
+    },
+    {
+      "path": "ohlcv/gate/CFG_USDT_USDT.json.gz",
+      "sha256": "4409e34ca2bcd43e87a922551b60fb5038ee951cc9f52d89eabda6646c7b6702"
+    },
+    {
+      "path": "ohlcv/gate/CKB_USDT_USDT.json.gz",
+      "sha256": "69639b052909c311a743faa6857619abc4887f740b55253f9b0a1f31851d94d7"
+    },
+    {
+      "path": "ohlcv/gate/CLS_USDT_USDT.json.gz",
+      "sha256": "9fc173c19558e02fe8f3ea9ae88b5db3c68b64c9cf1f37cf29f37bcb994d170f"
+    },
+    {
+      "path": "ohlcv/gate/COST_USDT_USDT.json.gz",
+      "sha256": "1b77745febf0167ef4a38761723f0f7064990c3f023ef931fb4bd1ae2b828691"
+    },
+    {
+      "path": "ohlcv/gate/COTI_USDT_USDT.json.gz",
+      "sha256": "c23b5ca0c8da72013e72d5518d1c8c278242b3c61fae6ad08a9ceb60e963c8cd"
+    },
+    {
+      "path": "ohlcv/gate/COW_USDT_USDT.json.gz",
+      "sha256": "53eb22160c8b8847ae9826ef0b89ae0037dee88fa030bf0a77abe1e881fa752c"
+    },
+    {
+      "path": "ohlcv/gate/CP_USDT_USDT.json.gz",
+      "sha256": "462618506cba4c089b1c1f42606b63c2a5e29b2be9d4ab20be0933e1a46da728"
+    },
+    {
+      "path": "ohlcv/gate/CSOPSAMSUNG2L_USDT_USDT.json.gz",
+      "sha256": "8bb763872165c5410310261faee1568a628ae54a7d9753f2ce40a2d1c527005a"
+    },
+    {
+      "path": "ohlcv/gate/CSOPSKHYNIX2L_USDT_USDT.json.gz",
+      "sha256": "c5e131698686b0a3a38242823d3682fc13cca1984ad03c4551516745af2d06e0"
+    },
+    {
+      "path": "ohlcv/gate/CTK_USDT_USDT.json.gz",
+      "sha256": "b30f156b0dcb75ffaf3361d1e9d1013791e780539edec7a4a7c2504ccab42aa2"
+    },
+    {
+      "path": "ohlcv/gate/CT_USDT_USDT.json.gz",
+      "sha256": "7c9db04b7a9190f5e737837b8a0630cac51b4446aad98a4ee843b0774bae8153"
+    },
+    {
+      "path": "ohlcv/gate/CVC_USDT_USDT.json.gz",
+      "sha256": "0c5b96a2472a4f599be1474453c1bf1270c4f13c5bdb96ac1fc6b4e462176a7b"
+    },
+    {
+      "path": "ohlcv/gate/CXMT_USDT_USDT.json.gz",
+      "sha256": "e65ef5c2aaf63771dc4c0424d80e8db15f9a281202beeabc4732bc8272313916"
+    },
+    {
+      "path": "ohlcv/gate/CYBER_USDT_USDT.json.gz",
+      "sha256": "8dc2308c4cf8c654e7016f0569c0626a0dbbe7243056ce377700dc82c7355436"
+    },
+    {
+      "path": "ohlcv/gate/DELL_USDT_USDT.json.gz",
+      "sha256": "cf8d396b4ef9cabc5aacb8d3290cdad9b4b0d25a3692a249df63293a1e48e68d"
+    },
+    {
+      "path": "ohlcv/gate/DOOD_USDT_USDT.json.gz",
+      "sha256": "da8b5b28929cd2194b9182dd7bbcaf4862536946f29eb4c8e2f44fabf1566923"
+    },
+    {
+      "path": "ohlcv/gate/DOS_USDT_USDT.json.gz",
+      "sha256": "efe3e0ce66b65e4041b4ebdbba5dad453ae100277a4ab7a5928339d79b728f9f"
+    },
+    {
+      "path": "ohlcv/gate/EGLD_USDT_USDT.json.gz",
+      "sha256": "7020f086a336857b6a8665dad8b0ae01f08314906f4fff8b0f75c04fe8c301f7"
+    },
+    {
+      "path": "ohlcv/gate/ENJ_USDT_USDT.json.gz",
+      "sha256": "2ac4cb1ba0c4922753907aed0d9eefcd63328e7c48cfe6859731a5122551469a"
+    },
+    {
+      "path": "ohlcv/gate/ENSO_USDT_USDT.json.gz",
+      "sha256": "8a19ae0797bf05ad45cf70ddfd4a8e054cccd4d481f44090df2f042ce4f0fbab"
+    },
+    {
+      "path": "ohlcv/gate/ERA_USDT_USDT.json.gz",
+      "sha256": "af599d26a5414ab273097da7cd87297ee4ea52942a2de0b66bf574b3fa07fe02"
+    },
+    {
+      "path": "ohlcv/gate/ESP_USDT_USDT.json.gz",
+      "sha256": "2cb7d45922fc383a1c7b664e95ab2cbf1de70e6ab46736f308ec6e1c650b4dab"
+    },
+    {
+      "path": "ohlcv/gate/EUL_USDT_USDT.json.gz",
+      "sha256": "649e3076182ed19a199d082eb1ef978e3b6e5caf9f2190fbe0c15ed3b697852c"
+    },
+    {
+      "path": "ohlcv/gate/EVAA_USDT_USDT.json.gz",
+      "sha256": "38a362bc27922124190157c12869b7b3a3e2ec6257da27d34ae68ccf99be7f17"
+    },
+    {
+      "path": "ohlcv/gate/EWT_USDT_USDT.json.gz",
+      "sha256": "37a81b7b77366c1afd4b7b64b7107fdd77d4aa6555966f7f588f4603550cbf11"
+    },
+    {
+      "path": "ohlcv/gate/EWY_USDT_USDT.json.gz",
+      "sha256": "e892feccfe8f2454e403f155b975f6651e2e53136ab494745f60b755e213ea97"
+    },
+    {
+      "path": "ohlcv/gate/EWZ_USDT_USDT.json.gz",
+      "sha256": "67b94d1269d1c466220f587b10a02cf91cb3d11c9fea82ad74a390cf571a9e90"
+    },
+    {
+      "path": "ohlcv/gate/FET_USDT_USDT.json.gz",
+      "sha256": "27e781ce941c9cb983ec4564f65c3204a1753acb7efd2f640a03d45a386d6e67"
+    },
+    {
+      "path": "ohlcv/gate/FLOCK_USDT_USDT.json.gz",
+      "sha256": "f27224d0e745a5169a09e691a5bb07abca31bb15a80a08a1c48c4a1192873ac1"
+    },
+    {
+      "path": "ohlcv/gate/FRHC_USDT_USDT.json.gz",
+      "sha256": "4345ea87b2cb497a7b2323bdc170b40cca0753d60427eadd5100e71d431e6e3e"
+    },
+    {
+      "path": "ohlcv/gate/FTNT_USDT_USDT.json.gz",
+      "sha256": "9d69e0e2cbb18e8fc9770457aa9394b4e128b550c82ea57af964bcd727634c64"
+    },
+    {
+      "path": "ohlcv/gate/F_USDT_USDT.json.gz",
+      "sha256": "070570b4467c98303d1f089a01cfc8946ecfcd16dbc1b5456911df67ef8e438a"
+    },
+    {
+      "path": "ohlcv/gate/GEV_USDT_USDT.json.gz",
+      "sha256": "e96b0765a0aefa43a28213e76d615f3d6b97e26b1aa28a1ebf4928f5866dbab3"
+    },
+    {
+      "path": "ohlcv/gate/GIGADEV_USDT_USDT.json.gz",
+      "sha256": "8f92ae34e35f2b5fe093d57e1be26e2a8157bb2cfe74b5df9b9b45a66f6badd2"
+    },
+    {
+      "path": "ohlcv/gate/GLW_USDT_USDT.json.gz",
+      "sha256": "6c4318c9b081b5c8443dea9feb35832d7a776ca12e4bf56ee4d1c548882ef4a0"
+    },
+    {
+      "path": "ohlcv/gate/GOOGL_USDT_USDT.json.gz",
+      "sha256": "d319d5f2202768bb2d9cd34749b85870fb882cdf690a171de7a9cad6d1f04be7"
+    },
+    {
+      "path": "ohlcv/gate/G_USDT_USDT.json.gz",
+      "sha256": "f5a44c355830c3a019622b7e288418d319f537e5ee4cb39c2376d074e37b070f"
+    },
+    {
+      "path": "ohlcv/gate/H100_USDT_USDT.json.gz",
+      "sha256": "d9d6f8b227eec31d8f9f3e8ff1bc2a790eca5abacd3c527c115ca4a106a4816c"
+    },
+    {
+      "path": "ohlcv/gate/HANMI_USDT_USDT.json.gz",
+      "sha256": "a4accd288c9657e913fc344f681b6a84fb5cba3a1adef66af5f3a9cafc064af4"
+    },
+    {
+      "path": "ohlcv/gate/HEI_USDT_USDT.json.gz",
+      "sha256": "389913dee6daa8301d55f9107dde19dddbcc4d8fb8b165f72fc3eb1b377817da"
+    },
+    {
+      "path": "ohlcv/gate/HUMA_USDT_USDT.json.gz",
+      "sha256": "278213a3b890c36191a5434aa7b4a8ef1feeecd9d819baf48706042dc49bd99d"
+    },
+    {
+      "path": "ohlcv/gate/IBM_USDT_USDT.json.gz",
+      "sha256": "0583e3909dcc3331fba324d5a82022d8d45af633d5da0f12c750ca573cfc8ca5"
+    },
+    {
+      "path": "ohlcv/gate/INIT_USDT_USDT.json.gz",
+      "sha256": "a235cde3218a21ca507a1528c61bc8d7497fc1b7c6f0b79361e7446ac9ec0430"
+    },
+    {
+      "path": "ohlcv/gate/INTW_USDT_USDT.json.gz",
+      "sha256": "e8a664c6675519bd7e04d1f98b9056fdbccaeb2e2f531ca4783a37a09aad067b"
+    },
+    {
+      "path": "ohlcv/gate/IN_USDT_USDT.json.gz",
+      "sha256": "43d3bc4670256715478017cd4936bfbb9bcead35d8715c5b161de13d973d30f1"
+    },
+    {
+      "path": "ohlcv/gate/IOST_USDT_USDT.json.gz",
+      "sha256": "35c5c826c065e6d5d60816df6edab9e0c55a6a6e8290eac0561e13c1708d00ef"
+    },
+    {
+      "path": "ohlcv/gate/IOTX_USDT_USDT.json.gz",
+      "sha256": "238eb709ddc6120a9b375b758dad702563f1c27f65885529748df82381840704"
+    },
+    {
+      "path": "ohlcv/gate/IRYS_USDT_USDT.json.gz",
+      "sha256": "c45dc9e8cf96710361f7b5949719c564fb38b72d85d6c950fb6589518c8df0b1"
+    },
+    {
+      "path": "ohlcv/gate/JCT_USDT_USDT.json.gz",
+      "sha256": "f838ed8855b2b77207317d503350b5d7ac1f18e7d3d2c9e06531490494184832"
+    },
+    {
+      "path": "ohlcv/gate/JIO_USDT_USDT.json.gz",
+      "sha256": "cf735127f8a721a67893f19ba6637283996bb14f11f85b7e594bc37bdf3bc41e"
+    },
+    {
+      "path": "ohlcv/gate/JPM_USDT_USDT.json.gz",
+      "sha256": "b8db15533147b856177b760b404bcdff28d15c393cd007f0a806f329c91dc8fe"
+    },
+    {
+      "path": "ohlcv/gate/KAIA_USDT_USDT.json.gz",
+      "sha256": "2031fb1a1ac2b709aa1988b4b684ed4a8481a1fb3af50fac988e60273463910d"
+    },
+    {
+      "path": "ohlcv/gate/KAT_USDT_USDT.json.gz",
+      "sha256": "32bd19b9f243c31e026d93db6a5ab33058ce5ff98afeaab61a4b888f2c222b28"
+    },
+    {
+      "path": "ohlcv/gate/KAVA_USDT_USDT.json.gz",
+      "sha256": "55fa70ecd0af1660424dfac8cfc8250aba747e908b63630e0127dc5d3cf9b65d"
+    },
+    {
+      "path": "ohlcv/gate/KERNEL_USDT_USDT.json.gz",
+      "sha256": "4db69b884119e41d796f7c4d0eaac6f5b2fb3a4af210326142f619b0401d41fe"
+    },
+    {
+      "path": "ohlcv/gate/KIOXIA_USDT_USDT.json.gz",
+      "sha256": "f36ebe6174ab15cd22252975b6ac5ef34df2b7a0ef1fb978d44bce626a1e2155"
+    },
+    {
+      "path": "ohlcv/gate/KORU_USDT_USDT.json.gz",
+      "sha256": "91f3d8e9c3e7be9865bc8fd53cfcc81a7f5be8074b3922a654806167b115fd87"
+    },
+    {
+      "path": "ohlcv/gate/KO_USDT_USDT.json.gz",
+      "sha256": "659a6bfc8a63ac07c31139e609dbea7a008ca2327e95f9f11cd29f68a32e59ea"
+    },
+    {
+      "path": "ohlcv/gate/KSTR_USDT_USDT.json.gz",
+      "sha256": "a1e502eac3737dfc6d730e13b5a2653b9fd81b20f21de6ed49aab4ee505fa879"
+    },
+    {
+      "path": "ohlcv/gate/LGELECTRONICS_USDT_USDT.json.gz",
+      "sha256": "5c3b2f702a453345f9840bb7cce719c5ac9705c5754acbb82a0d1b0b0b3ca50b"
+    },
+    {
+      "path": "ohlcv/gate/LLY_USDT_USDT.json.gz",
+      "sha256": "3133369ae455af09de5f9f77c0414beac9adec47eee6a63ad2e57593b8c0784a"
+    },
+    {
+      "path": "ohlcv/gate/LRCX_USDT_USDT.json.gz",
+      "sha256": "bf2f0d4f41f0a2ca224bfe305d0c4015efacf2eade41ade9c79c2954a2106e91"
+    },
+    {
+      "path": "ohlcv/gate/LSK_USDT_USDT.json.gz",
+      "sha256": "56db9e9a620e64801005134d4f72e1f23d161e236b71284fb6e1c2356f208f6c"
+    },
+    {
+      "path": "ohlcv/gate/MAGIC_USDT_USDT.json.gz",
+      "sha256": "0b53730a7f72947f4a525715d404e6e0a02bf4930f7ecef9b20c57ea53d42357"
+    },
+    {
+      "path": "ohlcv/gate/MANA_USDT_USDT.json.gz",
+      "sha256": "050d5b0e14ff20c652ea963ac697a9ea75d3f0a66c3fc2fc56d3fe59854282bc"
+    },
+    {
+      "path": "ohlcv/gate/MANTRA_USDT_USDT.json.gz",
+      "sha256": "a0c1b6088735fe475755efd5e05e3e900012be12d6021663be665f7d3837c2a8"
+    },
+    {
+      "path": "ohlcv/gate/MCD_USDT_USDT.json.gz",
+      "sha256": "e97004e34b75a32c561934e6cea8d9e75d7d2131fdfa607a766abba59a37dfee"
+    },
+    {
+      "path": "ohlcv/gate/MEME_USDT_USDT.json.gz",
+      "sha256": "61bc33cf0f7b90cf6316493230ff866f1dbbd7446feb946b7bb482cc210aca22"
+    },
+    {
+      "path": "ohlcv/gate/META_USDT_USDT.json.gz",
+      "sha256": "a8bd867aee3c7a6c664737356de30358a7c9f3affc9813d3bb21efe1c156c3aa"
+    },
+    {
+      "path": "ohlcv/gate/MET_USDT_USDT.json.gz",
+      "sha256": "a319e3c6acfb3c1793320d92837beb760a4ceb48d088d152d1c49d7093adc8bd"
+    },
+    {
+      "path": "ohlcv/gate/MEW_USDT_USDT.json.gz",
+      "sha256": "beb217c4678445e4525c092a757ad59dc7f1d4aef79695d0e1fb9af1984ad9ff"
+    },
+    {
+      "path": "ohlcv/gate/ME_USDT_USDT.json.gz",
+      "sha256": "171d3a3dfdae8440d2ba29ad733c3b2c5a74eceb848b1e6188fb9212ebf39351"
+    },
+    {
+      "path": "ohlcv/gate/MINA_USDT_USDT.json.gz",
+      "sha256": "ade17d245a04dba1c9289ca8ce422d02a1fd2e4e78debc28d70371f34f5b7b19"
+    },
+    {
+      "path": "ohlcv/gate/MINIMAX_USDT_USDT.json.gz",
+      "sha256": "0c65430880e9eef57dc6c336f383f2c9b99790ae1539869579c65512cecd466c"
+    },
+    {
+      "path": "ohlcv/gate/MMT_USDT_USDT.json.gz",
+      "sha256": "bbbac31f118e05003ace325868fe0d143658f19b72d3fc479aba7d8692daaaee"
+    },
+    {
+      "path": "ohlcv/gate/MOODENG_USDT_USDT.json.gz",
+      "sha256": "b57c7b0825eee8232085fe3ea3bddac645121de428bf6eac992a2394be9a6795"
+    },
+    {
+      "path": "ohlcv/gate/MOVE_USDT_USDT.json.gz",
+      "sha256": "a499cd9f771f2fd642e0106f5e5b673fbb2c690364256350d06efd25b6b7abf1"
+    },
+    {
+      "path": "ohlcv/gate/MSFT_USDT_USDT.json.gz",
+      "sha256": "d5e0d1ee060b2508360986f3cd1d5c5d8e56a9db5066645355c116a92b0f65e5"
+    },
+    {
+      "path": "ohlcv/gate/MSTU_USDT_USDT.json.gz",
+      "sha256": "a5bdb902507c874ac358dee11078cc8a4b56188c27b6f781e43025a242c15ccc"
+    },
+    {
+      "path": "ohlcv/gate/MUU_USDT_USDT.json.gz",
+      "sha256": "002581828bdd9d00472f8c41840016ffb0ed304c57b332a8d5500dc78f8958c0"
+    },
+    {
+      "path": "ohlcv/gate/MVLL_USDT_USDT.json.gz",
+      "sha256": "b6c97f561b3400a3c3f3649313e11a13067f87ef5b17266833e9769c3c7d835e"
+    },
+    {
+      "path": "ohlcv/gate/NAVER_USDT_USDT.json.gz",
+      "sha256": "4d73c0355406cc948051b35e45593e76d100a0040518feb3f9cf8d8522c4b09e"
+    },
+    {
+      "path": "ohlcv/gate/NES_USDT_USDT.json.gz",
+      "sha256": "d7bb455da224cc74ab77472ca839511dfa9dc37f768621b1f0312f7d2bd1bf37"
+    },
+    {
+      "path": "ohlcv/gate/NIL_USDT_USDT.json.gz",
+      "sha256": "2d3e803a96c2a283203d4cfcfad171dd9a1c95a45d0435b86a8b201c1f625372"
+    },
+    {
+      "path": "ohlcv/gate/NMR_USDT_USDT.json.gz",
+      "sha256": "38366a1ba00dcb5affb4aa37b0207b6e68a96ee3878b4889155097e17b25e358"
+    },
+    {
+      "path": "ohlcv/gate/NOK_USDT_USDT.json.gz",
+      "sha256": "bbbe7122afa6a23f6b80d0363aa4ea251c181047c8026f3b71b8b5ade76fef5f"
+    },
+    {
+      "path": "ohlcv/gate/NVDA_USDT_USDT.json.gz",
+      "sha256": "e90c769d162b3c1493bfec1b1f102e8f972f3701aa1296e424530b31d214b9f6"
+    },
+    {
+      "path": "ohlcv/gate/OGN_USDT_USDT.json.gz",
+      "sha256": "17b51b864afac99f91b5f8b1402d57aa4874cba68d24f291f2ea51c1cfa565e8"
+    },
+    {
+      "path": "ohlcv/gate/ONE_USDT_USDT.json.gz",
+      "sha256": "383fc0af8288036d67d78fcb7c1cff7ce9c781cd5ec4a6f69b374fd47344cfa0"
+    },
+    {
+      "path": "ohlcv/gate/ONG_USDT_USDT.json.gz",
+      "sha256": "cbb61a2909975302513d9fd1ac25d92d38df19750e8635fee59089ad57049376"
+    },
+    {
+      "path": "ohlcv/gate/ORCL_USDT_USDT.json.gz",
+      "sha256": "ac311ffbce8ac0cdd1ccb56d8cd66a453dab1a244e172f92819a18431247ebb1"
+    },
+    {
+      "path": "ohlcv/gate/ORDER_USDT_USDT.json.gz",
+      "sha256": "4ca0b6e8e545580ce11ce4819a32b73fdfe9fe86e7108ebeb499e28db8054889"
+    },
+    {
+      "path": "ohlcv/gate/PFE_USDT_USDT.json.gz",
+      "sha256": "b00fc31e827027ea3b7127ad6af902d038c511b8eb0c0e304c80d9f2c0d87853"
+    },
+    {
+      "path": "ohlcv/gate/POWER_USDT_USDT.json.gz",
+      "sha256": "73b1dd3b4709e8db437db2a9aaa936b00c001ac441fa99bcb86b9e99017acda3"
+    },
+    {
+      "path": "ohlcv/gate/POWR_USDT_USDT.json.gz",
+      "sha256": "229ae77534efecb94ed15ff00f7e2cc06e0007bdbf3e4b2934544a2fbbe85edd"
+    },
+    {
+      "path": "ohlcv/gate/PROVE_USDT_USDT.json.gz",
+      "sha256": "ebf0ed8425b4ef47a8eec1609c1b28b03c58891cdc3cf5277f4b91d854ca41fb"
+    },
+    {
+      "path": "ohlcv/gate/QCOM_USDT_USDT.json.gz",
+      "sha256": "59cb76a0cba56212b0c344f944a3436a8b6ac26ebe7d6313d3f2bc55b75c2ea6"
+    },
+    {
+      "path": "ohlcv/gate/QQQ_USDT_USDT.json.gz",
+      "sha256": "7b733e90190381442028502fa1301dee04871217e437b729aafaeb2cc74df830"
+    },
+    {
+      "path": "ohlcv/gate/QTUM_USDT_USDT.json.gz",
+      "sha256": "80ab76077e35725b492b88922b0d95ad3c0b3bc831b9e0659239fcad0d5f077a"
+    },
+    {
+      "path": "ohlcv/gate/Q_USDT_USDT.json.gz",
+      "sha256": "d790fb43b5b2a495dedd86697920612f7aad20fe385a0d9aab8ce7a62ab2254d"
+    },
+    {
+      "path": "ohlcv/gate/RARE_USDT_USDT.json.gz",
+      "sha256": "6a43122ca1ea1c632cde21e82f61ef4d81367d15ce6c6a7e62475c7931db13d6"
+    },
+    {
+      "path": "ohlcv/gate/RIVER_USDT_USDT.json.gz",
+      "sha256": "edbe7ab20ac75ba4e9631ca8437eaa755c7b47c27b2ecf26c474da124fe7fd48"
+    },
+    {
+      "path": "ohlcv/gate/RLC_USDT_USDT.json.gz",
+      "sha256": "84b2268a7f0c24251aec7b3ea2e69373d3f211b0e0f589956063c7642a364003"
+    },
+    {
+      "path": "ohlcv/gate/RSR_USDT_USDT.json.gz",
+      "sha256": "1223f14b2bc8d6c68001d262aa20102f21bac7dc2e421f5ae3bc090d982c3b13"
+    },
+    {
+      "path": "ohlcv/gate/SAGA_USDT_USDT.json.gz",
+      "sha256": "1f0dec319bd36e90dd4bc4e63d03ad3398cb8ef64315f562dcd9ca2e2beb4d8c"
+    },
+    {
+      "path": "ohlcv/gate/SAMSUNGEM_USDT_USDT.json.gz",
+      "sha256": "c19cb5c96f83df552e346807a5aeeb6ec20b0eb255fb5be259c9e32428816af7"
+    },
+    {
+      "path": "ohlcv/gate/SAMSUNG_USDT_USDT.json.gz",
+      "sha256": "7d6dada412610caea0ab81070a1e3f391559644bbb2e4cf1424464db1e617d6b"
+    },
+    {
+      "path": "ohlcv/gate/SAND_USDT_USDT.json.gz",
+      "sha256": "000fc26107e5c410e9300193314b8cca7b4f69f7d214846b615a55986c31adaa"
+    },
+    {
+      "path": "ohlcv/gate/SECZ_USDT_USDT.json.gz",
+      "sha256": "46527f1aa5a7221af279947ce753aeada8edc12c1e41b12d9bc70816db29841d"
+    },
+    {
+      "path": "ohlcv/gate/SIREN_USDT_USDT.json.gz",
+      "sha256": "321669d08bf0ca1209206983c5e99427972ccae8bb3edaf0b5e7d5e26fed7324"
+    },
+    {
+      "path": "ohlcv/gate/SKDD_USDT_USDT.json.gz",
+      "sha256": "b37a62587e02f1937aa1294fbc41777bde10efc4da818fb01821fc0082275cb8"
+    },
+    {
+      "path": "ohlcv/gate/SKHYNIX_USDT_USDT.json.gz",
+      "sha256": "00c53b34979ae7aa7fad19cdeb67ae212122855081c076417d7e78a629646fa9"
+    },
+    {
+      "path": "ohlcv/gate/SKHY_USDT_USDT.json.gz",
+      "sha256": "499c45bef7b2e9985ea320d53bce44ff2ff257f432482801879ce595b04254c3"
+    },
+    {
+      "path": "ohlcv/gate/SKL_USDT_USDT.json.gz",
+      "sha256": "75964711e473d94f39dfade71937a2ae9ba1558a23185bbf81dc2456c56cf301"
+    },
+    {
+      "path": "ohlcv/gate/SKR_USDT_USDT.json.gz",
+      "sha256": "07b549141abd335ab4cd167275c573d90f21c2fed3d9f120d89deee6d49377d4"
+    },
+    {
+      "path": "ohlcv/gate/SLX_USDT_USDT.json.gz",
+      "sha256": "5c29cffbb024e4fef59dbe81d421b0197ae84c625299376eed9ba9fed0bb9f01"
+    },
+    {
+      "path": "ohlcv/gate/SNXX_USDT_USDT.json.gz",
+      "sha256": "f49cb08ce9c5b469d20e09de6b4de5d111daf14bc9ebe17a2f95bec13f5fa7a6"
+    },
+    {
+      "path": "ohlcv/gate/SOPH_USDT_USDT.json.gz",
+      "sha256": "9f88282060e74f93a45e3b32f02461830f317c47b7e710cba7d8621e6e175412"
+    },
+    {
+      "path": "ohlcv/gate/STRC_USDT_USDT.json.gz",
+      "sha256": "d6ab25c91afbf1cbb69c77486e31e5cce8e37c0c864a1c5d89a76e8f457e921c"
+    },
+    {
+      "path": "ohlcv/gate/SUN_USDT_USDT.json.gz",
+      "sha256": "067e755d6cb2cbc29ded20aecb84a58d2f5ca47fc66c3a8cb4ac44661066ad6e"
+    },
+    {
+      "path": "ohlcv/gate/THE_USDT_USDT.json.gz",
+      "sha256": "6c3be5aa9425de3e77e93120957fec10a4c8fe247ad060d827abf270929d88cf"
+    },
+    {
+      "path": "ohlcv/gate/TLM_USDT_USDT.json.gz",
+      "sha256": "857831a775aec4545022079586ac64dd7ab71cfac73abe083282345e1c41c8a4"
+    },
+    {
+      "path": "ohlcv/gate/TSEM_USDT_USDT.json.gz",
+      "sha256": "6b719ecc055a2d5f5117fbea570f46a736edaac9c027de79c7a8e74ffc7493f5"
+    },
+    {
+      "path": "ohlcv/gate/TSM_USDT_USDT.json.gz",
+      "sha256": "a8fc6ef2126bd80a4c5848d40381ac38e1b1725ea3fd6bb40dca15f072af6d07"
+    },
+    {
+      "path": "ohlcv/gate/TWLO_USDT_USDT.json.gz",
+      "sha256": "ec1e411ec01c2a2fc4fe6297215dac42a79649e6b8a052e76d4ed76591026d61"
+    },
+    {
+      "path": "ohlcv/gate/TXN_USDT_USDT.json.gz",
+      "sha256": "b87abeb41d8996c115de6b3361ddc6c57c009a21ae0595ed043cd10badb904f0"
+    },
+    {
+      "path": "ohlcv/gate/T_USDT_USDT.json.gz",
+      "sha256": "8cafb14301054d97c4d97f342ee1bd5189ad9ff7483d310b44e66079736fb001"
+    },
+    {
+      "path": "ohlcv/gate/UMA_USDT_USDT.json.gz",
+      "sha256": "3a8ec1a3d34dd5f802935410bf0250cc9fbf17c03d49154aeb9fa188060bcc95"
+    },
+    {
+      "path": "ohlcv/gate/UNITREE_USDT_USDT.json.gz",
+      "sha256": "f145a3b78f0b40a743fbd3ca2ad58468c01e06e09d1510c67bd5f98e47f973f1"
+    },
+    {
+      "path": "ohlcv/gate/UP_USDT_USDT.json.gz",
+      "sha256": "6368f15f6f5b0e43366feb9e475f427af50b11bd1b3b8c5f2788985bba1d55bf"
+    },
+    {
+      "path": "ohlcv/gate/UVXY_USDT_USDT.json.gz",
+      "sha256": "25a905ca28d5d2ea708f0528396adb18e94166e70dad0c686ef9cbdef106f18f"
+    },
+    {
+      "path": "ohlcv/gate/VANA_USDT_USDT.json.gz",
+      "sha256": "f3ac795f11f0b063ca630db203347326d0239be08e44895fb75f3f52f3eec773"
+    },
+    {
+      "path": "ohlcv/gate/VVV_USDT_USDT.json.gz",
+      "sha256": "80bccd2d07dd014d84ade2f498333ae147a290a1d64324954d8b91b022d766ca"
+    },
+    {
+      "path": "ohlcv/gate/V_USDT_USDT.json.gz",
+      "sha256": "c4d1e18dd23a10f9c6ae91195927ca08aec2493ddda9f05f037c5c698852a46a"
+    },
+    {
+      "path": "ohlcv/gate/WAL_USDT_USDT.json.gz",
+      "sha256": "b737bf6134e29215d3b758b87e275094d797d75219344bd22888ff351937916d"
+    },
+    {
+      "path": "ohlcv/gate/WCT_USDT_USDT.json.gz",
+      "sha256": "c30d793fb9106db07f78320b0d209cc78c08cd74a812bca2e4cc3b371100773a"
+    },
+    {
+      "path": "ohlcv/gate/WET_USDT_USDT.json.gz",
+      "sha256": "d6fb5694fe5eb6e8dcc7f93f57d73e18d6a0d80a53337b9fd65fbf266da0d36c"
+    },
+    {
+      "path": "ohlcv/gate/WLFI_USDT_USDT.json.gz",
+      "sha256": "2b168284797762969afa417d49a3a1e14604fb4fdc5b1b731af1e70a0d26e913"
+    },
+    {
+      "path": "ohlcv/gate/XCN_USDT_USDT.json.gz",
+      "sha256": "96e15b58c9f6b46fd74112f56033acf3ce76c9280fda0d68fca2ec5ebd6c607e"
+    },
+    {
+      "path": "ohlcv/gate/XOM_USDT_USDT.json.gz",
+      "sha256": "72c655f1af0098e802e04a19cec715b8a9a01ee2c343f4f92f48bfaf7a1fca38"
+    },
+    {
+      "path": "ohlcv/gate/YB_USDT_USDT.json.gz",
+      "sha256": "5cf28cfd0767fd656f108c64d76468a4a93e2d650ced66f6e7adec24f9f1d0d5"
+    },
+    {
+      "path": "ohlcv/gate/ZETA_USDT_USDT.json.gz",
+      "sha256": "87a6f00c8e8af8ed7df186c11260dac9d07c274f33cd97068a6a53e05a0a34df"
+    },
+    {
+      "path": "ohlcv/gate/ZHIPUHKD_USDT_USDT.json.gz",
+      "sha256": "4ff3d616fa72ec4eed5445e8ac11388b74b56d928f36a199e9e5b7800025820e"
+    },
+    {
+      "path": "ohlcv/gate/ZHIPU_USDT_USDT.json.gz",
+      "sha256": "2c41ad0cfee7a2c6578dba49ee96d0d5ca0870be10fca3b52e81a12036530200"
+    },
+    {
+      "path": "ohlcv/gate/ZHONGJI_USDT_USDT.json.gz",
+      "sha256": "9848ebb5f26b1e8da2bcf61390b1006fd6fc62c8aa3426858a123dfd92f41069"
+    },
+    {
+      "path": "ohlcv/gate/ZKC_USDT_USDT.json.gz",
+      "sha256": "d5e7fcc2d5caafe245b4df86b57ec8772571446e9b63dbbdf8021b15196fd057"
+    },
+    {
+      "path": "ohlcv/gate/ZKP_USDT_USDT.json.gz",
+      "sha256": "e81846769d481070b48db42230ad9929a1ebc6db4d77a202740a59c557d84a42"
+    },
+    {
+      "path": "ohlcv/gate/ZM_USDT_USDT.json.gz",
+      "sha256": "879e2adc4d80abe4c5898ada322fb9477ed4e3cce0a42e123c9a5ea2ad90cfae"
+    },
+    {
+      "path": "ohlcv/okx/AAPL_USDT_USDT.json.gz",
+      "sha256": "43527249b85cf944fc1af1921dc17b6fc1b7984c180ad0094dcd03bb7521c6cb"
+    },
+    {
+      "path": "ohlcv/okx/ACN_USDT_USDT.json.gz",
+      "sha256": "7a5d51cd3c761c74a9758a4e1ad67b86ffcf967d1bbb7202a76f8eeac6c407a7"
+    },
+    {
+      "path": "ohlcv/okx/AKE_USDT_USDT.json.gz",
+      "sha256": "d1afb194b85b6ecc2820f640e1a3c21c8b5e6eae049f5e689745daa0cb7d6c02"
+    },
+    {
+      "path": "ohlcv/okx/ANIME_USDT_USDT.json.gz",
+      "sha256": "1d2194defcfd2f05e8a9d6ff9bf8afdb33479ee6e5d2b1127913762ae5eef63f"
+    },
+    {
+      "path": "ohlcv/okx/APE_USDT_USDT.json.gz",
+      "sha256": "1b92a28572444b6bb2e6abed40cf572f50011eff7427d4b7c0539c490a0259da"
+    },
+    {
+      "path": "ohlcv/okx/API3_USDT_USDT.json.gz",
+      "sha256": "0225f55b8826b349d20d5914d11de3bde267c5367dbb2ab43ba3b423ad6acc58"
+    },
+    {
+      "path": "ohlcv/okx/AVGO_USDT_USDT.json.gz",
+      "sha256": "85b189522517c21910fd92bcd922343ab7534b5ebf6962484247ddcdaedec8be"
+    },
+    {
+      "path": "ohlcv/okx/AXIS_USDT_USDT.json.gz",
+      "sha256": "a83792d1e9512b304b4b787ad0ff0685fa2f51b066af7a70496cbd1d186a19af"
+    },
+    {
+      "path": "ohlcv/okx/AZTEC_USDT_USDT.json.gz",
+      "sha256": "8950952af312b4570116b3139c4e219c24a4fdcd353427eac723c17d7d5edd15"
+    },
+    {
+      "path": "ohlcv/okx/BABY_USDT_USDT.json.gz",
+      "sha256": "bcfffb57d691af6228f42eabd6a64d1a846a04d61ddab3d354f4dc9acb6d1807"
+    },
+    {
+      "path": "ohlcv/okx/BAC_USDT_USDT.json.gz",
+      "sha256": "7ebb398cefd46c96a89846bb875ed084057d9e00f20700f938742a60f01105b7"
+    },
+    {
+      "path": "ohlcv/okx/BARD_USDT_USDT.json.gz",
+      "sha256": "71abdb87d96fe29fd45e6928632682e2df816fb961c7d2154982f29cef710649"
+    },
+    {
+      "path": "ohlcv/okx/BERA_USDT_USDT.json.gz",
+      "sha256": "abfd7812ade94adda0d5e2aaf7ae6d6076c93a44e8825d9d76e717344897797c"
+    },
+    {
+      "path": "ohlcv/okx/BIGTIME_USDT_USDT.json.gz",
+      "sha256": "bbb80e9ceff03346a191d3ae9b02a41c0b37470aa49ed2b28a44e35f38b6ac12"
+    },
+    {
+      "path": "ohlcv/okx/BLEND_USDT_USDT.json.gz",
+      "sha256": "381a56ee10bcbf83589fc97219bc34d870bd6f413e04bd8e5aa4b07a1855daf9"
+    },
+    {
+      "path": "ohlcv/okx/BLUR_USDT_USDT.json.gz",
+      "sha256": "c1eeb467933f2974098ac09414fbc3cb6637a9d7eef71b5c4eb0fdf500b69643"
+    },
+    {
+      "path": "ohlcv/okx/BMNR_USDT_USDT.json.gz",
+      "sha256": "775b459219526d4eae3d4a8c01bcbcf4416ec1683218b387bdeff7d77ed3001e"
+    },
+    {
+      "path": "ohlcv/okx/BREV_USDT_USDT.json.gz",
+      "sha256": "377251b8285d1684341877237a17bbbe6ed113659bd7258d6aa47eec06f33d5f"
+    },
+    {
+      "path": "ohlcv/okx/BSP_USDT_USDT.json.gz",
+      "sha256": "da0e550ac84ed26cab56befda6dc5cbdc3cf65378d667e09f35ac4b55e3910a0"
+    },
+    {
+      "path": "ohlcv/okx/BTW_USDT_USDT.json.gz",
+      "sha256": "fa1f230bfba020e3c2d2489acf58f7a5fab7e606f3edd70a70d49f56d617232c"
+    },
+    {
+      "path": "ohlcv/okx/BWET_USDT_USDT.json.gz",
+      "sha256": "bcc5949ee740efbeca41dd6a59b6dfb4843fc7bdeadf04502f0b38421034e76e"
+    },
+    {
+      "path": "ohlcv/okx/CAP_USDT_USDT.json.gz",
+      "sha256": "a74d211888ee67a313cb0e9ae8dc7f9b90dfa1727814d5692ff6476ba1f6b360"
+    },
+    {
+      "path": "ohlcv/okx/COST_USDT_USDT.json.gz",
+      "sha256": "492a61b6938774b96e3fa20b8355f4abda3402360b9f4237c1b7816c0e1003b3"
+    },
+    {
+      "path": "ohlcv/okx/CRM_USDT_USDT.json.gz",
+      "sha256": "aec45431df0a3a221759ad081e88b37d621bdfacef0567e93b01df30379ec90e"
+    },
+    {
+      "path": "ohlcv/okx/CSOPSAMSUNG2L_USDT_USDT.json.gz",
+      "sha256": "51af31c9f2f7f7ddc1129365777deb2fac1f46003cf47c7fb88096cadf4babb0"
+    },
+    {
+      "path": "ohlcv/okx/CSOPSKHYNIX2L_USDT_USDT.json.gz",
+      "sha256": "a5a1fccc8ba8075ebbdbc893a72d428290a1e59b2d89242d1a146603bad4fe0a"
+    },
+    {
+      "path": "ohlcv/okx/CT_USDT_USDT.json.gz",
+      "sha256": "506c9b276f25eafea5567d01172a82673536416bd2e0c6e432cce4a7e849017e"
+    },
+    {
+      "path": "ohlcv/okx/CXMT_USDT_USDT.json.gz",
+      "sha256": "9e44a158eb9059ff14aac4d7fa8e2f80a5eccae3a4bf941f650a09a7fad1e320"
+    },
+    {
+      "path": "ohlcv/okx/DELL_USDT_USDT.json.gz",
+      "sha256": "377cb8d1e36c92f31803bc6f8a0debe89ac79d96649856e3bb4a78068929a76e"
+    },
+    {
+      "path": "ohlcv/okx/DOOD_USDT_USDT.json.gz",
+      "sha256": "fcda2a8cdb01d48c4164f0366c4f9ca745568922f6f5eafcc2961295c7dbe6a9"
+    },
+    {
+      "path": "ohlcv/okx/DOS_USDT_USDT.json.gz",
+      "sha256": "fa428d9bffff7bcca2e5cefa3c4f141511ed8e3b1376606d4ceed25db16450f1"
+    },
+    {
+      "path": "ohlcv/okx/ENJ_USDT_USDT.json.gz",
+      "sha256": "6b78737e4df634e73bbde4c53bd49baf140483c4db127b13f75f977f78584e9f"
+    },
+    {
+      "path": "ohlcv/okx/ENSO_USDT_USDT.json.gz",
+      "sha256": "e065b17963db3b5ae94b3e69135fc4358f11dd35a3d85ce5f1b66de7a23826c9"
+    },
+    {
+      "path": "ohlcv/okx/ESP_USDT_USDT.json.gz",
+      "sha256": "f8b0ffee51076a6e566856e1003b1aa68dec12205ecd7abdac7bc9bcbb9c4c91"
+    },
+    {
+      "path": "ohlcv/okx/EWZ_USDT_USDT.json.gz",
+      "sha256": "94a35a3e73da6dfdf6a01528250eaef9bc86a2daf819674f0cede0a6f34dbded"
+    },
+    {
+      "path": "ohlcv/okx/FET_USDT_USDT.json.gz",
+      "sha256": "a6c76a5cbb133b63e5ef0c387fbf0db4ff1a99102fc39e623926d140c0ae4118"
+    },
+    {
+      "path": "ohlcv/okx/F_USDT_USDT.json.gz",
+      "sha256": "ceaf8f62c45ea6f488c2dbfd9754b3c1ef1d76e1f2966c4158e1a8f23366cf4b"
+    },
+    {
+      "path": "ohlcv/okx/GIGADEV_USDT_USDT.json.gz",
+      "sha256": "f5b2d7caee7234e978867b6fa72096a15b5e63c44f9582deb15bfd97c6e4f220"
+    },
+    {
+      "path": "ohlcv/okx/GLW_USDT_USDT.json.gz",
+      "sha256": "31c48d9f103bfe3d77e4ef41da01d361f8fa04493e0af7b68b014908d1787c86"
+    },
+    {
+      "path": "ohlcv/okx/GOOGL_USDT_USDT.json.gz",
+      "sha256": "9b6ff7d98c2b8c3988ed7d6f39dfc7d229a214cb6713416f04ff345646da1252"
+    },
+    {
+      "path": "ohlcv/okx/GS_USDT_USDT.json.gz",
+      "sha256": "60b7c9b39a2356eccb76f83d8e3ad0ca6e8216143e7dd2ebca3981d38aa9cb4e"
+    },
+    {
+      "path": "ohlcv/okx/H100_USDT_USDT.json.gz",
+      "sha256": "ec80767bbc4c3e8726055c7fe7771940bffe46fcfa5fb0969664d9245421b7ed"
+    },
+    {
+      "path": "ohlcv/okx/HUMA_USDT_USDT.json.gz",
+      "sha256": "6d3ca25c369e3b240cb842c18a9398bab85ac0c8b13c29bffcb75f6064eba7e0"
+    },
+    {
+      "path": "ohlcv/okx/IBM_USDT_USDT.json.gz",
+      "sha256": "f14a1ccc252488554f214d604b7342a7c706e50fa882b4e991302622cf09f564"
+    },
+    {
+      "path": "ohlcv/okx/INFQ_USDT_USDT.json.gz",
+      "sha256": "3ec57c9f786b6ae8073d5237090081a495c8d58bd086a42f226df4816a62c060"
+    },
+    {
+      "path": "ohlcv/okx/INIT_USDT_USDT.json.gz",
+      "sha256": "6e0147ad5cddad7943274a94f04fb314a83500632b87af1d9ed303603a6f7e82"
+    },
+    {
+      "path": "ohlcv/okx/IOST_USDT_USDT.json.gz",
+      "sha256": "3116edde6859633242646a460100219582814a917537e6fa78a4a86f55e65693"
+    },
+    {
+      "path": "ohlcv/okx/IRYS_USDT_USDT.json.gz",
+      "sha256": "29ff06aee40b07f24c86d37d4b2d8b1cd1593a264ea44af313c8850dcdeb6c18"
+    },
+    {
+      "path": "ohlcv/okx/JNJ_USDT_USDT.json.gz",
+      "sha256": "ed7b8bebc50fc258f68ab828718a2761455de403b01a5442a45288c3813efd76"
+    },
+    {
+      "path": "ohlcv/okx/KAT_USDT_USDT.json.gz",
+      "sha256": "7a0c8a665fa09e908b6737a54261dbf05102b6a88ac195eedd17b2988d674d66"
+    },
+    {
+      "path": "ohlcv/okx/KII_USDT_USDT.json.gz",
+      "sha256": "101a8a53bfb74ab3b243689453740fcd32634764bd6131382b4f6bedb3748efb"
+    },
+    {
+      "path": "ohlcv/okx/KORU_USDT_USDT.json.gz",
+      "sha256": "f87740867220045cd9bde37d56981253c7848ad4d89cdcb474e4f99e6010b95c"
+    },
+    {
+      "path": "ohlcv/okx/KO_USDT_USDT.json.gz",
+      "sha256": "57a008fe26f15ddbca9fe4ebe0c15013c2511ae9c2037f76a6294a58aabe7b6b"
+    },
+    {
+      "path": "ohlcv/okx/KSTR_USDT_USDT.json.gz",
+      "sha256": "034c576182e52ba002163eccd3146ede3e129fae6fdf7c0854f5f0571a86374d"
+    },
+    {
+      "path": "ohlcv/okx/LAYER_USDT_USDT.json.gz",
+      "sha256": "3afc1520e353864a62a756019807952f724a9fd8f991e249529aac2839dee9ed"
+    },
+    {
+      "path": "ohlcv/okx/LA_USDT_USDT.json.gz",
+      "sha256": "5de8cae82d6ab85a97a55379ef42e25e2accba507ae93dc5e81076d7983ab9ac"
+    },
+    {
+      "path": "ohlcv/okx/LLY_USDT_USDT.json.gz",
+      "sha256": "c7823dfc0504994ecbda6dbefc90feef288456f4546b4dae1f0e5e83ac402b41"
+    },
+    {
+      "path": "ohlcv/okx/MAGIC_USDT_USDT.json.gz",
+      "sha256": "cbef4066c988591c5238fcbc9fb75505af601e1a755249e4e1f204fda4726227"
+    },
+    {
+      "path": "ohlcv/okx/MANA_USDT_USDT.json.gz",
+      "sha256": "a16ce3b4d1515c13ce0cff198a8584e84c4b5bed1eff3652e35c926c88d60d5a"
+    },
+    {
+      "path": "ohlcv/okx/MEME_USDT_USDT.json.gz",
+      "sha256": "c6fca0fe38828376ff0b72138536dfe24b28ab363b4f8e4ac4fc62fd93eae601"
+    },
+    {
+      "path": "ohlcv/okx/META_USDT_USDT.json.gz",
+      "sha256": "f893075fa512b3cd0ee448685f4b3f1a1da04c61a164e83de949bc22f8088ae4"
+    },
+    {
+      "path": "ohlcv/okx/MET_USDT_USDT.json.gz",
+      "sha256": "a786f58d3117dd43daf84c25d6291f95d589ed0ba2976caeb26e1697a804d79b"
+    },
+    {
+      "path": "ohlcv/okx/MEW_USDT_USDT.json.gz",
+      "sha256": "55c0c1b99a4ef586b1b89cad55cc2ba77ee74458165ce6411e5c0e70fca483ad"
+    },
+    {
+      "path": "ohlcv/okx/ME_USDT_USDT.json.gz",
+      "sha256": "0fd99af297d396f314b0216f237451ff8faf8f55fbe9a4393492086800db2f34"
+    },
+    {
+      "path": "ohlcv/okx/MINA_USDT_USDT.json.gz",
+      "sha256": "4cf1c62a212096626e14bbf399a5beb35b51605001100c6ff4cc81ca6c862f3d"
+    },
+    {
+      "path": "ohlcv/okx/MMT_USDT_USDT.json.gz",
+      "sha256": "ffac51f6b78ecb7469e092b2a5ab5c5568b7ec82ccdb2b0534443bd203c89eba"
+    },
+    {
+      "path": "ohlcv/okx/MOODENG_USDT_USDT.json.gz",
+      "sha256": "2e197ac6837ccc0af13b17aac8f29bda7660687d17b34cd098adf40de6058bb3"
+    },
+    {
+      "path": "ohlcv/okx/MOVE_USDT_USDT.json.gz",
+      "sha256": "2d095935601d39584415ce5d726a0b9c4f498f2c3e66a5d08b46154fad5cc404"
+    },
+    {
+      "path": "ohlcv/okx/MSFT_USDT_USDT.json.gz",
+      "sha256": "76bb470c17b31a7799e7b92ef36a77ce6c3b127afa275a96b4f55e2685b87c13"
+    },
+    {
+      "path": "ohlcv/okx/MSTU_USDT_USDT.json.gz",
+      "sha256": "a4f19b21666c1497428c12a6b9b49be97e8741995798569f76cf5d97ce07e2b0"
+    },
+    {
+      "path": "ohlcv/okx/MUU_USDT_USDT.json.gz",
+      "sha256": "f3a2b7717f79e4b7948e59028b94026848ff1c1a6149300c76c84a5892bad3fd"
+    },
+    {
+      "path": "ohlcv/okx/NES_USDT_USDT.json.gz",
+      "sha256": "cae0a2fcb6821bc1ca2db2b303854312d3882b4f8827dacbdf6dc66c4bb1c042"
+    },
+    {
+      "path": "ohlcv/okx/NKE_USDT_USDT.json.gz",
+      "sha256": "7df1eb83182c522ea01f31f9f15ed3f1c3209fc84d07e3952f5d2deaf411b333"
+    },
+    {
+      "path": "ohlcv/okx/NMR_USDT_USDT.json.gz",
+      "sha256": "5058e764d3a636e1e4ca12b43733ef6d3d128b141c64832e7cc7eff9a6e85873"
+    },
+    {
+      "path": "ohlcv/okx/NOK_USDT_USDT.json.gz",
+      "sha256": "0aef946e963eac7abd23d1de52b0b61403cfb162ce6275e15881f39ae55266ae"
+    },
+    {
+      "path": "ohlcv/okx/NVDA_USDT_USDT.json.gz",
+      "sha256": "babc21c98f9ef3271939f5ceafec5efd4e1c81ca5f72355cf509602330fb2675"
+    },
+    {
+      "path": "ohlcv/okx/ONE_USDT_USDT.json.gz",
+      "sha256": "1679c09a302d4e2db097ba87ae85b2fea027a4529cbd6c27a19f50699367df3a"
+    },
+    {
+      "path": "ohlcv/okx/ORCL_USDT_USDT.json.gz",
+      "sha256": "c73dc69d6c5436b172b40f49967264a7f65989d4944f183eb73f6ab9142ef27b"
+    },
+    {
+      "path": "ohlcv/okx/ORDER_USDT_USDT.json.gz",
+      "sha256": "d9cd03f189ec050b4dd08f9b8ee02ac84abb20acc017230430635d3c255c663a"
+    },
+    {
+      "path": "ohlcv/okx/PARTI_USDT_USDT.json.gz",
+      "sha256": "c24144601b85dc5b9afde90a82aee4ddcb0f600273250bd9f641be68aa4fbff1"
+    },
+    {
+      "path": "ohlcv/okx/PFE_USDT_USDT.json.gz",
+      "sha256": "2f60c57c22b5494329ca7292cc28d6c63574eef6410ca3aeb38a2ce1c932cb62"
+    },
+    {
+      "path": "ohlcv/okx/PIPPIN_USDT_USDT.json.gz",
+      "sha256": "8bac0dfc807ad5ab681a3d46d4467b188deaa7c6cc582c8f9a7bf8ab1bb26087"
+    },
+    {
+      "path": "ohlcv/okx/PROVE_USDT_USDT.json.gz",
+      "sha256": "a9df27c3956fd51bec5134a1baffa7ad1bcf623ef545d65013d4006f1cc6f126"
+    },
+    {
+      "path": "ohlcv/okx/QCOM_USDT_USDT.json.gz",
+      "sha256": "a0ab9bd73203ee29edd6e6b19422e39d7b29175ebd61d3d32f10fbbc44144430"
+    },
+    {
+      "path": "ohlcv/okx/QQQ_USDT_USDT.json.gz",
+      "sha256": "c92f268381a3d12869ea01b19a88f7b06ef0ea2e1ad508e598d816c8944bf452"
+    },
+    {
+      "path": "ohlcv/okx/QTUM_USDT_USDT.json.gz",
+      "sha256": "4d4df95962fc0369968c119e214e2cf73b65d2be8a03376859fed72113885e39"
+    },
+    {
+      "path": "ohlcv/okx/RAVE_USDT_USDT.json.gz",
+      "sha256": "db0c9bd816081549a11074ee0120542d23248d424de712b58fc2761c7c30d15c"
+    },
+    {
+      "path": "ohlcv/okx/RIVER_USDT_USDT.json.gz",
+      "sha256": "32b068918c901a831e496f886f4bd6c65dc3dcca3aa290d693469ff139910d4c"
+    },
+    {
+      "path": "ohlcv/okx/RSR_USDT_USDT.json.gz",
+      "sha256": "70081692bc6515a98427de6b2f34a2f09d78d0ac904891290e86b5d9be48e60f"
+    },
+    {
+      "path": "ohlcv/okx/SAHARA_USDT_USDT.json.gz",
+      "sha256": "210e52f6c4846a43ac5a498b76e047b7586368a23e802033e72710be37805c80"
+    },
+    {
+      "path": "ohlcv/okx/SAMSUNG_USDT_USDT.json.gz",
+      "sha256": "741b72975fde1cd6c14750a3e3fb154597148e4498719a073782fa14ac08760e"
+    },
+    {
+      "path": "ohlcv/okx/SAND_USDT_USDT.json.gz",
+      "sha256": "244e06f0ba5f3eb488ea31f3ab1559513dcb36f3b091df2f82cad9b5e3955793"
+    },
+    {
+      "path": "ohlcv/okx/SECZ_USDT_USDT.json.gz",
+      "sha256": "ec709f539a9a3799ebb903dd16eefedfdd4c456f3368218cfa99dc25b006b309"
+    },
+    {
+      "path": "ohlcv/okx/SIMO_USDT_USDT.json.gz",
+      "sha256": "c6f7a5a5c8135c8bcac623e6ba5ce5788ad71c535001d6261f8272b9c77eaded"
+    },
+    {
+      "path": "ohlcv/okx/SKDD_USDT_USDT.json.gz",
+      "sha256": "67f137a9ef8339776ee764aed44c9a7a7f7f54e7b8889564bf5709268dd2fa29"
+    },
+    {
+      "path": "ohlcv/okx/SKHYNIX_USDT_USDT.json.gz",
+      "sha256": "e0783df31100ae14277ed4a20021915fa43abb600b72b49342755c575c39bf49"
+    },
+    {
+      "path": "ohlcv/okx/SKHY_USDT_USDT.json.gz",
+      "sha256": "1dc9a902e37909637b97f26f8ebb530fe3ad135bdf1dc686d255b1642da4bc10"
+    },
+    {
+      "path": "ohlcv/okx/SKUU_USDT_USDT.json.gz",
+      "sha256": "da4209645a69f700540331155d1ed494e1c3dca6643088a0b1d629956c563b56"
+    },
+    {
+      "path": "ohlcv/okx/SLX_USDT_USDT.json.gz",
+      "sha256": "ee9cf5bb9499e910bc54eb4c7e3ba3aa68f53d1c35a7dd1c5af858ae5c405fed"
+    },
+    {
+      "path": "ohlcv/okx/SNXX_USDT_USDT.json.gz",
+      "sha256": "f2b83fa40cb42a39a485526cfb4181be4eeea2555fe2c3300a9ff6659f31c7af"
+    },
+    {
+      "path": "ohlcv/okx/SOON_USDT_USDT.json.gz",
+      "sha256": "cec42afd41593fad4dde1579c2856e5c3a524ff289932c54915add585a47e9cb"
+    },
+    {
+      "path": "ohlcv/okx/SOXL_USDT_USDT.json.gz",
+      "sha256": "647bb710ab96f8fe88cbed5d7ea406c4be8a26e6372653fd89eaf16c6588fd61"
+    },
+    {
+      "path": "ohlcv/okx/SOXS_USDT_USDT.json.gz",
+      "sha256": "bcdbb407b83a463922f3f9b50d8231468f7faa862e99327cf0cc2441d8bdd484"
+    },
+    {
+      "path": "ohlcv/okx/STABLE_USDT_USDT.json.gz",
+      "sha256": "c4ee07eafbdab5cd7f478a1450e05d8585467c8ed2770002d313299bc420d4d3"
+    },
+    {
+      "path": "ohlcv/okx/STRC_USDT_USDT.json.gz",
+      "sha256": "efd91f0ba1a110509d1f2e86be8ea90aea773557b66e532bfd4f136514b6a4fb"
+    },
+    {
+      "path": "ohlcv/okx/TRX_USDT_USDT.json.gz",
+      "sha256": "5667bd80dd0d3a80c05f727e8934cbc7af631cd5143625504ed104ae4a9147e6"
+    },
+    {
+      "path": "ohlcv/okx/TSM_USDT_USDT.json.gz",
+      "sha256": "4ab87028680bf2a75cadefe378a1f48b22dbefe3ca1e826fff82426e78eaa821"
+    },
+    {
+      "path": "ohlcv/okx/TWLO_USDT_USDT.json.gz",
+      "sha256": "63a2d5c5e7466b1bb9b225dc79315c6b93b926eae81c5b7dc980f01f44c87a83"
+    },
+    {
+      "path": "ohlcv/okx/UMA_USDT_USDT.json.gz",
+      "sha256": "48b44ed1475d7c648b69a736f1b6622cac2228e49e33ca180985fb936234022f"
+    },
+    {
+      "path": "ohlcv/okx/UNH_USDT_USDT.json.gz",
+      "sha256": "92db7af5c7fdbe93ea0cbc909e901992175696acaa8b7cf3ab967de2df5125e6"
+    },
+    {
+      "path": "ohlcv/okx/UNITREE_USDT_USDT.json.gz",
+      "sha256": "8b5261eabbc8e016e0e5cfa5c439a71e3ccfd22d7e0bd7f9379d12ef9bbf5245"
+    },
+    {
+      "path": "ohlcv/okx/UP_USDT_USDT.json.gz",
+      "sha256": "c13858b9a5a83f42d7b886fc2e58adbd9d1d67d443ae8027e0c6504f79c3f037"
+    },
+    {
+      "path": "ohlcv/okx/UVXY_USDT_USDT.json.gz",
+      "sha256": "15be31bf98f48c273f0e8b5dd44f563aa271c007ac33c78b0c596dc18a41246f"
+    },
+    {
+      "path": "ohlcv/okx/VANA_USDT_USDT.json.gz",
+      "sha256": "cd91fbc33d0641a0b30a788114b41b81587aea26234abba382e94333b63f565a"
+    },
+    {
+      "path": "ohlcv/okx/WAL_USDT_USDT.json.gz",
+      "sha256": "f3a26753dee2ccf6a0cc9c394634c49f11894f8b4d9d076820752947018993d2"
+    },
+    {
+      "path": "ohlcv/okx/WCT_USDT_USDT.json.gz",
+      "sha256": "81f9defedd02f34d598281c5f0a500d130477de13074c0b19157959c7ebee50a"
+    },
+    {
+      "path": "ohlcv/okx/WEN_USDT_USDT.json.gz",
+      "sha256": "f431bb4d43d13c0a3dde90c88cef2c0cf0ab3b12f115be1ac4ee2beb5970f49b"
+    },
+    {
+      "path": "ohlcv/okx/WET_USDT_USDT.json.gz",
+      "sha256": "d40f08e34ac6465c92732ef117115930e496fd4c704b63559d2b2f6e35362c40"
+    },
+    {
+      "path": "ohlcv/okx/WLFI_USDT_USDT.json.gz",
+      "sha256": "d9906df90801cc3d6bb32ea8f9836b4bb8de36b8c99acf0231a46a28d194706a"
+    },
+    {
+      "path": "ohlcv/okx/XOM_USDT_USDT.json.gz",
+      "sha256": "e7ed2cd2859aeeba06822ba5fd8835a6f1e1e81ebbccffce0e10cbaffc7445de"
+    },
+    {
+      "path": "ohlcv/okx/YB_USDT_USDT.json.gz",
+      "sha256": "93c871a0cddcfc7992da52f2120960f7bb3cf5797dce6bcb911b90d4e9cfe996"
+    },
+    {
+      "path": "ohlcv/okx/ZETA_USDT_USDT.json.gz",
+      "sha256": "9c924db0f4e53e3f6865c0619286fd2c1e45070810374b944f78bbdd1730e31a"
+    },
+    {
+      "path": "ohlcv/okx/ZHIPU_USDT_USDT.json.gz",
+      "sha256": "1cf8d29903079eb2de59b81cf289eaecb2198ef09d21156646807acd1c50f2eb"
+    },
+    {
+      "path": "ohlcv/okx/ZHONGJI_USDT_USDT.json.gz",
+      "sha256": "80737de85d9a6848b63c231bbd6334b5e63795788d6a19a881719ea5a1e9bf72"
+    },
+    {
+      "path": "ohlcv/okx/ZIL_USDT_USDT.json.gz",
+      "sha256": "1405bc44ced49f5c16aef5b858f76e43c5395ac91776657fba86e055c2caaf49"
+    },
+    {
+      "path": "ohlcv/okx/ZKP_USDT_USDT.json.gz",
+      "sha256": "d6413c565da86e050d1f0225fcb219cb357a57124075e6b6401f98048907a1d4"
+    }
+  ]
+}
