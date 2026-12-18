@@ -4,6 +4,7 @@
 
 ## 文件
 
+- [五所跨所资金费套利研究交接](research-handoff.md)可单独交给其他模型，包含原始问题、实验边界、复算示例和独立验证任务。
 - [分钟回放与实测结论](minute-capture.md)汇总榜首、分批、价差、预测误差、流动性、入场延迟与资金占用。另见[小时换仓](carry-rotation.md)、[配对容量](minute-capacity.md)、[金额回放](sized-capture.md)和 [Gate 审计](gate-audit.md)。
 - [`high-apr-funding-arbitrage-playbook.md`](./high-apr-funding-arbitrage-playbook.md)
   - 主手册：APR/结算 bps 换算、四种策略模式、候选硬闸门、执行、退出、ADL、数据和当前默认决定。
