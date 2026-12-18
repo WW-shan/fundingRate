@@ -4,6 +4,7 @@
 
 ## 文件
 
+- [分钟回放与实测结论](minute-capture.md)汇总榜首、分批、价差、预测误差、流动性、入场延迟与资金占用。另见[小时换仓](carry-rotation.md)、[配对容量](minute-capacity.md)、[金额回放](sized-capture.md)和 [Gate 审计](gate-audit.md)。
 - [`high-apr-funding-arbitrage-playbook.md`](./high-apr-funding-arbitrage-playbook.md)
   - 主手册：APR/结算 bps 换算、四种策略模式、候选硬闸门、执行、退出、ADL、数据和当前默认决定。
 - [`high-apr-180d-cashflow-backtest.md`](./high-apr-180d-cashflow-backtest.md)

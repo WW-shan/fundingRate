@@ -1,0 +1,8 @@
+{
+  "configs": 5184,
+  "sha256": {
+    "adaptive_capture_summary.csv.gz": "9e60a4ac6ecee56fabac6dd3f7f396d01b69d4707f1313888b132f61cb2cb61f",
+    "minute_signals.csv": "35f747899ddd1df408e596e97fa2b5b135b32836312b47998f6782f6cc3c744f",
+    "assembly_manifest.csv": "0835eb01b831ac1f18aa97fb2453ca0946f2a326f1e323a8111e21600d1c2bb8"
+  }
+}

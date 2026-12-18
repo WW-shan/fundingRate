@@ -1,0 +1,26 @@
+{
+  "signals": 1356,
+  "participation": 0.01,
+  "sizes_usd": [
+    25,
+    50,
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000
+  ],
+  "entry_batches": [
+    1,
+    8,
+    30
+  ],
+  "special_core_rule": "forecast>=36bps, historical persistence true, T-45 prior-close basis within +/-200bps; compare T-45_strict (single entry attempt) and T-45_retry; exits retry from T+1",
+  "input_sha256": "35f747899ddd1df408e596e97fa2b5b135b32836312b47998f6782f6cc3c744f",
+  "assembly_manifest_sha256": "0835eb01b831ac1f18aa97fb2453ca0946f2a326f1e323a8111e21600d1c2bb8",
+  "contract_specs_sha256": "7ff30be9baa3d1a7da317c65fe17ca0c267164646c78d345fd5becb2b492a0a5",
+  "event_sha256": "0d15140a87717305c090a9583e045a8ae3794b656f46e3cc82b00b908951607f",
+  "summary_sha256": "dd0c0c50c2ad7c9811c60335cddea1ef280d68f71daddc615564c9c45debbea6",
+  "semantics": "1m volume participation upper bound; equal paired base; unsettled residuals excluded from realized PnL; isolated signal replay"
+}

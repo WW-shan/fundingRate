@@ -1,0 +1,26 @@
+{
+  "windows_utc": {
+    "train": [
+      "2026-09-19T00:00:00Z",
+      "2026-11-23T19:00:00Z"
+    ],
+    "bridge_seen": [
+      "2026-11-24T06:00:00Z",
+      "2026-11-30T14:00:00Z"
+    ],
+    "test_seen": [
+      "2026-12-01T00:00:00Z",
+      "2026-12-10T16:00:00Z"
+    ]
+  },
+  "scenario_windows": 810,
+  "input_manifest_sha256": "0835eb01b831ac1f18aa97fb2453ca0946f2a326f1e323a8111e21600d1c2bb8",
+  "outputs_sha256": {
+    "carry_rotation_events.csv.gz": "ab40f599156b773c93a1a0dbbca921386be2271f74d2c265d0d2f1db13fc5807",
+    "carry_rotation_summary.csv": "d8a189a12f8fa1e4dc8efaa701fe6ad201d16e4f1927a8467c3404f0d72f93bf"
+  },
+  "units": "bps per average leg, fixed size, no wallet simulation",
+  "signal": "last settled APR difference >=1000%, prior day turnover >=500k per leg",
+  "execution": "next hourly open, reserve through exit fill, one entry per consecutive eligible pair run",
+  "audit": "net metrics use strict trades except all_priced_net36_sum, missing data never change selection"
+}

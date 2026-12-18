@@ -1,0 +1,87 @@
+{
+  "cache_sha256": "5c0700b3b8e935d8dd17aa1ee19a0f3753cdd10d87e58f41c3ca68e505953f71",
+  "coverage": {
+    "binance": {
+      "absent_windows": 0,
+      "complete_windows": 697,
+      "hour_ohlc_equal": 925,
+      "hour_ohlc_equal_excluding_zero_volume": 4,
+      "missing_unique_minutes": 0,
+      "no_hourly_reference": 47,
+      "symbols": 79,
+      "unique_minutes": 61211,
+      "windows": 697,
+      "zero_volume_unique_minutes": 602
+    },
+    "bitget": {
+      "absent_windows": 0,
+      "complete_windows": 773,
+      "hour_ohlc_equal": 1061,
+      "missing_unique_minutes": 0,
+      "no_hourly_reference": 7,
+      "symbols": 64,
+      "unique_minutes": 66797,
+      "windows": 773,
+      "zero_volume_unique_minutes": 9241
+    },
+    "bybit": {
+      "absent_windows": 0,
+      "complete_windows": 974,
+      "hour_ohlc_equal": 1371,
+      "missing_unique_minutes": 0,
+      "no_hourly_reference": 14,
+      "symbols": 68,
+      "unique_minutes": 86642,
+      "windows": 974,
+      "zero_volume_unique_minutes": 234
+    },
+    "gate": {
+      "absent_windows": 0,
+      "complete_windows": 406,
+      "hour_ohlc_equal": 584,
+      "hour_ohlc_mismatch": 1,
+      "incomplete_hour": 129,
+      "missing_source_minutes": 0,
+      "missing_unique_minutes": 1258,
+      "no_hourly_reference": 6,
+      "source_covered_no_bar_minutes": 1258,
+      "symbols": 55,
+      "unique_minutes": 43812,
+      "windows": 514,
+      "zero_volume_unique_minutes": 0
+    },
+    "okx": {
+      "absent_windows": 0,
+      "complete_windows": 676,
+      "hour_ohlc_equal": 866,
+      "hour_ohlc_equal_excluding_zero_volume": 11,
+      "missing_unique_minutes": 0,
+      "no_hourly_reference": 29,
+      "symbols": 48,
+      "unique_minutes": 56395,
+      "windows": 676,
+      "zero_volume_unique_minutes": 3547
+    }
+  },
+  "hash_method": "Ordered by (exchange,symbol,target_ms), hash UTF-8 lines of relative path, space, file SHA256 or missing, LF.",
+  "mismatches": [
+    {
+      "exchange": "gate",
+      "hour_ms": 1796328000000,
+      "hourly_ohlc": [
+        12.5589,
+        13.6841,
+        11.0629,
+        13.1384
+      ],
+      "minute_ohlc": [
+        12.5589,
+        13.6841,
+        11.0629,
+        13.1436
+      ],
+      "symbol": "EVAA/USDT:USDT"
+    }
+  ],
+  "signals_sha256": "35f747899ddd1df408e596e97fa2b5b135b32836312b47998f6782f6cc3c744f"
+}

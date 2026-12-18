@@ -1,5 +1,20 @@
 # 研究结果工件
 
+## 五所高 APR 分钟回放
+
+[研究报告](../minute-capture.md)列出筛选逻辑、收益拆解、已知数据差异与复现步骤。[小时换仓](../carry-rotation.md)另列 270 个配置。分钟实验在已研究过的区间继续筛选，不能当成新的独立验证。
+
+- [冻结信号](minute_signals.csv)与[数据审计](minute_history_audit.json)可按信号行号关联各逐笔文件。
+- [固定排程](minute_capture_summary.csv.gz)附带[部分规则的逐笔对比](minute_capture_events.csv.gz)。[逐批重检](adaptive_capture_summary.csv.gz)保留所有 5,184 个配置的分段汇总。
+- [候选延迟](candidate_delay_summary.csv)、[逐笔](candidate_delay_events.csv)、[活跃日](candidate_daily.csv)及[整日重采样](candidate_day_bootstrap.csv)用于等名义检验。
+- [金额与执行压力](candidate_size_stress.csv.gz)保留 4,816 个配置。[对应逐笔](candidate_size_events.csv.gz)限 1% 参与率、零额外延迟。
+
+## 分钟成交量约束的已实现损益
+
+见[按分钟成交量约束的容量损益回放](../sized-capture.md)。该回放把 1% 分钟成交量参与率应用于每笔配对基础币数量，并单列未平仓残量；容量仅为历史成交量上限代理。
+
+结算前多批进场和结算后分批退出的成交额敏感性见[分钟级名义容量代理](../minute-capacity.md)，使用五所1,356个榜首时点和0.1%/1%/5%成交额参与率。逐点事件、规则汇总和合约单位元数据分别保存在 minute_capacity_events.csv.gz、minute_capacity_summary.csv 和 minute_capacity_metadata.json；该容量结果不等于真实成交或已实现收益。
+
 本目录保存研究结果，不包含完整原始行情。当前参数证据见[轮换情景网格回放](../rotation-scenario-grid.md)；早期 30/180 天和旧成交额口径只保留作历史记录。
 
 ## 1. APR 与单次结算换算

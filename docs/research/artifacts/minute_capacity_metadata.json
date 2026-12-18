@@ -1,0 +1,1390 @@
+{
+  "venue_contract_metadata": {
+    "binance|1000CAT/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ACE/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ACN/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|AGPU/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|AKE/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ALT/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ARIA/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ARK/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ARTY/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|BAC/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|BARD/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|BIGTIME/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|BIRB/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|BLUR/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|BREV/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|BTW/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|BULLA/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|BX/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|COST/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|CYBER/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|DELL/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|EDEN/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ERA/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|EVAA/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|EWY/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|EWZ/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|FRHC/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|GS/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|HANMI/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|HUMA/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|IBM/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|INIT/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|IOST/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|IRYS/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|JCT/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|JPM/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|KAIA/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|LSK/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ME/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|MSTU/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|NKE/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|NMR/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|NOK/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ONE/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ORCL/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|PFE/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|POWR/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|Q/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|QCOM/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|RARE/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|RSR/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|SAMSUNG/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|SAND/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|SKHY/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|SKHYNIX/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|SOPH/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|STRC/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|T/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|TAIKO/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|TLM/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|TSM/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|TWST/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|UNH/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|UNITREE/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|XOM/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ZETA/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ZHONGJI/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "binance|ZKC/USDT:USDT": {
+      "unit": "base",
+      "source": "Binance exchangeInfo; 1m klines volume is base asset quantity"
+    },
+    "bitget|1000CAT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|ACE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|AGPU/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|AKE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|ARIA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|ARK/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|ARTY/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|AXIS/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|BABY/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|BAC/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|BARD/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|BIRB/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|BLUR/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|BREV/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|BTW/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|BX/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|COST/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|CVC/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|DOOD/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|ERA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|EUL/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|EVAA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|EWZ/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|FRHC/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|H100/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|HANMI/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|HUMA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|INIT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|IOST/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|IRYS/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|KAIA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|KAT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|LSK/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|MEME/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|MOVE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|MSTU/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|NKE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|NMR/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|OGN/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|ONE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|ORCL/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|Q/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|QTUM/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|RARE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|SAMSUNG/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|SAND/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|SIREN/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|SOPH/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|STRC/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|T/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|THE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|TSM/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|TWST/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|UNITREE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|VANA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|ZETA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bitget|ZKC/USDT:USDT": {
+      "unit": "base",
+      "source": "Bitget history-candles baseVol field (volume at index 5)"
+    },
+    "bybit|1000CAT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|ACE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|AKE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|ANIME/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|API3/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|ARK/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|AXIS/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|BARD/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|BERA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|BIGTIME/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|BIRB/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|BLUR/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|BMT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|BREV/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|BTW/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|COST/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|CT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|CVC/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|CYBER/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|DOOD/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|EDEN/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|ENSO/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|ERA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|EUL/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|EVAA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|EWT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|EWY/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|HEI/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|HUMA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|INIT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|IOST/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|IRYS/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|JCT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|JPM/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|KAIA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|KAT/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|KAVA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|LSK/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|MAGIC/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|ME/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|MEME/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|MOODENG/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|MOVE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|MUU/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|NMR/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|OGN/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|ORDER/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|PARTI/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|POWR/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|Q/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|QTUM/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|RARE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|RLC/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|RSR/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|SAND/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|SOPH/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|T/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|TAIKO/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|THE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|TLM/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|UNITREE/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|VANA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|XOM/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|ZETA/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "bybit|ZKC/USDT:USDT": {
+      "unit": "base",
+      "source": "Bybit linear kline volume is base coin quantity"
+    },
+    "gate|ALT/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|API3/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|ARK/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|BIRB/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|BLUR/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|BMT/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|BREV/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|BTW/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|BULLA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|COST/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.001,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|CYBER/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.1,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|EDEN/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|ERA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|EUL/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|EVAA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|EWT/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.01,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|EWZ/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.1,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|HEI/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|HUMA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|IBM/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.01,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|INIT/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|IOST/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|IRYS/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|KAIA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|KAVA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|LSK/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|MAGIC/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|MEME/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|MUU/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.001,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|NES/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|NMR/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.1,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|ONE/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|ORDER/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|Q/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|QCOM/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.01,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|RARE/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|RLC/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|SIREN/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|SKHY/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.01,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|SKHYNIX/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.001,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|SOPH/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|THE/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|ZETA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|ZHONGJI/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.01,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "gate|ZKC/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "base",
+      "source": "Gate public contract quanto_multiplier; aggregate trades volume is contracts"
+    },
+    "okx|ACN/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "ACN",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|AKE/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "AKE",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|ANIME/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "ANIME",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|AXIS/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "AXIS",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|BABY/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "BABY",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|BARD/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "BARD",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|BERA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.1,
+      "multiplier_ccy": "BERA",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|BIGTIME/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "BIGTIME",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|BLUR/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "BLUR",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|BREV/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "BREV",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|BTW/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "BTW",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|CT/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "CT",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|DELL/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "DELL",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|DOOD/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1000.0,
+      "multiplier_ccy": "DOOD",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|EDEN/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "EDEN",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|ENSO/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "ENSO",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|EWY/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "EWY",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|EWZ/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "EWZ",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|GS/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "GS",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|H100/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "H100",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|HUMA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "HUMA",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|INIT/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "INIT",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|IOST/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1000.0,
+      "multiplier_ccy": "IOST",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|IRYS/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "IRYS",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|KAT/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "KAT",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|ME/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "ME",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|MEME/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "MEME",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|MOODENG/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "MOODENG",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|MOVE/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "MOVE",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|NES/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "NES",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|NMR/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 0.1,
+      "multiplier_ccy": "NMR",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|NOK/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "NOK",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|ONE/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 100.0,
+      "multiplier_ccy": "ONE",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|PARTI/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "PARTI",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|PFE/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "PFE",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|QTUM/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "QTUM",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|SAND/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "SAND",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|SKHYNIX/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "SKHYNIX",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|STRC/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "STRC",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|UNH/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "UNH",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|UNITREE/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 1.0,
+      "multiplier_ccy": "UNITREE",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    },
+    "okx|ZETA/USDT:USDT": {
+      "unit": "contracts",
+      "multiplier": 10.0,
+      "multiplier_ccy": "ZETA",
+      "source": "OKX public instruments ctVal/ctValCcy; candle vol is contracts"
+    }
+  },
+  "contract_specs_used": 277,
+  "contract_specs_missing": 0,
+  "metadata_note": "current official specs applied to archived volume; multiplier/history may have changed; missing symbol specs are excluded",
+  "ohlcv_unit_provenance": {
+    "binance": "fapi kline field 5 base quantity",
+    "okx": "history candle field 5 contracts \u00d7 ctVal \u00d7 price if ctValCcy base",
+    "bybit": "linear kline field 5 base quantity",
+    "gate": "trade aggregation abs(size) contracts \u00d7 quanto_multiplier \u00d7 price",
+    "bitget": "mix history candle field 5 baseVol"
+  },
+  "participation_rates": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "entry_checkpoints": "N evenly spaced minutes from T-30 through T-1 inclusive; equal tranche targets; paired fill capped by smaller venue turnover each checkpoint",
+  "exit_checkpoints": "one order at T+5 or five equal tranches at T+1..T+5; each paired tranche is capped by the smaller venue turnover",
+  "sample_coverage": {
+    "gate": {
+      "windows": 352,
+      "cache_windows": 352,
+      "minute_rows": 44678,
+      "unrepresented_minutes": 1434,
+      "zero_volume_minutes": 0
+    },
+    "okx": {
+      "windows": 475,
+      "cache_windows": 475,
+      "minute_rows": 62225,
+      "unrepresented_minutes": 0,
+      "zero_volume_minutes": 5577
+    },
+    "binance": {
+      "windows": 492,
+      "cache_windows": 492,
+      "minute_rows": 64452,
+      "unrepresented_minutes": 0,
+      "zero_volume_minutes": 707
+    },
+    "bitget": {
+      "windows": 553,
+      "cache_windows": 553,
+      "minute_rows": 72443,
+      "unrepresented_minutes": 0,
+      "zero_volume_minutes": 13899
+    },
+    "bybit": {
+      "windows": 840,
+      "cache_windows": 840,
+      "minute_rows": 110040,
+      "unrepresented_minutes": 0,
+      "zero_volume_minutes": 265
+    }
+  },
+  "candidate_signals_by_window": {
+    "train": 989,
+    "gap": 144,
+    "seen": 135,
+    "late": 88
+  },
+  "signals_censored_missing_contract_specs_by_window": {
+    "train": 0,
+    "gap": 0,
+    "seen": 0,
+    "late": 0
+  },
+  "signals_censored_missing_minute_cache_by_window": {
+    "train": 0,
+    "gap": 0,
+    "seen": 0,
+    "late": 0
+  },
+  "one_percent_eight_entry_split5_roundtrip_capacity_at_5k_target": {
+    "n": 1356,
+    "mean_usd": 993.5236303198488,
+    "median_usd": 336.4558267225,
+    "p10_usd": 3.3041833,
+    "p25_usd": 39.8984860575,
+    "p75_usd": 1235.434575275,
+    "p90_usd": 3474.613556449
+  },
+  "one_percent_eight_entry_split5_uncensored_capacity_upper_bound": {
+    "n": 1356,
+    "mean_usd": 1459.2095803240968,
+    "median_usd": 336.4558267225,
+    "p10_usd": 3.3041833,
+    "p25_usd": 39.8984860575,
+    "p75_usd": 1239.8917231500002,
+    "p90_usd": 4094.44335145
+  },
+  "caveats": [
+    "volume participation proxy only, not order-book depth or maker queue fill",
+    "current contract multipliers may differ from historical",
+    "does not model fees, slippage, partial-leg exposure, minimum order size or margin",
+    "target cohort is only hourly slot-1 high-APR candidates from existing archive"
+  ],
+  "input_sha256": {
+    "signals": "35f747899ddd1df408e596e97fa2b5b135b32836312b47998f6782f6cc3c744f",
+    "gate_coverage": "078e376b46aa1d98cdf984af1be099d200d784a17154ef76d848b292842a7f70"
+  },
+  "output_sha256": {
+    "minute_capacity_events.csv.gz": "71b94b98da3c552fd5737f98228a4eaf36be884b3ca48935ce70dbd4a6eb3877",
+    "minute_capacity_summary.csv": "e9462af65c47db5874209bfe92fd996a4852e289113d1a2de4607590974f2108"
+  }
+}
