@@ -50,6 +50,8 @@
 - `replay_settlement_count_metadata.json`：数据归档与输出哈希、窗口和模型定义。
 - `replay_settlement_hold_summary.csv` 与 `replay_settlement_hold_events.csv.gz`：配对退出对照，忽略已结算费率差翻负，持有到两腿结算目标或最长持仓；另有 `replay_settlement_hold_metadata.json`。
 - `replay_settlement_risk_summary.csv` 与 `replay_settlement_risk_events.csv.gz`：在上述持有策略上叠加25/50/100bps配对价格止损的96个规则；`replay_settlement_risk_metadata.json` 说明使用的小时收盘/下小时开盘代理及哈希。
+- `funding_persistence_next_settlement.csv`：五所全市场单腿已结算费率诊断，按当前 APR、交易所、结算间隔与训练/已看过的测试窗口统计下一结算方向和幅度持续情况；它不是配对交易利润回测。
+- `funding_persistence_metadata.json`：排程聚簇、as-of 预测定义、输入和结果哈希及序列相关/窗口限制。
 - [`replay_ohlcv_coverage.md`](replay_ohlcv_coverage.md)：校正后全市场高 APR 候选腿的价格覆盖；[`replay_corrected_source_manifest.csv`](replay_corrected_source_manifest.csv)：8,492 个文件的哈希清单。
 
 目前没有一条训练规则同时通过三个月收益稳健性筛选；两条冻结规则在独立测试期的 36bps 成本后均为负。成交额容量和逐所保证金压力只是公开数据代理，不能作为开仓金额建议。

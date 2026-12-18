@@ -1,0 +1,24 @@
+{
+  "source_archive_sha256": "9fe720e92af4672a6883b5177667cad9401e51e4ebbe7468176ee81f440bab4b",
+  "forecast_definition": "Use current settled funding rate and interval inferred only from prior schedule clusters to predict next schedule cluster rate. The future realized rate is outcome, not an input.",
+  "event_cluster": "Records within five minutes are grouped for schedule prediction; last record in each group represents the cluster rate.",
+  "high_apr_threshold_ratio": 10,
+  "windows": {
+    "train": [
+      "2026-09-19T00:00:00Z",
+      "2026-11-23T19:00:00Z"
+    ],
+    "test_seen": [
+      "2026-12-01T00:00:00Z",
+      "2026-12-10T16:00:00Z"
+    ]
+  },
+  "limitations": [
+    "single-contract signal diagnostic, not cross-exchange spread or profit backtest",
+    "observations are serially correlated within symbol and venue",
+    "test_seen window was previously examined and is not independent",
+    "settled rates are not the predicted rates shown before settlement"
+  ],
+  "result_sha256": "274604e678671757ed4826215394ab3a202a24630557449d4bb3768216fca5f9",
+  "result_bytes": 13224
+}
