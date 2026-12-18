@@ -121,6 +121,20 @@ def settlement_scenarios():
                        family='settlement_count')
 
 
+def settlement_hold_scenarios():
+    """Carry through APR decay/direction flips until N settlements or max hold.
+
+    Signal unavailability and the maximum 168-hour holding limit still exit.
+    This isolates the user's proposal to keep carrying after the APR spread
+    decays, rather than the default immediate direction-flip exit.
+    """
+    for entry, settlements, slots in product((10, 20, 50, 100), (1, 2, 3, 5), (1, 2)):
+        yield Scenario(entry_apr=entry, exit_apr=0, min_hold_h=1, max_hold_h=168,
+                       slots=slots, distinct_symbols=True, execution_delay_h=1,
+                       exit_mode=f'settlement_hold_{settlements}', confirmation_h=1,
+                       family='settlement_hold')
+
+
 class ReplayEngine:
     def __init__(self, market):
         self.market = market
@@ -247,12 +261,12 @@ class ReplayEngine:
                 reason = None
                 if not math.isfinite(signed):
                     reason = 'signal_unavailable'
-                elif signed < 0:
+                elif signed < 0 and not scenario.exit_mode.startswith('settlement_hold_'):
                     reason = 'direction_flip'
                 elif age >= scenario.max_hold_h:
                     reason = 'max_hold'
                 elif scenario.exit_mode.startswith('settlement_'):
-                    settlement_count = int(scenario.exit_mode.split('_')[1])
+                    settlement_count = int(scenario.exit_mode.split('_')[-1])
                     if (age >= scenario.min_hold_h
                             and self._both_legs_settled_n_times(position, timestamp, settlement_count)):
                         reason = 'settlement_count'
@@ -531,7 +545,7 @@ def main(argv=None):
     parser.add_argument('--entry-end', help='inclusive last entry-decision time; defaults to --end')
     parser.add_argument('--end', default='2026-12-17T16:00:00Z',
                         help='inclusive last position-management decision; execution prices must extend beyond it')
-    parser.add_argument('--mode', choices=('core','ablation','interaction','settlement','all'), default='core')
+    parser.add_argument('--mode', choices=('core','ablation','interaction','settlement','settlement_hold','all'), default='core')
     parser.add_argument('--limit', type=int, help='smoke-test only: first N scenarios')
     args = parser.parse_args(argv)
     start_ms, end_ms = _iso_ms(args.start), _iso_ms(args.end)
@@ -554,6 +568,8 @@ def main(argv=None):
         cases.extend(interaction_scenarios())
     if args.mode in ('settlement','all'):
         cases.extend(settlement_scenarios())
+    if args.mode in ('settlement_hold','all'):
+        cases.extend(settlement_hold_scenarios())
     if args.limit is not None:
         cases = cases[:args.limit]
     summaries, monthly = [], []
@@ -569,7 +585,7 @@ def main(argv=None):
                     event_writer=csv.DictWriter(f,fieldnames=list(row))
                     event_writer.writeheader()
                 event_writer.writerow(row)
-            costs = (21,36,50) if case.family in ('core','interaction','settlement_count') else (36,)
+            costs = (21,36,50) if case.family in ('core','interaction','settlement_count','settlement_hold') else (36,)
             for cost in costs:
                 summaries.append(dict(scenario_id=case_id,**summarize(events,case,cost,
                                       (int(market['times'][-1])-int(market['times'][0]))/HOUR_MS,engine.last_counts)))
@@ -595,7 +611,7 @@ def main(argv=None):
                     prices='missing entry, exit, funding-close or path candle invalidates selected event and full run; never substitute lower rank',
                     signal_gaps='signal_unavailable is a legitimate stale/unavailable-signal exit, not an invalid price cashflow event; counted separately with data_gaps_warning',
                     funding_coverage='funding_gap_audit flags unknown prior schedule or a settlement gap beyond prior interval staleness tolerance; may be interval changes or collection gaps; no missing payment is invented; complete means archived-price cashflows calculable, not proven gap-free history',
-                    threshold='exit requires signed spread < exit threshold; exactly zero remains open for exit=0; any negative signed spread exits immediately regardless of minimum hold',
+                    threshold='threshold mode exits below cutoff; negative signed spread exits immediately except settlement_hold, which continues through negative spread; unavailable signals and max holding time still exit in both settlement modes',
                     drawdown='realized only, grouped by exit timestamp; not a mark-to-market equity drawdown',
                     monthly='whole trade attributed to entry month, not settlement cashflow month',
                     censoring='window_end forces next-open exit; censored_n/sum and completed_n/sum are separately reported',

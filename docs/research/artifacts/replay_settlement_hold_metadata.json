@@ -1,0 +1,49 @@
+{
+  "source_archive_sha256": "9fe720e92af4672a6883b5177667cad9401e51e4ebbe7468176ee81f440bab4b",
+  "scenario_count": 32,
+  "windows": {
+    "train": {
+      "start": "2026-09-19T00:00:00Z",
+      "entry_end": "2026-11-23T19:00:00Z",
+      "end": "2026-11-30T19:00:00Z"
+    },
+    "test": {
+      "start": "2026-12-01T00:00:00Z",
+      "entry_end": "2026-12-10T16:00:00Z",
+      "end": "2026-12-17T16:00:00Z"
+    }
+  },
+  "settlements_per_leg": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "entry_apr_ratio": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "slots": [
+    1,
+    2
+  ],
+  "cost_bps": [
+    21,
+    36,
+    50
+  ],
+  "execution": "Last settled hourly signal, next-hour paired-open proxy, equal base quantity; count actual post-entry settlement events on EACH leg; next-hour exit after observing N events on both. Signal unavailable and max hold remain exits.",
+  "sha256": {
+    "replay_settlement_hold_summary.csv": {
+      "sha256": "a7d723ffb5d5c2599f4c0af3868812d14b924af65ad99d20838bfa63a38b6db1",
+      "bytes": 100852
+    },
+    "replay_settlement_hold_events.csv.gz": {
+      "sha256": "a811c2e3752953e7571c583151eb94aa8a5f248190102f86a3177a9c298c7b01",
+      "bytes": 413297
+    }
+  },
+  "interpretation": "Post-hoc diagnostic on previously inspected periods, not a fresh independent holdout. Direction-flip exit disabled; unavailable signal and 168-hour max hold still exit. Counts are settlement events, including payments, not guaranteed positive receipts. Changing exits changes later selections; this is an account-policy comparison, not matched-entry causal attribution."
+}
