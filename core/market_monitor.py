@@ -216,6 +216,10 @@ class MarketMonitor:
                         'apr_spread': apr_b - apr_a,
                         'abs_spread': abs(apr_b - apr_a),
                         'interval_mismatch': a.get('funding_interval') != b.get('funding_interval'),
+                        'futures_price_a': a.get('futures_price'),
+                        'futures_price_b': b.get('futures_price'),
+                        'spot_price_a': a.get('spot_price'),
+                        'spot_price_b': b.get('spot_price'),
                         'volume_a': vol_a,
                         'volume_b': vol_b,
                     })

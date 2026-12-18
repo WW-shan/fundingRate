@@ -1,6 +1,6 @@
 # 研究结果工件
 
-本目录保存研究结果，不包含完整原始行情（原始体量大且来自公开 API，按需重新拉取）。2026-12-18 的 180 天复测取代了早期 30 天结论作为当前参数依据。
+本目录保存研究结果，不包含完整原始行情。当前参数证据见[轮换情景网格回放](../rotation-scenario-grid.md)；早期 30/180 天和旧成交额口径只保留作历史记录。
 
 ## 1. APR 与单次结算换算
 
@@ -36,16 +36,19 @@
 - `funding_history_quality.csv`：各交易所、币种的历史记录断档与可清理范围。
 - `risk_envelope.csv`：单腿最大逆行、尾损，以及 2% 维持保证金假设下各杠杆的样本跌破次数。
 
-## 6. 全币种第一排名回测（当前权威结果）
+## 6. 校正后轮换情景网格（当前权威结果）
 
-- 完整方法与结论见 [`../all-symbol-top-rank-backtest.md`](../all-symbol-top-rank-backtest.md)。
-- `all_symbol_top_rank_summary.csv`：固定持有、动态退出、三档成本下的第一排名结果。
-- `all_symbol_top_rank_dynamic_capacity.csv`：候选动态规则的逐笔成交时间、资金费、价格和单腿风险。
-- `all_symbol_top_rank_coverage.csv`：五家交易所的数据文件和记录覆盖。
-- `all_symbol_threshold_exit_summary.csv`：退出阈值、持有上下限、单/双资金槽的完整参数网格。
-- `all_symbol_threshold_exit_candidate_events.csv`：当前单槽候选的逐笔收益、风险与成交时间。
+- 完整数据、筛选、训练/测试与风险解释见 [`../rotation-scenario-grid.md`](../rotation-scenario-grid.md)。
+- `replay_rotation_grid_summary.csv.gz`：两个时间窗 40,512 行成本/规则摘要，保留全部场景参数、收益分位数、费用、资金占用和数据审计。
+- `replay_rotation_grid_monthly.csv.gz`：所有场景按入场月的汇总。
+- `replay_rotation_selection.json` 与 `replay_rotation_frozen_comparisons.csv`：只按训练期冻结的两条交互过滤规则，以及未重选的独立测试表现。
+- `replay_rotation_selected_events.csv.gz`、`replay_rotation_selected_monthly.csv`：冻结规则逐笔、逐月数据。
+- `replay_rotation_capacity_grid.csv`、`replay_rotation_capacity_events.csv`：基于前一日 quote turnover 的容量代理。
+- `replay_rotation_margin_stress.csv`：独立钱包、杠杆、额外缓冲和维持保证金敏感性。它不模拟真实强平或 ADL。
+- `replay_rotation_analysis_metadata.json`：窗口、训练/测试输入 SHA-256、数据归档 manifest/audit 哈希与代理模型限制。
+- [`replay_ohlcv_coverage.md`](replay_ohlcv_coverage.md)：校正后全市场高 APR 候选腿的价格覆盖；[`replay_corrected_source_manifest.csv`](replay_corrected_source_manifest.csv)：8,492 个文件的哈希清单。
 
-从整张网格样本内挑出的动态最好组，36bps 成本、独立信号均值 +29.95bps；同币去重、一次一仓后均值 -0.08bps、p10 -123.81bps，去掉最大赢家后均值 -26.66bps。没有配置同时满足跨月、足够样本和尾部要求。
+目前没有一条训练规则同时通过三个月收益稳健性筛选；两条冻结规则在独立测试期的 36bps 成本后均为负。成交额容量和逐所保证金压力只是公开数据代理，不能作为开仓金额建议。
 
 ## 5. 当前盘口快照（2026-12-17 15:01 UTC）
 
@@ -58,7 +61,7 @@
 
 ## 7. 复现说明
 
-本轮研究脚本在开发机的临时目录中运行，使用了公开 API 和本地 CCXT；本目录保存结论和参数，不保存原始行情。后续正式实现应将采集、研究、回测作为可复现模块写入仓库。
+早期研究脚本在开发机临时目录中运行。本轮已将公开 API 补采、归档、轮换回放与风险分析模块保存到 `scripts/research/`，研究依赖见该目录的 `requirements.txt`，完整回放命令见[当前报告](../rotation-scenario-grid.md)。本目录保存结果、参数和哈希清单；完整原始行情及训练/测试逐笔输出另存到本项目 `data/research/fundingrate-replay-2026-12-18.tar.gz`，不随 Git 提交。
 
 ## 8. 重要限制
 

@@ -3,6 +3,8 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from config import ConfigManager
+from core.market_monitor import MarketMonitor
 from database import DatabaseManager
 
 
@@ -46,6 +48,44 @@ class FundingOpportunityArchiveTests(unittest.TestCase):
         self.assertEqual(records[0]["long_exchange"], "binance")
         self.assertAlmostEqual(float(records[0]["short_funding_rate"]), 3000 / 8760 * 8)
         self.assertAlmostEqual(float(records[0]["long_funding_rate"]), 1000 / 8760 * 8)
+
+    def test_archive_spread_follows_long_short_orientation_in_either_input_order(self):
+        rows = [self._row(10, 30), self._row(30, 10, "ETH/USDT:USDT")]
+        self.db.archive_funding_opportunities(1_800_001_234_567, rows)
+        records = self.db.execute_query(
+            "SELECT * FROM funding_opportunity_snapshots ORDER BY rank"
+        )
+        for record in records:
+            with self.subTest(symbol=record["symbol"]):
+                self.assertAlmostEqual(record["apr_spread"], 20)
+                self.assertAlmostEqual(
+                    record["apr_spread"], record["short_apr"] - record["long_apr"]
+                )
+                self.assertAlmostEqual(
+                    record["funding_rate_spread"],
+                    record["short_funding_rate"] - record["long_funding_rate"],
+                )
+                self.assertIsNone(record["long_futures_price"])
+
+    def test_monitor_to_archive_preserves_available_prices_on_the_oriented_legs(self):
+        monitor = MarketMonitor(ConfigManager(self.db), self.db, None)
+        data = {"BTC/USDT:USDT": {
+            "binance": {"funding_rate": .003, "funding_interval": 3_600_000,
+                        "futures_quote_volume": 2_000_000,
+                        "futures_price": 101, "spot_price": 100},
+            "okx": {"funding_rate": .001, "funding_interval": 3_600_000,
+                    "futures_quote_volume": 1_000_000,
+                    "futures_price": 99, "spot_price": 98},
+        }}
+        rows = monitor.build_cross_exchange_spreads(data)
+        self.db.archive_funding_opportunities(1_800_001_234_567, rows)
+        record = self.db.execute_query("SELECT * FROM funding_opportunity_snapshots")[0]
+        self.assertEqual(record["short_exchange"], "binance")
+        self.assertEqual(record["long_exchange"], "okx")
+        self.assertEqual(record["short_futures_price"], 101)
+        self.assertEqual(record["short_spot_price"], 100)
+        self.assertEqual(record["long_futures_price"], 99)
+        self.assertEqual(record["long_spot_price"], 98)
 
     def test_rescan_in_same_bucket_replaces_prior_snapshot(self):
         first = [self._row(1000, 3000)]

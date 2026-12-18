@@ -1,0 +1,275 @@
+{
+  "started_at_utc": "2026-12-17T21:46:16.424827+00:00",
+  "scope": "Temporary loopback deployment using real public market collection; no trading or notifications",
+  "isolated_database": true,
+  "temporary_logs": true,
+  "configured_exchanges": [
+    "binance",
+    "bitget",
+    "bybit",
+    "gate",
+    "okx"
+  ],
+  "poll_budget_seconds": 180,
+  "checks": {
+    "login_page": true,
+    "anonymous_api_rejected": true,
+    "anonymous_page_redirects_to_login": true,
+    "session_login": true,
+    "complete_live_collection_chain": true,
+    "archive_spread_orientation": true,
+    "archive_available_prices_preserved": true,
+    "process_stopped": true,
+    "loopback_port_closed": true,
+    "dotenv_unchanged": true,
+    "telegram_push_disabled_in_runtime_log": true,
+    "monitor_only_mode_in_runtime_log": true
+  },
+  "pages": {
+    "/": {
+      "http_status": 200,
+      "html": true
+    },
+    "/funding": {
+      "http_status": 200,
+      "html": true,
+      "all_three_funding_tabs": true
+    },
+    "/stablecoin": {
+      "http_status": 200,
+      "html": true
+    },
+    "/liquidations": {
+      "http_status": 200,
+      "html": true
+    },
+    "/alerts": {
+      "http_status": 200,
+      "html": true
+    }
+  },
+  "apis": {
+    "/api/status": {
+      "http_status": 200,
+      "json_success": null
+    },
+    "/api/health": {
+      "http_status": 200,
+      "json_success": null
+    },
+    "/api/summary": {
+      "http_status": 200,
+      "json_success": true
+    },
+    "/api/funding/apr?limit=10000": {
+      "http_status": 200,
+      "json_success": true,
+      "rows": 1818,
+      "total": 1818
+    },
+    "/api/funding/spreads?limit=1000": {
+      "http_status": 200,
+      "json_success": true,
+      "rows": 1000,
+      "total": 2136
+    },
+    "/api/basis?limit=1000": {
+      "http_status": 200,
+      "json_success": true,
+      "rows": 474,
+      "total": 474
+    },
+    "/api/stablecoins": {
+      "http_status": 200,
+      "json_success": true,
+      "rows": 435,
+      "total": 435
+    },
+    "/api/liquidations?limit=200": {
+      "http_status": 200,
+      "json_success": true,
+      "rows": 6,
+      "total": 6
+    },
+    "/api/liquidations/history?limit=80": {
+      "http_status": 200,
+      "json_success": true,
+      "rows": 6,
+      "total": 6
+    },
+    "/api/liquidations/windows?limit=2000": {
+      "http_status": 200,
+      "json_success": true,
+      "rows": 6,
+      "total": 6
+    },
+    "/api/alerts?limit=100": {
+      "http_status": 200,
+      "json_success": true,
+      "rows": 43,
+      "total": 43
+    },
+    "/api/alerts/stats": {
+      "http_status": 200,
+      "json_success": true
+    }
+  },
+  "issues": [],
+  "uncovered": [
+    "Browser JavaScript rendering and interaction",
+    "Private trading, balances, orders, fills, ADL and account liquidation",
+    "Telegram delivery (explicitly disabled)",
+    "Long-duration operation, process restart, injected exchange outages and recovery",
+    "Independent raw exchange response reconciliation beyond API-to-database comparison"
+  ],
+  "health": {
+    "components": {
+      "all_enabled_exchanges": true,
+      "data_collector": true,
+      "database": true,
+      "liquidation_monitor": true,
+      "market_data_fresh": true,
+      "market_monitor": true
+    },
+    "exchanges": [
+      "binance",
+      "bitget",
+      "bybit",
+      "gate",
+      "okx"
+    ],
+    "last_scan_age_seconds": 2.8,
+    "missing_exchanges": [],
+    "stale_funding_exchanges": [],
+    "stale_price_exchanges": [],
+    "status": "healthy",
+    "timestamp": 1797544045.79849
+  },
+  "collector": {
+    "mode": "monitor",
+    "status": "running",
+    "exchanges": [
+      "binance",
+      "okx",
+      "bybit",
+      "gate",
+      "bitget"
+    ],
+    "symbols_tracked": 1287,
+    "stablecoins_tracked": 396,
+    "last_scan_ts": 1797544042960
+  },
+  "liquidations": {
+    "running": true,
+    "active_exchanges": [
+      "binance",
+      "okx",
+      "bybit",
+      "gate",
+      "bitget"
+    ],
+    "active_exchange_count": 5,
+    "enabled_exchange_count": 5,
+    "required_active_sources": 2,
+    "symbols_tracked": 6,
+    "events_in_memory": 13
+  },
+  "arithmetic": {
+    "apr_rows_checked": 1818,
+    "apr_mismatches": 0,
+    "apr_sorted_by_absolute_value": true,
+    "ranked_exchanges": [
+      "binance",
+      "bitget",
+      "bybit",
+      "gate",
+      "okx"
+    ],
+    "spread_rows_checked": 1000,
+    "spread_mismatches": 0,
+    "spreads_sorted_by_absolute_value": true,
+    "basis_rows_checked": 474,
+    "basis_mismatches": 0,
+    "api_database_funding_rows_checked": 1818,
+    "api_database_funding_mismatches": 0
+  },
+  "archive_audit": {
+    "rows": 20,
+    "all_four_price_fields_null_rows": 3,
+    "signed_spread_disagrees_with_oriented_legs_rows": 0,
+    "source_price_fields_compared": 80,
+    "source_price_fields_available": 46,
+    "source_price_fields_missing": 34,
+    "archive_source_price_mismatches": 0
+  },
+  "database": {
+    "table_count": 10,
+    "funding_rates": 4134,
+    "market_prices_latest": 1692,
+    "stablecoin_prices": 435,
+    "funding_opportunity_snapshots": 20,
+    "alerts": 43,
+    "liquidation_minutes": 7,
+    "funding_exchanges": [
+      "binance",
+      "bitget",
+      "bybit",
+      "gate",
+      "okx"
+    ]
+  },
+  "process_exit_code": 0,
+  "log_counts": {
+    "error_lines": 0,
+    "warning_lines": 2
+  },
+  "external_side_effect_boundary": {
+    "public_market_network_requests": "Performed by unmodified collector",
+    "telegram": "Token and chat id forced empty; runtime disabled-message checked",
+    "orders": "Monitor-only application; no order endpoints exercised",
+    "packet_capture": "Not performed; no claim of zero public outbound traffic"
+  },
+  "archive_fix_validation": {
+    "before": {
+      "started_at_utc": "2026-12-17T21:36:34.649956+00:00",
+      "finished_at_utc": "2026-12-17T21:37:42.147520+00:00",
+      "status": "passed_with_coverage_limits",
+      "archive_audit": {
+        "rows": 20,
+        "all_four_price_fields_null_rows": 20,
+        "signed_spread_disagrees_with_oriented_legs_rows": 11
+      },
+      "checks": {
+        "login_page": true,
+        "anonymous_api_rejected": true,
+        "anonymous_page_redirects_to_login": true,
+        "session_login": true,
+        "complete_live_collection_chain": true,
+        "process_stopped": true,
+        "loopback_port_closed": true,
+        "dotenv_unchanged": true,
+        "telegram_push_disabled_in_runtime_log": true,
+        "monitor_only_mode_in_runtime_log": true
+      }
+    },
+    "after": {
+      "rows": 20,
+      "all_four_price_fields_null_rows": 3,
+      "signed_spread_disagrees_with_oriented_legs_rows": 0,
+      "source_price_fields_compared": 80,
+      "source_price_fields_available": 46,
+      "source_price_fields_missing": 34,
+      "archive_source_price_mismatches": 0
+    },
+    "interpretation": "New snapshots preserve existing source prices and orient APR spread as short minus long. Missing source prices remain NULL; prior stored prices cannot be reconstructed by this fix.",
+    "regression_tests": {
+      "command": "venv/bin/python -m unittest tests.test_funding_opportunity_archive tests.test_core -q",
+      "tests": 84,
+      "passed": true,
+      "red_green_observed": true
+    }
+  },
+  "elapsed_seconds": 70.98,
+  "finished_at_utc": "2026-12-17T21:47:27.406567+00:00",
+  "status": "passed_with_coverage_limits"
+}
