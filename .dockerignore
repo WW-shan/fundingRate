@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
+.venv/
 venv/
 ENV/
 env/
@@ -26,6 +27,9 @@ logs/
 *.swo
 
 # 测试
+tests/
+pytest.ini
+requirements-dev.txt
 .pytest_cache/
 .coverage
 htmlcov/
@@ -38,6 +42,7 @@ htmlcov/
 # 文档
 *.md
 docs/
+scripts/research/
 
 # 其他
 .DS_Store

@@ -129,7 +129,7 @@ class TelegramBot:
         """告警推送（由 AlertManager 回调）
 
         兼容两种入参：
-          - digest 字典: {'alerts': [...], 'count': N}，合并为一条汇总消息
+          - digest 字典 {'alerts': [...], 'count': N}，其中每个事件单独发送
           - 单条告警字典（旧接口）
         """
         if isinstance(payload, dict) and "alerts" in payload:

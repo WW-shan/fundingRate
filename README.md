@@ -2,6 +2,8 @@
 
 加密货币资金费率与锚定资产的**纯监控系统**（无交易功能）：多交易所公开数据采集 → 异常检测 → Telegram 推送 → Web 面板。
 
+[启动监控](#快速开始) · [运行测试](#测试) · [五所套利研究交接](docs/research/research-handoff.md) · [研究资料索引](docs/research/README.md)
+
 ## 功能
 
 - **资金费率 APR 排行**：Binance / OKX / Bybit / Gate / Bitget 全市场扫描，按每个币的真实结算周期线性年化。
@@ -64,7 +66,7 @@ APR = 单期费率 × (365 × 24 / 结算间隔小时)
 
 **降噪规则（v2）**
 
-- **汇总推送**：每轮扫描的所有待推送告警合并为一条 Telegram 消息，不再逐条发送。
+- 告警管理器每轮批量分发，Telegram **按事件逐条发送**。同一标的在多所出现的资金费率异常归为一个事件。
 - **分档推送**：同一 `(类型, 标的, 交易所)` 仅在首次出现、严重度跨档上升时推送；同档位持续存在时最长 24h 提醒一次（`push_reminder_cooldown`）。
 - **恢复重置**：异常连续 1h 未出现视为恢复，再次出现会重新推送（`push_reset_gap`）。
 - **基差阈值**：生成告警与 Telegram 推送默认均为 5%，适用于所有具备现货/永续配对的标的，包括股票代币；低于 5% 不生成基差告警（`basis_threshold`、`push_basis_threshold`）。跨发行商价差是独立告警类型，不使用该基差阈值。
@@ -158,8 +160,18 @@ fundingRate/
 ├── database/           # SQLite（最新快照 + 告警 + 有限历史）
 ├── config/             # 配置与锚定资产注册表
 ├── utils/              # 日志
+├── scripts/            # 公开接口对账与本地服务检查
+│   └── research/       # 历史行情采集、回放与审计
+├── docs/research/      # 研究交接、实验报告与结果文件
+├── tests/              # 监控和研究回归测试
 └── main.py
 ```
+
+## 跨所资金费率研究
+
+独立复核从[研究交接](docs/research/research-handoff.md)开始。文中的示例可以直接读取仓库里的[逐笔结果](docs/research/artifacts/README.md)，复算目标金额、实际模拟成交量和净收益。历史回放用当时已结算的费率估计下一期，可能与实时榜单的排名不同。
+
+从原始行情重跑时，先按下方测试说明安装开发依赖，再按[分钟回放复现步骤](docs/research/minute-capture.md#复现)恢复本机 `data/research/` 中的两个归档，或重新采集行情。原始行情不随 Git 分发。研究脚本和结果不打入监控服务镜像。
 
 ## 数据保留
 
@@ -172,8 +184,16 @@ fundingRate/
 
 ## 测试
 
+在项目根目录激活虚拟环境后，安装监控、回测和测试依赖。默认测试范围为 `tests/`，涵盖 unittest 用例和 pytest 函数用例。
+
 ```bash
-python -m unittest discover -s tests -v
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+以下对账脚本需要联网，按需单独运行。
+
+```bash
 python -X utf8 scripts/verify_all_exchanges.py
 python -X utf8 scripts/verify_each_exchange.py   # 五家逐所对账，任一失败返回非零
 ```
@@ -184,8 +204,10 @@ python -X utf8 scripts/verify_each_exchange.py   # 五家逐所对账，任一�
 
 ## 部署
 
+Compose 使用已有的外部网络 `deploy_sub2api-network`，并将本机 `.env` 只读挂载到容器。下面的命令用示例文件解析 Compose 配置，避免 Compose 把本机配置值中的美元符号当作变量引用。应用仍从挂载的 `.env` 读取配置。
+
 ```bash
-docker-compose up -d
+docker compose --env-file .env.example up -d
 ```
 
 健康检查：`GET /api/health`。

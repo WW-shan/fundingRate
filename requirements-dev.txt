@@ -1,0 +1,3 @@
+-r requirements.txt
+-r scripts/research/requirements.txt
+pytest>=9,<10

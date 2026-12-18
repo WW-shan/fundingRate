@@ -27,12 +27,15 @@ wheels/
 htmlcov/
 
 # Virtual Environment
+.venv/
 venv/
 ENV/
 env/
 
 # Environment variables
 .env
+.env.*
+!.env.example
 
 # Database
 *.db
