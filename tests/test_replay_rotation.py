@@ -175,6 +175,12 @@ class RotationTests(unittest.TestCase):
         self.assertEqual(len(set(cases)), 32)
         self.assertTrue(all(case.exit_mode.startswith('settlement_hold_') for case in cases))
 
+    def test_settlement_risk_grid_covers_stop_levels(self):
+        from scripts.research.replay_rotation import settlement_risk_scenarios
+        cases = list(settlement_risk_scenarios())
+        self.assertEqual(len(cases), 96)
+        self.assertEqual({case.basis_stop_bps for case in cases}, {25, 50, 100})
+
     def test_entry_end_manages_existing_hold_without_late_entries(self):
         Engine, Scenario = self.api()
         market = market_fixture([[[20,0]],[[20,0]],[[20,0]],[[20,0]],[[20,0]]])
@@ -267,6 +273,17 @@ class RotationTests(unittest.TestCase):
         event = Engine(market).replay(Scenario(entry_apr=5, max_hold_h=6,
                                                exit_mode='settlement_hold_2'))[0]
         self.assertEqual(event['exit_reason'], 'signal_unavailable')
+
+    def test_settlement_hold_basis_stop_exits_after_pair_price_loss(self):
+        Engine, Scenario = self.api()
+        market = market_fixture([[[20, 0]], [[-5, 0]], [[-5, 0]], [[-5, 0]]])
+        market['candles']['S0/USDT:USDT', 'e0'][HOUR_MS][3] = 102
+        market['candles']['S0/USDT:USDT', 'e1'][HOUR_MS][3] = 98
+        event = Engine(market).replay(Scenario(entry_apr=5, max_hold_h=6,
+                                               exit_mode='settlement_hold_2',
+                                               basis_stop_bps=100))[0]
+        self.assertEqual(event['exit_reason'], 'basis_stop')
+        self.assertEqual(event['exit_decision_ts'], 2 * HOUR_MS)
 
     def test_stale_signal_is_valid_exit_with_coverage_warning(self):
         from scripts.research.replay_rotation import summarize

@@ -40,6 +40,7 @@ class Scenario:
     volume_min_usd: float = 500_000
     volatility_max: float = math.inf
     basis_max_bps: float = math.inf
+    basis_stop_bps: float = math.inf
     family: str = 'core'
 
     def validate(self):
@@ -133,6 +134,20 @@ def settlement_hold_scenarios():
                        slots=slots, distinct_symbols=True, execution_delay_h=1,
                        exit_mode=f'settlement_hold_{settlements}', confirmation_h=1,
                        family='settlement_hold')
+
+
+def settlement_risk_scenarios():
+    """Carry through APR reversal but exit on signed pair-price loss.
+
+    Stops are evaluated from the latest fully closed hourly futures candles.
+    They are coarse backtest controls, not intrabar executable stop prices.
+    """
+    for entry, settlements, slots, stop in product(
+            (10, 20, 50, 100), (1, 2, 3, 5), (1, 2), (25, 50, 100)):
+        yield Scenario(entry_apr=entry, exit_apr=0, min_hold_h=1, max_hold_h=168,
+                       slots=slots, distinct_symbols=True, execution_delay_h=1,
+                       exit_mode=f'settlement_hold_{settlements}', confirmation_h=1,
+                       basis_stop_bps=stop, family='settlement_risk')
 
 
 class ReplayEngine:
@@ -234,6 +249,30 @@ class ReplayEngine:
                 return False
         return True
 
+    def _signed_pair_price_pnl_bps(self, position, decision_ts):
+        """Mark equal-base pair price PnL from entry open to last closed hour.
+
+        For short venue s and long venue l, pair price PnL is proportional to
+        (P_s_entry - P_l_entry) - (P_s_now - P_l_now).
+        """
+        si = position['si']
+        entry_ts = int(self.times[position['entry_i']]) + position['execution_delay_h'] * HOUR_MS
+        mark_ts = int(decision_ts) - HOUR_MS
+        values = []
+        for ei in (position['short'], position['long']):
+            candles = self.market['candles'].get((self.symbols[si], self.exchanges[ei]), {})
+            entry = candles.get(entry_ts, [None]*5)[0]
+            mark = candles.get(mark_ts, [None]*5)[3]
+            if entry is None or mark is None:
+                return math.nan
+            if not math.isfinite(float(entry)) or not math.isfinite(float(mark)) or entry <= 0 or mark <= 0:
+                return math.nan
+            values.append((float(entry), float(mark)))
+        basis_entry = values[0][0] - values[1][0]
+        basis_now = values[0][1] - values[1][1]
+        denominator = (values[0][0] + values[1][0]) / 2
+        return (basis_entry - basis_now) / denominator * 10000
+
     def replay(self, scenario, entry_end_ms=None):
         scenario.validate()
         if entry_end_ms is None:
@@ -265,12 +304,16 @@ class ReplayEngine:
                     reason = 'direction_flip'
                 elif age >= scenario.max_hold_h:
                     reason = 'max_hold'
-                elif scenario.exit_mode.startswith('settlement_'):
+                elif math.isfinite(scenario.basis_stop_bps):
+                    pair_price_pnl = self._signed_pair_price_pnl_bps(position, timestamp)
+                    if math.isfinite(pair_price_pnl) and pair_price_pnl <= -scenario.basis_stop_bps:
+                        reason = 'basis_stop'
+                if reason is None and scenario.exit_mode.startswith('settlement_'):
                     settlement_count = int(scenario.exit_mode.split('_')[-1])
                     if (age >= scenario.min_hold_h
                             and self._both_legs_settled_n_times(position, timestamp, settlement_count)):
                         reason = 'settlement_count'
-                elif age >= scenario.min_hold_h:
+                elif reason is None and age >= scenario.min_hold_h:
                     if scenario.exit_mode == 'threshold' and signed < scenario.exit_apr:
                         reason = 'spread_exit'
                     elif scenario.exit_mode.startswith('relative_') and signed < position['entry_spread'] * float(scenario.exit_mode.split('_')[1]):
@@ -545,7 +588,7 @@ def main(argv=None):
     parser.add_argument('--entry-end', help='inclusive last entry-decision time; defaults to --end')
     parser.add_argument('--end', default='2026-12-17T16:00:00Z',
                         help='inclusive last position-management decision; execution prices must extend beyond it')
-    parser.add_argument('--mode', choices=('core','ablation','interaction','settlement','settlement_hold','all'), default='core')
+    parser.add_argument('--mode', choices=('core','ablation','interaction','settlement','settlement_hold','settlement_risk','all'), default='core')
     parser.add_argument('--limit', type=int, help='smoke-test only: first N scenarios')
     args = parser.parse_args(argv)
     start_ms, end_ms = _iso_ms(args.start), _iso_ms(args.end)
@@ -570,6 +613,8 @@ def main(argv=None):
         cases.extend(settlement_scenarios())
     if args.mode in ('settlement_hold','all'):
         cases.extend(settlement_hold_scenarios())
+    if args.mode in ('settlement_risk','all'):
+        cases.extend(settlement_risk_scenarios())
     if args.limit is not None:
         cases = cases[:args.limit]
     summaries, monthly = [], []
@@ -585,7 +630,7 @@ def main(argv=None):
                     event_writer=csv.DictWriter(f,fieldnames=list(row))
                     event_writer.writeheader()
                 event_writer.writerow(row)
-            costs = (21,36,50) if case.family in ('core','interaction','settlement_count','settlement_hold') else (36,)
+            costs = (21,36,50) if case.family in ('core','interaction','settlement_count','settlement_hold','settlement_risk') else (36,)
             for cost in costs:
                 summaries.append(dict(scenario_id=case_id,**summarize(events,case,cost,
                                       (int(market['times'][-1])-int(market['times'][0]))/HOUR_MS,engine.last_counts)))

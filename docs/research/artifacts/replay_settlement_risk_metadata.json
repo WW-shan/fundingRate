@@ -1,0 +1,54 @@
+{
+  "source_archive_sha256": "9fe720e92af4672a6883b5177667cad9401e51e4ebbe7468176ee81f440bab4b",
+  "scenario_count": 96,
+  "windows": {
+    "train": {
+      "start": "2026-09-19T00:00:00Z",
+      "entry_end": "2026-11-23T19:00:00Z",
+      "end": "2026-11-30T19:00:00Z"
+    },
+    "test": {
+      "start": "2026-12-01T00:00:00Z",
+      "entry_end": "2026-12-10T16:00:00Z",
+      "end": "2026-12-17T16:00:00Z"
+    }
+  },
+  "settlements_per_leg": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "entry_apr_ratio": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "slots": [
+    1,
+    2
+  ],
+  "cost_bps": [
+    21,
+    36,
+    50
+  ],
+  "execution": "Last settled hourly signal, next-hour paired-open proxy, equal base quantity; count actual post-entry settlement events on EACH leg; next-hour exit after observing N events on both. Signal unavailable and max hold remain exits.",
+  "sha256": {
+    "replay_settlement_risk_summary.csv": {
+      "sha256": "45a70e771b7e9634817e3f36a7e28f84f69804d1e6dc9ef32a56b67e79448f37",
+      "bytes": 303391
+    },
+    "replay_settlement_risk_events.csv.gz": {
+      "sha256": "5b1a7f1b015cc4a9e7985ede106b557efac800014eb946689cc04bab55391e08",
+      "bytes": 1609197
+    }
+  },
+  "interpretation": "Hourly signed pair-price stop computed from entry open and most recently closed hourly futures closes. Stop order fills at next hourly open proxy; not an intrabar stop or book replay. No direction-flip exit; unavailable signal and 168-hour max hold remain.",
+  "basis_stop_bps": [
+    25,
+    50,
+    100
+  ]
+}
