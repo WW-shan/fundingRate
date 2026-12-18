@@ -158,6 +158,16 @@ class RotationTests(unittest.TestCase):
         self.assertEqual(identities, expected - prior)
         self.assertTrue(all(case.exit_apr < case.entry_apr for case in cases))
 
+    def test_settlement_scenario_grid_covers_declared_cross_product(self):
+        from scripts.research.replay_rotation import settlement_scenarios
+        cases = list(settlement_scenarios())
+        self.assertEqual(len(cases), 32)
+        self.assertEqual(len(set(cases)), 32)
+        self.assertEqual({case.entry_apr for case in cases}, {10, 20, 50, 100})
+        self.assertEqual({case.exit_mode for case in cases},
+                         {'settlement_1', 'settlement_2', 'settlement_3', 'settlement_5'})
+        self.assertEqual({case.slots for case in cases}, {1, 2})
+
     def test_entry_end_manages_existing_hold_without_late_entries(self):
         Engine, Scenario = self.api()
         market = market_fixture([[[20,0]],[[20,0]],[[20,0]],[[20,0]],[[20,0]]])
@@ -191,6 +201,34 @@ class RotationTests(unittest.TestCase):
         self.assertEqual(e['exit_decision_ts'],2*HOUR_MS)
         self.assertEqual(e['exit_ts'],4*HOUR_MS)
         self.assertEqual(e['exit_reason'],'direction_flip')
+
+    def test_settlement_count_exit_waits_for_both_legs_to_settle(self):
+        Engine, Scenario = self.api()
+        market = market_fixture([[[20, 0]], [[20, 0]], [[20, 0]], [[20, 0]],
+                                 [[20, 0]], [[20, 0]], [[20, 0]], [[20, 0]]])
+        market['funding']['S0/USDT:USDT', 'e0'] = (
+            np.array([2, 3]) * HOUR_MS, np.array([.001, .001]))
+        market['funding']['S0/USDT:USDT', 'e1'] = (
+            np.array([5, 6]) * HOUR_MS, np.array([.001, .001]))
+        event = Engine(market).replay(Scenario(entry_apr=5, max_hold_h=7,
+                                               exit_mode='settlement_2'))[0]
+        self.assertEqual(event['exit_reason'], 'settlement_count')
+        self.assertEqual(event['exit_decision_ts'], 6 * HOUR_MS)
+        self.assertEqual(event['hold_h'], 6)
+
+    def test_settlement_count_does_not_count_events_before_entry_fill(self):
+        Engine, Scenario = self.api()
+        market = market_fixture([[[20, 0]], [[20, 0]], [[20, 0]], [[20, 0]],
+                                 [[20, 0]], [[20, 0]], [[20, 0]]])
+        market['funding']['S0/USDT:USDT', 'e0'] = (
+            np.array([HOUR_MS, 2*HOUR_MS, 3*HOUR_MS]) , np.array([.001, .001, .001]))
+        market['funding']['S0/USDT:USDT', 'e1'] = (
+            np.array([HOUR_MS, 2*HOUR_MS, 3*HOUR_MS]) , np.array([.001, .001, .001]))
+        event = Engine(market).replay(Scenario(entry_apr=5, max_hold_h=5,
+                                               exit_mode='settlement_2'))[0]
+        self.assertEqual(event['exit_reason'], 'settlement_count')
+        self.assertEqual(event['exit_decision_ts'], 3 * HOUR_MS)
+        self.assertEqual(event['hold_h'], 3)
 
     def test_stale_signal_is_valid_exit_with_coverage_warning(self):
         from scripts.research.replay_rotation import summarize

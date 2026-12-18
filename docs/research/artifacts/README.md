@@ -46,6 +46,8 @@
 - `replay_rotation_capacity_grid.csv`、`replay_rotation_capacity_events.csv`：基于前一日 quote turnover 的容量代理。
 - `replay_rotation_margin_stress.csv`：独立钱包、杠杆、额外缓冲和维持保证金敏感性。它不模拟真实强平或 ADL。
 - `replay_rotation_analysis_metadata.json`：窗口、训练/测试输入 SHA-256、数据归档 manifest/audit 哈希与代理模型限制。
+- `replay_settlement_count_summary.csv` 与 `replay_settlement_count_events.csv.gz`：新增 32 个训练/测试规则，按两条腿分别收取 1、2、3、5 次结算后退出；比较 1/2 槽、1,000%–10,000% APR 和 21/36/50bps 成本。
+- `replay_settlement_count_metadata.json`：数据归档与输出哈希、窗口和模型定义。
 - [`replay_ohlcv_coverage.md`](replay_ohlcv_coverage.md)：校正后全市场高 APR 候选腿的价格覆盖；[`replay_corrected_source_manifest.csv`](replay_corrected_source_manifest.csv)：8,492 个文件的哈希清单。
 
 目前没有一条训练规则同时通过三个月收益稳健性筛选；两条冻结规则在独立测试期的 36bps 成本后均为负。成交额容量和逐所保证金压力只是公开数据代理，不能作为开仓金额建议。

@@ -107,6 +107,20 @@ def interaction_scenarios():
             yield case
 
 
+def settlement_scenarios():
+    """Hold until each leg has received N post-entry settlements.
+
+    APR thresholds retain the user's high-APR focus (1,000% to 10,000%). The
+    existing hourly signal, venue-disjoint greedy allocation, and execution
+    proxy stay fixed so this isolates settlement-count holding and slot count.
+    """
+    for entry, settlements, slots in product((10, 20, 50, 100), (1, 2, 3, 5), (1, 2)):
+        yield Scenario(entry_apr=entry, exit_apr=0, min_hold_h=1, max_hold_h=168,
+                       slots=slots, distinct_symbols=True, execution_delay_h=1,
+                       exit_mode=f'settlement_{settlements}', confirmation_h=1,
+                       family='settlement_count')
+
+
 class ReplayEngine:
     def __init__(self, market):
         self.market = market
@@ -187,6 +201,25 @@ class ReplayEngine:
                     return 'basis'
         return None
 
+    def _both_legs_settled_n_times(self, position, decision_ts, count):
+        """Require N new settlement events on each leg after the entry fill.
+
+        Settlement timestamps are historical realized events. The exit order is
+        still evaluated on the hourly decision clock and then uses the existing
+        delayed-open execution proxy.
+        """
+        entry_ts = int(self.times[position['entry_i']]) + position['execution_delay_h'] * HOUR_MS
+        for ei in (position['short'], position['long']):
+            series = self.market['funding'].get((self.symbols[position['si']], self.exchanges[ei]))
+            if series is None:
+                return False
+            stamps = series[0]
+            first = np.searchsorted(stamps, entry_ts, side='right')
+            last = np.searchsorted(stamps, int(decision_ts), side='right')
+            if last - first < count:
+                return False
+        return True
+
     def replay(self, scenario, entry_end_ms=None):
         scenario.validate()
         if entry_end_ms is None:
@@ -218,6 +251,11 @@ class ReplayEngine:
                     reason = 'direction_flip'
                 elif age >= scenario.max_hold_h:
                     reason = 'max_hold'
+                elif scenario.exit_mode.startswith('settlement_'):
+                    settlement_count = int(scenario.exit_mode.split('_')[1])
+                    if (age >= scenario.min_hold_h
+                            and self._both_legs_settled_n_times(position, timestamp, settlement_count)):
+                        reason = 'settlement_count'
                 elif age >= scenario.min_hold_h:
                     if scenario.exit_mode == 'threshold' and signed < scenario.exit_apr:
                         reason = 'spread_exit'
@@ -260,6 +298,7 @@ class ReplayEngine:
                 if ti < cooldown.get((si, *sorted((short, long))), -1):
                     continue
                 positions.append({'entry_i': ti, 'fill_i': ti + scenario.execution_delay_h,
+                                  'execution_delay_h': scenario.execution_delay_h,
                                   'si': si, 'short': short, 'long': long,
                                   'entry_spread': spread, 'entry_rank': rank, 'pair_id': pair_id})
                 used_venues.update((short, long))
@@ -492,7 +531,7 @@ def main(argv=None):
     parser.add_argument('--entry-end', help='inclusive last entry-decision time; defaults to --end')
     parser.add_argument('--end', default='2026-12-17T16:00:00Z',
                         help='inclusive last position-management decision; execution prices must extend beyond it')
-    parser.add_argument('--mode', choices=('core','ablation','interaction','all'), default='core')
+    parser.add_argument('--mode', choices=('core','ablation','interaction','settlement','all'), default='core')
     parser.add_argument('--limit', type=int, help='smoke-test only: first N scenarios')
     args = parser.parse_args(argv)
     start_ms, end_ms = _iso_ms(args.start), _iso_ms(args.end)
@@ -513,6 +552,8 @@ def main(argv=None):
         cases.extend(ablation_scenarios())
     if args.mode in ('interaction','all'):
         cases.extend(interaction_scenarios())
+    if args.mode in ('settlement','all'):
+        cases.extend(settlement_scenarios())
     if args.limit is not None:
         cases = cases[:args.limit]
     summaries, monthly = [], []
@@ -528,7 +569,7 @@ def main(argv=None):
                     event_writer=csv.DictWriter(f,fieldnames=list(row))
                     event_writer.writeheader()
                 event_writer.writerow(row)
-            costs = (21,36,50) if case.family in ('core','interaction') else (36,)
+            costs = (21,36,50) if case.family in ('core','interaction','settlement_count') else (36,)
             for cost in costs:
                 summaries.append(dict(scenario_id=case_id,**summarize(events,case,cost,
                                       (int(market['times'][-1])-int(market['times'][0]))/HOUR_MS,engine.last_counts)))

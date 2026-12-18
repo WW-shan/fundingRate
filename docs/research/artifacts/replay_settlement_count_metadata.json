@@ -1,0 +1,48 @@
+{
+  "source_archive_sha256": "9fe720e92af4672a6883b5177667cad9401e51e4ebbe7468176ee81f440bab4b",
+  "scenario_count": 32,
+  "windows": {
+    "train": {
+      "start": "2026-09-19T00:00:00Z",
+      "entry_end": "2026-11-23T19:00:00Z",
+      "end": "2026-11-30T19:00:00Z"
+    },
+    "test": {
+      "start": "2026-12-01T00:00:00Z",
+      "entry_end": "2026-12-10T16:00:00Z",
+      "end": "2026-12-17T16:00:00Z"
+    }
+  },
+  "settlements_per_leg": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "entry_apr_ratio": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "slots": [
+    1,
+    2
+  ],
+  "cost_bps": [
+    21,
+    36,
+    50
+  ],
+  "execution": "hourly signal, next-hour open proxy, equal base quantity; settlement count after each leg entry fill; settle-count exit order on hourly decision, next-hour open proxy",
+  "sha256": {
+    "replay_settlement_count_summary.csv": {
+      "sha256": "b7612555f13814392147b5e4e7f6b5230ac63ace0cd4981f802446f2ffac04ff",
+      "bytes": 100467
+    },
+    "replay_settlement_count_events.csv.gz": {
+      "sha256": "7bb1473e70b88366b0c3804e0874c885e34b032399438c8c67111100f4d4b42e",
+      "bytes": 551216
+    }
+  }
+}
